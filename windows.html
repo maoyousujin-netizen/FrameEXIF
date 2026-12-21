@@ -549,7 +549,28 @@ main{grid-template-columns:minmax(0,1fr) clamp(390px,36vw,590px);grid-template-r
 #queueList{max-width:100%}
 @media(max-height:720px){.win{padding:16px}.win label{margin:6px 0 0}.win select,.win input{height:34px;margin:3px 0;padding:5px 9px}}
 </style>
-</head>
+<style>
+.kit4{font-size:14px;color:var(--text);min-width:0}
+#chooser4{width:min(96vw,510px);max-height:83vh;border-radius:19px;background:var(--panel);padding:16px;border:1px solid var(--border);margin:auto;overflow:auto;box-sizing:border-box}
+#chooser4::backdrop{background:#080b1266}
+.kit4 .row4,.row4.kit4,.kit4 .field4{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:9px 0}
+.kit4 .field4{justify-content:space-between;flex:1;min-width:110px}
+.kit4 :is(button,select,input){font:inherit;color:inherit;border:1px solid var(--border);border-radius:11px;background:var(--card);padding:10px;min-width:0;max-width:100%;box-sizing:border-box}
+.kit4 input{width:100%;margin:5px 0}
+.kit4 button{cursor:pointer;overflow-wrap:anywhere}
+.kit4 button:is(.chosen,:hover){color:var(--accent);border-color:var(--accent)}
+.kit4 strong{display:block;font-size:16px;flex:1;margin:10px 0}
+.kit4 small{font-size:12px;opacity:.76;line-height:1.6}
+.kit4 select{max-width:75%}
+.kit4 summary{cursor:pointer;padding:13px 0;border-top:1px solid var(--border)}
+.results4{max-height:42vh;overflow:auto;display:grid;gap:6px}
+.results4 button{display:flex;justify-content:space-between;align-items:center;text-align:left;gap:6px}
+#hits4{margin:0 0 6px;flex:none}#hits4 button{padding:6px 10px}
+#labBtn{max-width:32%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#gearPane,#marks4{padding:6px 0 16px}
+#chooser4 .row4:first-child{margin-top:0}
+@media(max-width:600px){#chooser4{margin:auto auto 0;width:100%;border-radius:20px 20px 0 0;max-height:72dvh}.kit4{font-size:13px}}
+</style></head>
 <body>
 
 <header>
@@ -789,7 +810,7 @@ main{grid-template-columns:minmax(0,1fr) clamp(390px,36vw,590px);grid-template-r
         ⚡ 批量导出全部 (0 张 JPG)
       </button>
     </div>
-  <details id="deskAbout"><summary>影框 EXIF Pro · Windows 3.1.3</summary><p>照片在本地处理。Ctrl + O 添加照片，方向键切换，Ctrl + S 打开导出窗口。导入文件夹包含子目录，清空队列不会删除原图。</p></details></aside>
+  <details id="deskAbout"><summary>影框 EXIF Pro · Windows 4.0.0</summary><p>照片在本地处理。Ctrl + O 添加照片，方向键切换，Ctrl + S 打开导出窗口。导入文件夹包含子目录，清空队列不会删除原图。</p><button id="downloadBuild">检查更新</button><label style="display:flex;align-items:center;gap:8px;margin-top:10px"><input type="checkbox" style="width:auto" id="autoBuild">启动时自动检查更新</label></details></aside>
 </main>
 
 <div id="toast"></div>

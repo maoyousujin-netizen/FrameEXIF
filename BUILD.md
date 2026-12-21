@@ -1,21 +1,9 @@
-# 开发构建
+# 构建 v4.0.0
 
-## Android
+请使用 [完整工程](https://github.com/maoyousujin-netizen/FrameEXIF/releases/download/v4.0.0/FrameEXIF-4.0.0-Source.zip)，包含 Android 和 Windows 两个目录及测试脚本。仓库根目录方便浏览，采用平铺结构，其中 windows.html 对应 app/index.html，index.html 对应安卓资源。GitHub 自动生成的源码包同样是平铺结构。
 
-请下载并解压 [FrameEXIF-Source-3.1.3.zip](https://github.com/maoyousujin-netizen/FrameEXIF/releases/download/v3.1.3/FrameEXIF-Source-3.1.3.zip)。仓库首页为方便浏览采用平铺结构，GitHub 自动生成的 Source code 压缩包也采用平铺结构。
 
-使用 JDK 17、Gradle 8.11.1 和 Android SDK Platform 35。设置 ANDROID_HOME 后在项目根目录运行：
-
-    gradle assembleDebug
-
-调试包输出到 build/outputs/apk/debug/。发布签名由维护者单独保管。调试包与正式包签名不同，请在独立设备或模拟器测试。
-
-地图轮廓使用 Natural Earth 1:110m Land 公共领域数据，来源 https://www.naturalearthdata.com/ 。
-
-## Windows
-
-下载 [Windows 工程 ZIP](https://github.com/maoyousujin-netizen/FrameEXIF/releases/download/v3.1.3/FrameEXIF-Windows-Source-3.1.3.zip)，解压后进入含 package.json 的目录。使用对应 Windows Electron 运行包，开发时通过 electron . 启动。发行版使用的 Electron 版本为 Win7 x86 的 22.3.27 和 Win10/11 x64 的 45.8.2。
-
-手动打包时将工程目录内七个文件复制到 Electron 的 resources/app 下，移除默认示例 resources/default_app.asar，保留其他组件和许可证。可将 electron.exe 改名为 FrameEXIF.exe。应用图标和文件版本信息可通过资源编辑工具设置。
-
-仓库首页为平铺结构，Windows 入口 windows.html 在工程内名为 index.html。其余 Windows 文件为 main.js、preload.js、editor.js、write.js、app.ico、package.json。根目录的 index.html 供 Android 使用。
+Android 工程位于 android，JDK 17、Gradle 8.11.1、SDK 35。构建发行版须自行配置签名。没有附带私钥。
+Windows 工程位于 app。可使用 Electron 启动。将 Electron 22.3.27 Win32 ia32 或 45.8.2 Win32 x64 解压到 Win7-x86/FrameEXIF 或 Win10-11-x64/FrameEXIF，移除 resources/default_app.asar 并将 electron.exe 改为 FrameEXIF.exe，保留其余文件及许可证。需 Linux、Python3、NSIS 3.11 和可写的 /mnt/data 目录，分别运行 python pack.py Win7-x86 和 python pack.py Win10-11-x64。
+双端器材和模板逻辑在 app/editor.js 和 android/src/main/assets/index.html。运行 node check.cjs 测试界面，先安装 playwright-core，并在 CHROMIUM 中指定可运行的 Chromium 路径。node update-test.cjs 可测试版本与摘要判断。
+发布源为 maoyousujin-netizen/FrameEXIF 的 GitHub Latest 正式版。标签 vX.Y.Z，附件 FrameEXIF-X.Y.Z.apk、FrameEXIF-X.Y.Z-Win7-x86-Setup.exe、FrameEXIF-X.Y.Z-Win10-11-x64-Setup.exe，需提供 GitHub sha256 摘要。

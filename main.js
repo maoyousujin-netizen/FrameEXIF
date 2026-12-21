@@ -11,6 +11,7 @@ app.whenReady().then(()=>{
  win.webContents.setWindowOpenHandler(()=>({action:'deny'}));
  win.webContents.on('will-navigate',e=>e.preventDefault());
  function handle(k,fn){ipcMain.handle(k,(e,...args)=>{if(e.sender!==win.webContents||e.senderFrame!==win.webContents.mainFrame)throw Error('无效窗口');return fn(...args)})}
+ handle('update',require('./update')(app,win));
  handle('dest',()=>dir);
  handle('select',async()=>{
   const r=await dialog.showOpenDialog(win,{title:'选择图片保存文件夹',defaultPath:dir||app.getPath('pictures'),properties:['openDirectory','createDirectory']});

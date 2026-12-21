@@ -377,25 +377,162 @@ main[inert],header[inert]{pointer-events:none}
     header {padding-block:4px}
     main {--preview:31%}
   }
+  :root {--accent:#ff7656;--accent-soft:#372721;--panel:#161719;--bg:#101113;--border:#303236;--card:#202225}
+  header {background:#101113;padding:9px 14px}
+  .brand-title {font-size:16px;letter-spacing:.2px}
+  .brand-title small {color:#adb0b6;font-size:11px;letter-spacing:1px}
+  .header-actions .btn {border-radius:20px;padding:9px 17px;font-size:14px}
+  #exportToggle {background:#ff7958;color:#20110b;border:0;font-weight:700}
+  .preview-area {background:#0b0c0e}
+  main {--preview:48%}
+  .controls {padding:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:0;overflow:hidden}
+  .workspacePanel {overflow-y:auto;min-width:0;padding:12px 15px 24px;overscroll-behavior:contain}
+  [hidden]{display:none!important}
+  #dock {display:flex;align-items:stretch;background:#111214;border-top:1px solid #2a2c30}
+  #dock button {flex:1;background:transparent;border:0;color:#a6a8ae;font-size:14px;padding:15px 0;position:relative}
+  #dock button[aria-pressed=true]{color:var(--accent);font-weight:700}
+  #dock button[aria-pressed=true]::before{content:"";position:absolute;top:0;width:27px;height:2px;left:50%;transform:translateX(-50%);background:currentColor}
+  .tools {margin:0 0 10px;gap:8px}
+  .tools select,.tools button,.tools input:not([type=checkbox]) {background:#232528;border:1px solid #333539;font-size:13px}
+  .tools button.lit {color:var(--accent);border-color:var(--accent)}
+  #searchFrame {flex:1.25}
+  .tools #favOnly,.tools #star {flex:0 0 44px}
+  #star{font-size:21px;line-height:1;padding:0}
+  .current {display:flex;align-items:center;justify-content:space-between;gap:8px;height:38px;margin-bottom:8px}
+  .current #star {background:transparent;color:#c3c4c9;border:none;padding:4px 2px 4px 10px;font-size:24px}
+  .current #star.lit{color:var(--accent)}
+  .current strong {font-size:14px;flex:1}
+  #hotTab{padding:6px 10px;font-size:13px;color:var(--accent)} #hotTab[aria-pressed=true]{background:var(--accent);color:#151515} .current strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #matches {font-size:12px}
+  #frames {display:flex;flex-direction:column;padding-bottom:6px}
+  #styleGrid {max-height:none;min-height:110px;flex:1;gap:10px 8px;align-content:start;scrollbar-width:thin}
+  #styleGrid .style-card {padding:4px 4px 7px;border-radius:9px;background:#1e1f22;border:1px solid transparent}
+  #styleGrid .style-card.active {border-color:var(--accent);color:var(--accent);background:#342622}
+  #styleGrid canvas {background:#121315;border-radius:5px;height:clamp(60px,9vh,96px)}
+  #styleGrid .style-name {color:inherit;font-size:12px}
+  .workspacePanel details {background:none;padding:0;border-top:1px solid #303236}
+  .workspacePanel summary {padding:15px 0;font-size:14px;cursor:pointer;font-weight:550}
+  .workspacePanel summary::marker {color:#888c94}
+  .workspacePanel details[open] {padding-bottom:12px}
+  .workspacePanel details:first-child {border:0}
+  .workspacePanel p {line-height:1.6}
+  .workspacePanel .field,.workspacePanel .sub-panel,.photoInfo {margin-bottom:14px}
+  .file-pill {margin-bottom:8px}
+  #inSignature{width:100%;margin-top:6px}
+  .workspacePanel h3{font-size:14px;margin:3px 0 12px}
+  .export-box{background:none;border:none;padding:0}
+  #exports .export-btns{order:-1;margin-bottom:6px}
+  .workspacePanel .adjust {min-height:42px}
+  .workspacePanel input[type=range]{accent-color:var(--accent)}
+  #queueBar.show {display:flex}
+  #queueBar {margin:0 0 10px;padding:6px;gap:4px}
+  #queueBar .q-item{width:44px;height:44px;flex-basis:44px}
+  #queueBar .queue-head {font-size:11px}
+  #toast{bottom:60px}
+  @media(max-height:530px){main{--preview:32%}#dock button{padding:10px 0}.current{height:30px}#frames{padding-top:6px}}
+  @media(max-width:350px){.header-actions .btn{padding:8px 10px}.workspacePanel{padding-inline:9px}}
+#join button{background:#252629;color:#eee;border:1px solid #36373a;border-radius:9px;padding:8px 6px;font-size:13px}
+#join button:disabled{opacity:.4}
+.boardHead,#stripPics,#patterns{display:flex;align-items:center;gap:7px;margin:0 0 10px}
+.boardHead strong{flex:1;font-size:14px}
+#join #addPics,#join button.chosen{color:#ff9478;border-color:#ff7958;background:#34231f}
+#stripPics{overflow-x:auto}
+#join #stripPics button{flex:none;padding:2px;position:relative;overflow:hidden;font-size:11px}
+#stripPics img{display:block;width:56px;height:48px;object-fit:cover;border-radius:6px}
+#patterns button{flex:1}
+#patterns span{display:grid;height:22px;width:31px;gap:2px;margin:0 auto 5px}
+#patterns i{background:currentColor;border-radius:1px}
+#joinRanges{margin-bottom:10px}
+#join #joinJpg{background:#ff7958;color:#161616}
+.pickOpen{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;text-align:left}
+.pickOpen:after{content:'›';color:#ff885f;font-size:21px}
+#markSheet{margin:auto auto 0;width:min(100%,550px);max-width:100%;height:65vh;max-height:94%;box-sizing:border-box;border:1px solid #343437;border-radius:22px 22px 0 0;background:#19191b;color:#fafafa;padding:14px 14px max(14px,env(safe-area-inset-bottom));overflow:hidden}
+#markSheet[open]{display:flex;flex-direction:column;gap:12px}
+#markSheet::backdrop{background:#0007}
+#markSheet header{position:static;background:none;display:flex;align-items:center;gap:10px;padding:0;border:0;min-height:36px}
+#markSheet strong{font-size:18px}
+#markSheet small{color:#aaa}
+#markSheet header button{margin-left:auto;border-radius:50%;width:36px;height:36px;padding:0;font-size:22px;background:#303033;color:white}
+#markSheet input{background:#28282b;color:white;border:0;border-radius:11px;padding:10px 12px;width:100%;font-size:15px}
+#markList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;overflow:auto;overscroll-behavior:contain;align-content:start;padding-bottom:12px}
+#markList button{background:#28282a;border:2px solid transparent;border-radius:13px;position:relative;padding:6px;color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:84px;white-space:normal;font-size:12px}
+#markList canvas{background:#f5f4f1;border-radius:7px;width:100%;height:auto}
+#markList [aria-pressed=true]{border-color:#ff8059;color:#ff986f;background:#382620}
+#markList [aria-pressed=true]:after{content:'✓';position:absolute;top:1px;right:1px;color:black;background:#ff8059;border-radius:50%;width:19px;line-height:19px}
+#markList p{grid-column:1/-1;text-align:center;color:#aaa}
+#filmTools:not([hidden]){display:flex;align-items:center;gap:6px;margin:0 0 8px;flex:none}
+#filmTools button{font-size:12px;white-space:nowrap;padding:8px;color:#ffc19e;background:#332720;border-radius:9px}
+#gateSize{font:11px monospace;color:#ccc}#filmTools input{flex:1;min-width:35px;width:0}
+#look,#formatBtn,#labBtn{font-size:13px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:8px 11px;color:var(--text)}
+#look{margin-left:auto}
+#formatBtn,#labBtn{color:var(--accent);padding:6px 9px}
+#labBtn{max-width:32%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#vPanel{color:var(--text);background:var(--panel);border-radius:20px 20px 0 0;border:1px solid var(--border);margin:auto auto 0;padding:16px 16px 24px;width:min(100%,540px);max-width:100%;max-height:66vh;box-sizing:border-box;overflow:auto}
+#vPanel::backdrop{background:#0005}
+#vPanel h3{position:sticky;top:-16px;background:var(--panel);margin:0;padding:12px 0;z-index:1;display:flex;justify-content:space-between;align-items:center}
+#vPanel small{display:block;margin:14px 0 7px;font-size:13px}
+#vPanel input:not([type=color]),#vPanel select{width:100%;padding:10px;font-size:14px;box-sizing:border-box;color:var(--text);border:1px solid var(--border);background:var(--card);border-radius:10px}
+#vPanel button{color:var(--text);background:var(--card);border:1px solid var(--border);padding:10px;border-radius:10px;font-size:14px}
+#vPanel .on,#vPanel #done{border-color:var(--accent);color:var(--accent)}
+#vPanel section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#vPanel .tones{grid-template-columns:repeat(8,minmax(0,1fr))}
+#vPanel .tones>*{padding:0;height:34px;min-width:0;width:100%;border-radius:50%;color:white;text-shadow:0 1px 3px #000}
+#vPanel .three{grid-template-columns:repeat(3,1fr)}
+#vPanel .results{max-height:172px;overflow:auto;display:grid;margin:5px 0;gap:3px}
+#vPanel .results button{text-align:left}
+#styleGrid .style-name{white-space:normal;line-height:1.35;overflow-wrap:anywhere}
+#exportToggle,.btn-accent{background:var(--accent)!important;color:var(--contrast)!important}
+body.easy #dock,body.easy #formatBtn,body.easy #labBtn,body.easy #star,body.easy #favOnly,body.easy #hotTab{display:none}
+body.easy .controls{grid-template-rows:minmax(0,1fr)}
+body.easy .current{height:26px}
+body.day{--text:#1d232c;--muted:#565d65;--bg:#f5f6fa;--panel:#fff;--card:#f0f2f6;--border:#d8dce2;color:#1d232c;background:#fff}
+body.day header,body.day #dock,body.day .controls,body.day .workspacePanel{background:var(--panel);color:var(--text)}
+body.day .preview-area,body.day .splitter{background:#e3e6eb}
+body.day :is(.tools,.workspacePanel,.header-actions) :is(input:not([type=range]),button,select,textarea,.btn-ghost),body.day #styleGrid .style-card,body.day .sub-panel,body.day .field select{background:var(--card);color:var(--text);border-color:var(--border)}
+body.day #dock button:not([aria-pressed=true]),body.day .brand-title,body.day summary,body.day label,body.day #matches,body.day .current strong{color:#323842}
+body.day #styleGrid canvas{background:#dde1e6}
+body.day #styleGrid .active,body.day .tools button.lit{border-color:var(--accent)}
+body.glass{background:linear-gradient(130deg,#31334a,#274b50 58%,#483347)}
+body.day.glass{background:linear-gradient(130deg,#e6e6ff,#cff1f0 58%,#f7e1ed)}
+body.glass :is(header,.preview-area,.controls,.workspacePanel,#dock,.splitter){background:transparent}
+body.glass .controls,body.glass header{background:#ffffff10;backdrop-filter:blur(16px)}
+@media(max-width:405px){.brand-title small{display:none}.header-actions .btn{padding:9px 12px}}
+body.day #hotTab{background:#fff3ea;color:#a13b14}#hotTab{background:var(--card);color:var(--accent);border:1px solid var(--border);border-radius:12px}
+#labBtn,#formatBtn,#hotTab{flex-shrink:0}.current{gap:5px}
+body.day #markSheet,body.day #markSheet header{background:#f2f4f8;color:#151515}
+body.day #markSheet #markList button{background:white;color:#222}
+body.day #markSheet #markList [aria-pressed=true]{border-color:var(--accent)}
+body.day #markSheet input{background:#e4e6ed;color:#222}
+body.day #vPanel input{color-scheme:light}
+body.day #dock [aria-pressed=true]{color:var(--accent)}
+#styleGrid .style-card.active{background:var(--card);color:var(--accent)}
+#hotTab[aria-pressed=true],body.day #hotTab[aria-pressed=true]{background:var(--accent);color:var(--contrast)}
+#frames .tools:first-of-type,#frames .tools{gap:5px}
+#frames #searchFrame{min-width:0;width:0;flex:1 1 0;padding:9px 8px}
+#frames .tools #category,#frames .tools #brandsJump,#frames .tools #favOnly{flex:0 0 auto;min-width:0;padding:9px 8px;white-space:nowrap;max-width:28%;overflow:hidden;text-overflow:ellipsis}
+#vPanel section{margin-top:7px}
+#vPanel button.maker{font-size:15px;font-weight:650;text-align:left;padding:13px}
+#vPanel button.maker span{display:block;opacity:.66;font-size:11px;letter-spacing:.4px;margin-top:4px;font-weight:400}
+#vPanel .navGroup{border-bottom:1px solid var(--border);padding:4px 0;margin:0}
+#vPanel .navGroup summary{font-size:15px;color:var(--text);padding:12px 2px;cursor:pointer;display:flex;justify-content:space-between}
+#vPanel .navGroup summary:after{content:'＋';color:var(--accent)}
+#vPanel .navGroup[open] summary:after{content:'－'}
+#vPanel h3{font-size:16px}
+#vPanel h3 button{font-size:13px;padding:7px 10px}
+#vPanel input[type=search]{margin-top:8px}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="brand-title">
-    <div class="brand-icon">📷</div>
-    <div>影框 <span>EXIF</span></div>
-    <div class="pro-tag">Pro</div>
-  </div>
-  <div class="header-actions">
-    <button type="button" class="btn btn-ghost" id="btnDemo">示例图</button>
-    <label class="btn btn-primary" for="singleInput">导入</label>
-    <input type="file" id="singleInput" class="sr-file" accept="image/jpeg,image/png,image/webp,image/*">
-    <label class="btn btn-accent" for="batchInput">批量导入</label>
-    <input type="file" id="batchInput" class="sr-file" accept="image/jpeg,image/png,image/webp,image/*" multiple>
+  <div class="brand-title">影框 <small>EXIF PRO</small></div>
+  <button id="look">专业 ▾</button><div class="header-actions">
+    <label class="btn btn-ghost" for="singleInput">导入</label>
+    <input type="file" class="sr-file" id="singleInput" accept="image/*" multiple>
+    <input type="file" class="sr-file" id="batchInput" accept="image/*" multiple>
+    <button class="btn" id="exportToggle">导出</button>
   </div>
 </header>
-
 <main>
   <section class="preview-area" id="dropZone">
     <div class="drop-overlay" id="dropOverlay">松开鼠标导入照片</div>
@@ -411,7 +548,7 @@ main[inert],header[inert]{pointer-events:none}
     <!-- 批量图片队列 -->
     <div class="queue-bar" id="queueBar">
       <div class="queue-head">
-        <span>已导入 <strong id="queueCount">0</strong> 张（点按切换，拖动排序）</span>
+        <span>已导入 <strong id="queueCount">0</strong> 张（拖动排序）</span>
         <div class="queue-actions">
           <label class="queue-link" for="batchInput">+ 继续添加</label>
           <button type="button" class="queue-link muted" id="btnClearQueue">清空</button>
@@ -422,10 +559,10 @@ main[inert],header[inert]{pointer-events:none}
 </div>
 <div><div class="section-head"><span class="section-title">相框风格</span><span id="matches"></span></div>
 <div class="tools">
-  <input id="searchFrame" type="search" placeholder="搜索名称或系列，如 胶片">
-  <select id="category" aria-label="边框分类"></select>
+  <input id="searchFrame" type="search" placeholder="品牌 / 机型 / 胶卷">
+  <button id="brandsJump">品牌</button><button id="category" aria-label="边框分类">分类</button>
 </div>
-<div class="tools"><button id="favOnly">☆ 我的收藏</button><button id="star">收藏当前</button></div>
+<div class="tools"><button id="favOnly">收藏</button><button id="star">收藏当前</button></div>
 <div class="style-grid" id="styleGrid"></div>
 <div class="tools"><strong id="selected"></strong><label><input type="checkbox" id="hideText"> 隐藏全部文字</label></div>
 <div class="tools">
@@ -435,7 +572,7 @@ main[inert],header[inert]{pointer-events:none}
 </div>
 <div id="swatches" class="tools"></div>
 <section class="studio">
-<details><summary>照片 · 裁切与调直</summary>
+<details><summary>裁切与调直</summary>
 <div class="tools"><button id="turnLeft">↶ 90°</button><button id="turnRight">↷ 90°</button><button id="flipX">水平翻转</button><button id="flipY">垂直翻转</button></div>
 <div class="tools"><select id="cropRatio"><option value="">自由裁切</option></select><button id="resetCrop">还原当前照片</button></div>
 <div id="cropSliders"></div>
@@ -450,7 +587,7 @@ main[inert],header[inert]{pointer-events:none}
 <div class="tools"><label><input type="checkbox" id="linked" checked> 四边联动</label><button id="clearMat">重置装裱</button></div>
 <div class="tools"><span>自定画布比例</span><input type="number" id="customW" value="4" min="1" max="100" aria-label="宽"><span style="flex:0">×</span><input type="number" id="customH" value="5" min="1" max="100" aria-label="高"><button id="setRatio">应用比例</button></div>
 </details>
-<details><summary>落款 · 水印图层</summary>
+<details><summary>自由水印图层</summary>
 <div class="tools"><select id="layerKind"><option value="text">普通文字</option><option value="exif">EXIF 动态文字</option><option value="line">分割线</option><option value="image">图片 / 签名</option></select><button id="newLayer">＋ 添加图层</button></div>
 <input type="file" id="layerFile" accept="image/*" hidden>
 <div id="layerPanel"></div>
@@ -512,11 +649,11 @@ main[inert],header[inert]{pointer-events:none}
         </label>
       </div>
       <div class="field" id="variantWrap">
-        <label>同品牌多标识切换（点击切换）</label>
+        <label>可用徽标</label>
         <div class="variant-chips" id="variantChips"></div>
       </div>
       <div class="field" id="manualBadgeWrap" style="display:none;">
-        <label>手动指定任意品牌徽标</label>
+        <label>手动选择徽标</label>
         <select id="badgeSelect"></select>
       </div>
     </div>
@@ -553,8 +690,8 @@ main[inert],header[inert]{pointer-events:none}
           <input type="text" id="inIso" placeholder="如 ISO100">
         </div>
         <div class="field full">
-          <label>摄影师署名 / INS 用户名（全局通用）</label>
-          <input type="text" id="inSignature" placeholder="">
+          <label>摄影师署名</label>
+          <input type="text" id="inSignature" placeholder="可选，留空不署名">
         </div>
         <div class="field full">
           <label>镜头型号 / 拍摄地点（INS 副标题）</label>
@@ -580,7 +717,7 @@ main[inert],header[inert]{pointer-events:none}
     <!-- 画面细节微调 -->
     <div>
       <div class="section-head">
-        <span class="section-title">画面细节微调（全局生效）</span>
+        <span class="section-title">边框细节</span>
       </div>
       <div class="range-item">
         <div class="range-head"><span>边框留白 / 底栏高度</span><strong id="valPad">10%</strong></div>
@@ -624,7 +761,7 @@ main[inert],header[inert]{pointer-events:none}
         ⚡ 批量导出全部 (0 张 JPG)
       </button>
     </div>
-  <details><summary>应用更新 · v2.1.2</summary><div class="tools"><input id="releaseLink" type="url" placeholder="新版 APK 的 HTTPS 直链"><button id="downloadBuild">下载到手机</button></div></details></aside>
+  <details><summary>应用更新 · v3.1.2</summary><div class="tools"><input id="releaseLink" type="url" placeholder="新版 APK 的 HTTPS 直链"><button id="downloadBuild">下载到手机</button></div></details></aside>
 </main>
 
 <div id="toast"></div>
@@ -751,6 +888,61 @@ const BRANDS = [
     { id: 'none', label: '无徽标' }
   ]}
 ];
+
+const uniqueMarks=new Map();
+for(const b of BRANDS)for(const v of b.variants){
+ const row=uniqueMarks.get(v.id)||{...v,keys:[]};
+ row.keys.push(b.label,v.label);
+ uniqueMarks.set(v.id,row);
+}
+function setupPicker(){
+ const sheet=document.createElement('dialog');sheet.id='markSheet';
+ sheet.innerHTML='<header><strong id="markTitle"></strong><small id="markCount"></small><button aria-label="关闭">×</button></header><input type="search" placeholder="搜索品牌或徽标" aria-label="搜索品牌或徽标"><div id="markList"></div>';
+ sheet.setAttribute('aria-labelledby','markTitle');document.body.append(sheet);
+ const query=sheet.querySelector('input'),grid=$('markList');
+ sheet.querySelector('button').onclick=()=>sheet.close();
+ sheet.onclick=e=>{if(e.target===sheet&&e.clientY<sheet.getBoundingClientRect().top)sheet.close()};
+ const norm=s=>s.toLowerCase().replace(/[\s_·-]/g,'');
+ for(const key of ['badgeSelect','inBrand']){
+  const sel=$(key),marks=key==='badgeSelect',btn=document.createElement('button');
+  sel.style.setProperty('display','none','important');
+  btn.id=key+'Open';btn.className='pickOpen';btn.setAttribute('aria-haspopup','dialog');sel.after(btn);
+  const rows=marks?[...uniqueMarks.values()]:BRANDS;
+  btn.onclick=()=>{
+   $('markTitle').textContent=marks?'选择徽标':'相机品牌';
+   query.value='';query.placeholder=marks?'搜索品牌或徽标，如奥巴、蔡司':'搜索相机品牌';
+   function build(){
+    grid.replaceChildren();
+    const list=rows.filter(r=>norm([r.label,r.id,...(r.keys||[]),['om_sys','olympus_gold','OM SYSTEM','OLYMPUS'].includes(r.id)?'奥巴 奥林巴斯 奥之心 Olympus OM System':''].join(' ')).includes(norm(query.value)));
+    $('markCount').textContent=list.length+(marks?' 款':' 项');
+    for(const r of list){
+     const cell=document.createElement('button');cell.dataset.pick=r.id;
+     cell.setAttribute('aria-pressed',r.id===sel.value);
+     const id=marks?r.id:r.variants.find(v=>v.id!=='zeiss_blue'&&v.id!=='zeiss_tstar'&&v.id!=='hassel_h')?.id||r.variants[0].id;
+     if(id!=='none'){
+      const cv=surface(360,108),ctx=cv.getContext('2d'),w=measureBadgeWidth(id,66);
+      const k=Math.min(1,310/Math.max(1,w));ctx.translate(180,54);ctx.scale(k,k);
+      drawBadgeVariant(ctx,id,-w/2,-33,66,false);cell.append(cv);
+     }else cell.append('—');
+     const label=document.createElement('span');label.textContent=r.label.replace(' ','');cell.append(label);
+     cell.onclick=()=>{sel.value=r.id;sel.dispatchEvent(new Event('change',{bubbles:true}));syncPick();sheet.close()};
+     grid.append(cell)
+    }
+    grid.scrollTop=0;
+    if(!list.length)grid.innerHTML='<p>没有匹配项，试试其他品牌名</p>';
+   }
+   query.oninput=build;build();sheet.showModal();
+   grid.querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest'});
+  };
+ }
+ syncPick()
+}
+function syncPick(){
+ if(!$('badgeSelectOpen'))return;
+ $('badgeSelectOpen').textContent=(uniqueMarks.get(state.manualBadge)?.label||'选择徽标').replace(' ','');
+ $('inBrandOpen').textContent=BRAND_MAP[state.current.brand]?.label||'自定义 / 无品牌';
+ $('badgeSelect').value=state.manualBadge;$('inBrand').value=state.current.brand;
+}
 
 const BRAND_MAP = Object.fromEntries(BRANDS.map(b => [b.id, b]));
 
@@ -1113,8 +1305,8 @@ const groups = {
 };
 const additions=Object.entries(groups).flatMap(([cat,[label,...names]])=>
   names.map((name,i)=>({name,cat,id:cat+i})));
-const labels={all:'全部',...Object.fromEntries(Object.entries(groups).map(([k,v])=>[k,v[0]])),
-  collection:'设计精选',creative:'创意边框',brand:'品牌水印',film:'经典胶片',ins:'INS 社交',classic:'画廊 / 艺术'};
+const labels={all:'全部',hot:'热门精选',brand:'品牌水印',film:'胶片系列',...Object.fromEntries(Object.entries(groups).map(([k,v])=>[k,v[0]])),
+  collection:'设计精选',creative:'创意边框',ins:'INS 社交',classic:'画廊 / 艺术'};
 const fields=['ratio','paint','ink','caption','translation','place','coords','layout','source','gap','tolerance'];
 const options={};
 const strokes=new WeakMap();
@@ -1441,9 +1633,544 @@ function drawEdition(canvas,item,w,h,group){
   text(detail,a,mid+f*.93,.77*f,contrast,align,limit,font);
 }
 
-const STYLES = [
-  {id:'bare',cat:'minimal',name:'原片无框'},
-  ...additions,
+const fresh=[
+ ['instant','korea','暮色拍立得','相纸 夜色'],
+ ['cover','movie','大字刊封','杂志 海报'],
+ ['booth','korea','双联自拍亭','拍照机 大头贴'],
+ ['negative','analog','横走片 35mm','胶卷 胶片'],
+ ['journal','japan','方格手帐','剪贴 贴纸'],
+ ['arch','mount','拱窗画廊','拱形 画框']
+].map(([id,cat,name,tag])=>({id,cat,name,tag}));
+const hot=['instant','polaroid','cover','magazine','booth','korea1','negative','analog4','strip','journal','tape','korea2'];
+const restyled={korea0:'奶油压花相纸',color3:'月相拾色',analog4:'暗房校样'};
+function printDesign(out,item,w,h,id){
+ const u=Math.min(w,h),p=Math.ceil(u*(.047+state.pad/180)),img=item.img;
+ const dark=['instant','negative','analog4'].includes(id);
+ const paper=dark?'#171719':id==='journal'?'#eee9db':id==='booth'?'#eedbdd':id==='arch'?'#d9dfd4':'#fff9eb';
+ const ink=dark?'#fdf1d8':'#282722', accent=dark?'#ff9757':'#a53929';
+ const top=p+Math.ceil(u*(id==='cover'&&!options.hidden?.2:id==='arch'?.08:0));
+ const foot=p+Math.ceil(u*(id==='color3'?.16:options.hidden?0:id==='instant'?.14:.083));
+ const W=out.width=w+2*p,H=out.height=top+h+foot,c=out.getContext('2d');
+ const rect=(x,y,a,b,k)=>{c.fillStyle=k;c.fillRect(x,y,a,b)};
+ const dot=(x,y,r,k)=>{c.fillStyle=k;c.beginPath();c.arc(x,y,r,0,7);c.fill()};
+ function type(s,x,y,size,k=ink,font='monospace',align='left',width=w){
+  c.fillStyle=k;c.textAlign=align;c.textBaseline='middle';
+  c.font='bold '+size*u*Math.min(1.25,state.fontScale/100)+'px '+font;c.fillText(s,x,y,width);
+ }
+ rect(0,0,W,H,paper);
+ if(id==='journal')for(let i=0;i<Math.max(W,H);i+=u*.044){
+  rect(i,0,u*.001,H,'#afa894');rect(0,i,W,u*.001,'#afa894')
+ }
+ c.save();
+ if(id==='arch'){
+  const r=Math.min(w*.5,h*.47);c.beginPath();c.moveTo(p,top+h);c.lineTo(p,top+r);
+  c.arcTo(p,top,p+r,top,r);c.arcTo(p+w,top,p+w,top+r,r);c.lineTo(p+w,top+h);c.closePath();
+  c.clip();c.strokeStyle='#fff8de';c.lineWidth=u*.027;c.stroke();
+ }
+ if(id==='booth'){
+  const g=u*.025,vertical=h>=w,a=vertical?w:(w-g)/2,b=vertical?(h-g)/2:h;
+  for(let i=0;i<2;i++){
+   const x=p+(vertical?0:i*(a+g)),y=top+(vertical?i*(b+g):0);
+   const z=Math.max(a/w,b/h)*(1+i*.35);
+   c.save();c.beginPath();c.rect(x,y,a,b);c.clip();if(i)c.filter='grayscale(1)';
+   c.drawImage(img,x+(a-w*z)/2,y+(b-h*z)/2,w*z,h*z);c.restore()
+  }
+ }else c.drawImage(img,p,top,w,h);
+ c.restore();
+ const title=options.caption||options.place||state.signature;
+ let label=title||item.date||'', y=top+h+foot*.53;
+ if(id==='cover'){
+  type(title||'MUSE',W/2,top*.55,.194,'#9a2927','serif','center');
+  label=options.translation||'PHOTO  JOURNAL';type('VOL. 01',W-p,y,.029,ink,'monospace','right',w*.24)
+ }
+ if(id==='instant'){
+  c.strokeStyle='#ffffff44';c.lineWidth=u*.003;c.strokeRect(p,p,w,h);
+  type(label||'After hours',W/2,y,.055,ink,'serif','center');return
+ }
+ if(id==='negative'||id==='analog4'){
+  const side=id==='analog4',len=side?h:w,n=Math.ceil(len/(u*.081));
+  for(let i=0;i<n;i++)for(let j of [-1,1]){
+   const t=p+(i+.5)*len/n,r=u*.013;
+   if(side)rect(W/2+j*(w+p)/2-r,t-r*1.4,r*2,r*2.8,'#cbc3ad');
+   else rect(t-r*1.4,H/2+j*(h+p)/2-r,r*2.8,r*2,'#cbc3ad')
+  }
+  if(side&&options.hidden)return;
+  if(side){for(let i=0;i<10;i++)rect(p+i*w*.045,y-u*.015,w*.045,u*.03,'hsl(0,0%,'+i*11+'%)');type('PROOF  /  01',W-p,y,.03,accent,'monospace','right',w*.45)}
+  else type(title||'35 MM    ▶    01 A',p,H-foot*.29,.026,accent);
+  return
+ }
+ if(id==='color3'){
+  const colors=sampleColors(img);
+  colors.forEach((k,i)=>{const x=W/2+(i-2)*u*.164;dot(x,y,u*.063,k);
+    if(i!==2){c.save();c.beginPath();c.arc(x,y,u*.064,0,7);c.clip();dot(x+(i<2?-1:1)*u*(i===1||i===3?.066:.032),y,u*.064,paper);c.restore()}
+  });return
+ }
+ if(id==='korea0'){
+  for(let i=0;i<4;i++){
+   const x=i%2?W-p/2:p/2,b=i<2?p/2:H-p/2;
+   for(let a=0;a<6;a++)dot(x+p*.19*Math.cos(a*1.047),b+p*.19*Math.sin(a*1.047),p*.115,'#d1ac73');
+   dot(x,b,p*.104,'#8e633c')
+  }
+  c.strokeStyle='#bc975c';c.lineWidth=u*.002;c.strokeRect(p*.78,p*.78,w+p*.44,h+p*.44)
+ }
+ if(id==='journal'){
+  for(const j of [-1,1]){c.save();c.translate(W/2+j*w*.42,top);c.rotate(j*.35);rect(-u*.13,-u*.036,u*.26,u*.072,'#cb995fae');c.restore()}
+  label=label||'Field notes'
+ }
+ if(id==='booth'){label=title||'PHOTO BOOTH';type('01 + 02',W-p,y,.03,accent,'monospace','right',w*.23)}
+ if(id==='arch'||id==='korea0')type(label||'Lumière',W/2,y,.042,ink,'serif','center');
+ else type(label,p,y,.034,ink,'monospace','left',w*.7)
+}
+
+const gates=[
+ ['135','135 全画幅',36,24,'全幅 35mm 3:2'],
+ ['xpan','XPan 宽幅',65,24,'宽幅 135 65:24 TX-1'],
+ ['645','645 中画幅',56,41.5,'6×4.5 6*4.5 4:3'],
+ ['66','6×6 方幅',56,56,'1:1'],
+ ['67','6×7 经典',70,56,'5:4 4:5'],
+ ['68','6×8 中画幅',77,56,''],
+ ['69','6×9 中画幅',84,56,'3:2'],
+ ['612','6×12 宽幅',118,56,'全景'],
+ ['617','6×17 宽幅',168,56,'全景 3:1 GX617'],
+ ['624','6×24 超宽',224,56,'全景 4:1']
+].map(([key,name,a,b,tag],i)=>({id:'gate_'+key,name,cat:'gates',a,b,small:i<2,tag:[tag,i<2?'135':'120 中画幅',key,name.replace('×','*'),name.replace('×','x'),'底片 胶卷'].join(' ')}));
+const gateMap=new Map(gates.map(g=>[g.id,g]));
+const extras='Mamiya 玛米亚|Rolleiflex 禄来 Rollei|CONTAX 康泰时|YASHICA 雅西卡|Minolta 美能达|Konica 柯尼卡|Bronica 碧浪之家 勃朗尼卡|Voigtländer 福伦达 Voigtlander|Linhof 林哈夫|Sinar 仙娜|ALPA 阿尔帕|Seagull 海鸥|PearlRiver 珠江|Phoenix 凤凰相机|Noblex 诺宝|Horizon 地平线|Zenit 泽尼特|Kiev 基辅|LOMO 乐魔|Agfa 爱克发|RED 红龙|ARRI 阿莱|Blackmagic 黑魔法 BMPCC|TAMRON 腾龙|Tokina 图丽|TTArtisan 铭匠|7Artisans 七工匠|Viltrox 唯卓仕|Laowa 老蛙|Meizu 魅族|realme 真我|Nothing 无界|Nubia 努比亚|ZTE 中兴|Motorola 摩托罗拉|Sharp 夏普|Nokia 诺基亚|LG 乐金|Casio 卡西欧|Leitz 徕兹|Holga 霍尔加|Graflex 格拉菲|Wista 维斯塔|Minox 米诺克斯|Praktica 百佳|Harman 哈曼相机|Pentacon 潘太康|CHINON 启能|LeicaFlex 徕卡弗莱克斯'.split('|').map(v=>[v.split(' ')[0],v]);
+const aliases={SONY:'索尼 大法 Sony Alpha α ILCE',Apple:'苹果 iphone',LUMIX:'松下 Panasonic',OLYMPUS:'奥巴 奥林巴斯','OM SYSTEM':'奥巴 奥之心 OM Digital',FUJIFILM:'富士 Fuji',HASSELBLAD:'哈苏 哈蘇',ZEISS:'蔡司',Xiaomi:'小米 红米 Redmi',vivo:'维沃 iqoo',OPPO:'欧珀',GoPro:'狗扑',Google:'谷歌',RICOH:'理光 GR',Polaroid:'宝丽来 拍立得',LEICA:'莱卡 徕卡',Kodak:'柯达'};
+const makers=[...BRANDS.filter(b=>b.id!=='CUSTOM').map(b=>[b.id,b.id+' '+(aliases[b.id]||b.label.split('(').pop().replace(')',''))]),...extras,['CUSTOM','自定义 其他 custom']];
+const rolls=[];
+for(const row of `Kodak|柯达|ffc234|Portra 160~炮塔人像,Portra 400~炮塔人像,Portra 800~炮塔人像,Gold 200~金胶卷金200,UltraMax 400~奥创,ColorPlus 200~易拍,Ektar 100~艾克塔,Ektachrome E100~反转片,Tri-X 400~黑白,Tri-X 320,T-Max 100,T-Max 400,T-Max P3200,Pro Image 100,Vision3 50D 5203,Vision3 250D 5207,Vision3 200T 5213,Vision3 500T 5219,Double-X 5222,Plus-X 125,Kodachrome 64~柯达克罗姆,Aerochrome III 1443~红外
+HARMAN|哈曼 伊尔福 伊爾福 Ilford|ff653e|Phoenix II 200~蓝凤凰 blue phoenix 凤凰二代 凤凰2 phoenix2 凤凰II 蓝凤, Phoenix 200~红凤凰 red phoenix 凤凰一代 凤凰1,RED 125~红调,Switch Azure 125~蓝调
+LUCKY|乐凯 樂凱 国产|fa4e46|C200~彩色200 Color200,SHD 100~黑白,SHD 400~黑白,Super 200~彩色
+Shanghai|上海 上海牌 国产|64d5da|GP3 100~黑白,GP3 400~黑白
+ERA|公元 国产|ed564b|Pan 100~黑白
+FUJIFILM|富士 Fuji|58da98|C200,Superia X-TRA 400~超级亚,Superia Premium 400,Pro 400H~人像,Pro 160NS,Velvia 50~维尔维亚反转片,Velvia 100~反转片,Provia 100F~反转片,Neopan Acros 100 II~黑白,Neopan 400,Industrial 100~业务卷,Venus 800~维纳斯,Natura 1600~月光,Color 100,Color 200,Color 400,Astia 100F~反转片
+ILFORD|伊尔福 依尔福 黑白|e8e8de|HP5 Plus 400,FP4 Plus 125,Pan F Plus 50,Delta 100,Delta 400,Delta 3200,XP2 Super 400,SFX 200,Ortho Plus 80,Pan 100,Pan 400
+CineStill|电影卷 西尼 电影胶片|fd7e64|800T~钨丝灯,400D~日光,50D~日光,BwXX~黑白
+Kentmere|肯特米尔 凯特马 黑白|98b6ff|Pan 100,Pan 200,Pan 400
+FOMA|福马 黑白|70c1ed|Fomapan 100 Classic,Fomapan 200 Creative,Fomapan 400 Action,Retropan 320 Soft,Ortho 400
+ADOX|阿多克斯 爱多克斯|ff755e|CHS 100 II,CMS 20 II,Silvermax 100,Scala 50,Scala 160,Color Mission 200,HR-50
+Rollei|禄来|c7ccff|Retro 80S,Retro 400S,RPX 25,RPX 100,RPX 400,Infrared 400~红外,Superpan 200,Ortho 25 Plus
+Lomography|乐魔 洛莫 Lomo|ed90c0|Color Negative 100,Color Negative 400,Color Negative 800,LomoChrome Purple~紫调,LomoChrome Turquoise~绿松石,LomoChrome Metropolis~大都会,LomoChrome Color 92,LomoChrome Color 92 Sun-kissed~日晒,Berlin Kino 400~柏林,Potsdam Kino 100~波茨坦,Fantom Kino 8,Babylon Kino 13,Lady Grey 400,Earl Grey 100,Redscale XR
+ORWO|奥沃 狼牌 沃尔芬|ffac5c|Wolfen NC500,Wolfen NC400,UN54,N74 Plus
+Ferrania|费拉尼亚 意大利|efa47a|P30,P33,Orto
+AgfaPhoto|爱克发 Agfa|ff6061|APX 100,APX 400,Vista Plus 200,Vista Plus 400,Precisa CT 100
+Bergger|贝杰 伯格|efd6b5|Pancro 400
+Film Washi|和纸 和紙|ead9bd|W 25,S 50,Z 400,X 100
+JCH|日本相机猎人 街拍|ff4648|StreetPan 400
+KONO!|科诺|59c6f1|Original Candy,Original Sunstroke,Original Moonstruck
+Dubblefilm|双重胶片 双曝|f597cb|Bubblegum 400~泡泡糖,Apollo 400~阿波罗,Pacific 400~太平洋,Sunset 400~日落,Stereo 400
+Revolog|雷沃洛格 特效|89dfbd|Kosmos,Rasp,Tesla I,Volvox,Kolor
+Polaroid|宝丽来 拍立得|91b3ff|Color 600,B&W 600,Color SX-70,Color i-Type
+Instax|富士 拍立得|b4d9fc|Mini,Wide,Square
+Silberra|银堡 俄罗斯|adc7f2|Color 50,Color 100,Color 160
+CatLABS|猫实验室|c0db86|X FILM 80 II,X FILM 320 Pro
+Kosmo Foto|宇宙 相机|ff6355|Mono 100,Agent Shadow 400
+SantaColor|圣诞彩色|e7725a|100
+WOLFEN|沃尔芬|f8b348|NP100`.split('\n')){
+ const [make,cn,hex,models]=row.split('|');
+ for(let token of models.split(',')){
+ const [model,alias='']=token.trim().split('~'),title=make+' '+model;
+ const color=model.startsWith('Phoenix II')?'68abff':model.includes('Purple')?'c592ff':model.includes('Portra')?'ffbb84':hex;
+ rolls.push({title,make,model,color:'#'+color,id:'roll_'+title.replace(/\W/g,'_'),name:model.startsWith('Phoenix')?(alias.startsWith('蓝')?'蓝凤凰 II':'红凤凰 I'):make+' '+model,cat:'film',tag:[title,cn,alias,make+model,'胶卷 胶片 底片 film',cn.split(' ')[0]+model].join(' ')});
+ }}
+const models=Object.fromEntries(`SONY|α1 II,α1,α9 III,α9 II,α7R V,α7R IV,α7R III,α7 IV,α7 III,α7 II,α7S III,α7C II,α7CR,α7C,α6700,α6600,α6400,α6000,ZV-E10 II,ZV-E10,ZV-1,RX100 VII,RX1R II
+Nikon|Z9,Z8,Z7 II,Z7,Z6 III,Z6 II,Z6,Z5 II,Z5,Zf,Z fc,Z50 II,Z50,Z30,D6,D850,D810,D780,D750,D700,D500,D7500,D3500
+Canon|EOS R1,EOS R3,EOS R5 Mark II,EOS R5,EOS R6 Mark II,EOS R6,EOS R7,EOS R8,EOS R10,EOS R50,EOS R100,EOS R,EOS RP,EOS 5D Mark IV,EOS 5D Mark III,EOS 6D Mark II,EOS 90D,EOS M50 Mark II,PowerShot G7 X Mark III
+FUJIFILM|X100VI,X100V,X100F,X-T5,X-T4,X-T3,X-T50,X-T30 II,X-Pro3,X-Pro2,X-H2S,X-H2,X-S20,X-S10,X-E5,X-E4,X-M5,GFX100RF,GFX100 II,GFX100S II,GFX100S,GFX 50S II,GFX 50R
+HASSELBLAD|X2D 100C,X1D II 50C,X1D-50c,907X CFV 100C,907X 50C,H6D-100c
+LEICA|M11,M11-P,M11 Monochrom,M10,M10-P,Q3,Q3 43,Q2,Q,SL3,SL2,SL2-S,D-Lux 8
+RICOH|GR IV,GR IIIx,GR III,GR II,GR,GXR
+PENTAX|K-1 Mark II,K-1,K-3 Mark III,K-70,KP,645Z,645D
+LUMIX|S1RII,S1H,S5IIX,S5II,S5,S9,GH7,GH6,GH5,G9II,G9,GX9
+OM SYSTEM|OM-1 Mark II,OM-1,OM-3,OM-5 Mark II,OM-5,TG-7
+OLYMPUS|E-M1 Mark III,E-M1 Mark II,E-M5 Mark III,E-M10 Mark IV,PEN-F,E-P7,E-PL10,TG-6
+SIGMA|fp L,fp,sd Quattro,dp2 Quattro,DP2 Merrill
+Kodak|PIXPRO FZ55,PIXPRO FZ45,PIXPRO AZ405
+Apple|iPhone 17 Pro Max,iPhone 17 Pro,iPhone 16 Pro Max,iPhone 16 Pro,iPhone 15 Pro Max,iPhone 15 Pro,iPhone 14 Pro
+Xiaomi|15 Ultra,14 Ultra,13 Ultra,12S Ultra,15 Pro,14 Pro
+vivo|X200 Ultra,X200 Pro,X100 Ultra,X100 Pro,X90 Pro+
+OPPO|Find X8 Ultra,Find X8 Pro,Find X7 Ultra,Find X6 Pro
+HUAWEI|Pura 80 Ultra,Pura 70 Ultra,Mate 70 Pro,P60 Pro
+Samsung|Galaxy S25 Ultra,Galaxy S24 Ultra,Galaxy S23 Ultra
+Google|Pixel 9 Pro,Pixel 8 Pro,Pixel 7 Pro
+DJI|Mavic 3 Pro,Mavic 3,Air 3S,Mini 4 Pro,Osmo Pocket 3,Osmo Action 5 Pro
+GoPro|HERO13 Black,HERO12 Black,HERO11 Black
+Insta360|X5,X4,X3,Ace Pro 2
+Phase One|IQ4 150MP,IQ3 100MP
+Casio|EX-ZR1000,EX-ZR1500,EX-ZR3500
+Minolta|DiMAGE A1,DiMAGE A2,DYNAX 7D
+ZEISS|ZX1`.split('\n').map(line=>{let [make,s]=line.split('|');return [make,s.split(',')]}));
+const mechanical={HASSELBLAD:['503CW','500C/M','501CM','XPan','XPan II'],Nikon:['F','F2','F3','F4','F5','F6','FM2','FM3A'],Canon:['AE-1','A-1','F-1','EOS-1V'],FUJIFILM:['TX-1','TX-2','GW690 III','GA645','GX617'],LEICA:['M3','M4','M6','M7','MP'],Mamiya:['645 Pro','RB67','RZ67','7 II'],PENTAX:['67','67 II','645N','K1000'],CONTAX:['T2','T3','G1','G2'],OLYMPUS:['OM-1','OM-2','μ-II'],RICOH:['GR1','GR1s'],Minolta:['X-700','X-300'],Rolleiflex:['2.8F','3.5F'],YASHICA:['T4','Mat-124G'],Polaroid:['SX-70','600'],Seagull:['4A','4B']};
+const cnNames={SONY:'索尼',FUJIFILM:'富士',Apple:'苹果',HASSELBLAD:'哈苏',OLYMPUS:'奥林巴斯','OM SYSTEM':'奥之心',ZEISS:'蔡司',LEICA:'徕卡',LUMIX:'松下',Xiaomi:'小米',Nikon:'尼康',Canon:'佳能',CUSTOM:'自定义',Kodak:'柯达',Polaroid:'宝丽来',GoPro:'GoPro',DJI:'大疆',LG:'LG',vivo:'vivo',OPPO:'OPPO',Harman:'哈曼',LOMO:'乐魔',Agfa:'爱克发',Rollei:'禄来'};
+function localName(m){return cnNames[m]||makers.find(x=>x[0]===m)?.[1].match(/[一-龥]+/)?.[0]||m}
+const rollNames=Object.fromEntries(rolls.map(s=>[s.make,s.tag.slice(s.title.length+1).split(' ')[0]]));
+const rollCamera={FUJIFILM:['FUJIFILM','Instax'],Harman:['HARMAN'],LOMO:['Lomography'],Agfa:['AgfaPhoto'],Rolleiflex:['Rollei']};
+const sameRoll=m=>rollCamera[m]||[m].filter(k=>rollNames[k]);
+const listModels=m=>[...models[m]||[],...mechanical[m]||[]];
+const keyModel=v=>fold(v).replace(/α/g,'a');
+const modelHit=(make,q)=>listModels(make).find(v=>[v,make+v,localName(make)+v].some(n=>keyModel(n)===keyModel(q)));
+function subcat(s){
+ if(s.title)return 'roll:'+s.make;
+ if(s.make)return 'body:'+s.make;
+ if(s.cat==='brand')return 'universal';
+ if(['instant','polaroid','korea1','booth','analog0'].includes(s.id))return 'instantPrint';
+ if(['negative','strip','slide','film_120'].includes(s.id)||s.cat==='analog')return 'filmEdge';
+ return s.cat
+}
+const paths={universal:'通用参数框',instantPrint:'拍立得与自拍亭',filmEdge:'片边与扫描',...labels,all:'分类',full:'全部边框',hot:'热门'};
+function goSection(key,title,id,model){
+ state.cat=key;paths[key]=title;onlyStars=false;$('favOnly').classList.remove('lit');$('searchFrame').value='';
+ if(id){
+  const o=cfg();o.style=id;o.model=model||'';
+  if(labMap.get(id)?.title){o.camera='';o.paper=false}
+  updateBrandPanelVisibility();updatePreview()
+ }
+ renderStyleGrid();$('styleGrid').scrollTop=0;
+}
+function browse(initial){
+ const d=$('vPanel');
+ const key='browse311'+(prefs.simple?'easy':'pro'),mem={scroll:{},...readStorage(key)};
+ const entry=initial==='makers'?'brand':'category';
+ let page='',restoreBox=null;
+ function save(){
+  if(!page)return;
+  mem.scroll[page]=d.scrollTop;
+  if(page==='home')mem.group=d.querySelector('details[open] summary')?.textContent||'';
+  persist(key,mem)
+ }
+ function visit(next){
+  save();page=next;mem[entry]=page;
+  if(page.startsWith('camera:')||page.startsWith('stock:'))mem.category=page;
+  if(page.startsWith('camera:'))mem.brand=page;
+  persist(key,mem);
+  requestAnimationFrame(()=>{if(page===next&&d.open)d.scrollTop=mem.scroll[next]||0})
+ }
+ function exit(){save();page='';d.oncancel=null;d.close()}
+ d.oncancel=()=>{save();page='';d.oncancel=null};
+ function btn(el,title,act,cls=''){
+  const b=document.createElement('button');b.textContent=title;b.className=cls;b.onclick=act;el.append(b);return b
+ }
+ function section(title,back){
+  d.replaceChildren();const head=document.createElement('h3');d.append(head);
+  if(back)btn(head,'‹ 返回',back);
+  head.append(title);btn(head,'关闭',exit);d.scrollTop=0;
+ }
+ function grid(label,three=false){
+  if(label){const t=document.createElement('small');t.textContent=label;d.append(t)}
+  const el=document.createElement('section');if(three)el.className='three';d.append(el);return el
+ }
+ function choose(k,title,id,model){mem.selected=k;goSection(k,title,id,model);exit()}
+ function company(m){
+  visit("camera:"+m);
+  const n=localName(m),id=portraitFrames.find(s=>s.make===m&&!s.combo).id;
+  section(n===m?n:n+'  '+m,()=>companies());
+  const use=v=>choose('body:'+m,n,id,v);
+  const base=grid('相机水印');
+  btn(base,'自动读取机型',()=>use(''));btn(base,'自填机型',()=>{choose('body:'+m,n,id);if(prefs.simple)customQuick();else $('labBtn').click()});
+  if(sameRoll(m).length){
+   const r=grid(n+' · 胶卷');
+   for(const a of sameRoll(m))btn(r,a+'  ›',()=>showRoll(a,()=>company(m),m))
+  }
+  for(const [label,arr] of [['数码',models[m]],['胶片相机',mechanical[m]]]){
+   if(!arr)continue;
+   const g=grid(n+' · '+label);
+   for(const v of arr)btn(g,v,()=>use(v),cfg().model===v?'on':'')
+  }
+ }
+ function customQuick(){
+  section('填写机型');const input=document.createElement('input');input.placeholder='相机型号';input.maxLength=65;d.append(input);
+  btn(d,'应用',()=>{quick.model=input.value.trim();updatePreview();d.close()});d.showModal()
+ }
+ function showRoll(a,back,m=""){
+  visit("stock:"+a+":"+m);
+  const n=rollNames[a];section(n+' · 胶卷',back);
+  const g=grid(a);
+  for(const s of rolls.filter(s=>s.make===a))btn(g,s.model+(a==='HARMAN'&&s.model.startsWith('Phoenix')?' · '+s.name:''),()=>choose('roll:'+a,n+'胶卷',s.id),getModeStyle()===s.id?'on':'')
+ }
+ function companies(){
+  visit("companies");
+  section('按品牌选',home);
+  const q=document.createElement('input');q.type='search';q.placeholder='搜品牌或机型，如索尼、X-T5';d.append(q);
+  const results=document.createElement('div');d.append(results);
+  const order=['SONY','Nikon','Canon','FUJIFILM','HASSELBLAD','LEICA','RICOH','LUMIX','OM SYSTEM','OLYMPUS','PENTAX','SIGMA'];
+  const others=makers.map(a=>a[0]).filter(m=>!order.includes(m)).sort((a,b)=>a.localeCompare(b));
+  q.oninput=()=>{
+   results.replaceChildren();
+   for(const [title,arr] of [['常用品牌',order],['其他品牌 · A–Z',others]]){
+    const show=arr.filter(m=>keyModel(makers.find(a=>a[0]===m)[1]+localName(m)).includes(keyModel(q.value))||listModels(m).some(v=>keyModel(v).includes(keyModel(q.value))));
+    if(!show.length)continue;
+    const g=grid(title);results.append(g.previousSibling,g);
+    for(const m of show){
+     const b=btn(g,localName(m),()=>company(m),'maker');
+     const sub=document.createElement('span');sub.textContent=m;b.append(sub)
+    }
+   }
+   if(!results.children.length)btn(results,'自定义机型',()=>company('CUSTOM'));
+  };q.oninput()
+ }
+ function films(){
+  visit("films");
+  section('胶卷与片边',home);
+  const p=grid('按外观');for(const key of ['filmEdge','instantPrint'])btn(p,paths[key],()=>choose(key,paths[key]),mem.selected===key?'on':'');
+  const g=grid('按胶卷厂牌');
+  for(const a of Object.keys(rollNames)){
+   const b=btn(g,rollNames[a],()=>showRoll(a,films),'maker');const sub=document.createElement('span');sub.textContent=a;b.append(sub)
+  }
+ }
+ function home(){
+  visit("home");
+  section('边框分类');
+  const root=grid('');
+  btn(root,'按品牌选  ›',companies,'maker on');btn(root,'胶卷与片边  ›',films,'maker on');
+  const jumps=grid('',!prefs.simple);
+  for(const [k,n] of (prefs.simple?[['all','热门推荐'],['full','全部']]:[['all','首页'],['hot','热门'],['full','全部']]))btn(jumps,n,()=>choose(k,k==='all'?'分类':n));
+  for(const [name,keys] of [['摄影与装裱',['universal','minimal','pro','mount','classic','color']],['人文与生活',['japan','trip','korea','ins','movie','retro']],['艺术与创意',['art','vision','creative','collection']]]){
+   const box=document.createElement('details');box.name='navGroups';box.className='navGroup';d.append(box);
+   const line=document.createElement('summary');line.textContent=name;box.append(line);
+   const g=grid('');box.append(g);
+   for(const k of keys)btn(g,paths[k],()=>choose(k,paths[k]),mem.selected===k?'on':'');
+   if(mem.group===name){restoreBox=box;box.open=true}
+   box.ontoggle=()=>{
+    if(!box.isConnected)return;
+    if(box===restoreBox){restoreBox=null;return}
+    if(box.open){for(const peer of d.querySelectorAll('details'))if(peer!==box)peer.open=false;box.scrollIntoView({block:'nearest'})}
+   }
+  }
+ }
+ const [route,arg,owner]=(mem[entry]||'').split(':');
+ if(route==='camera'&&makers.some(([m])=>m===arg))company(arg);
+ else if(route==='stock'&&rollNames[arg])showRoll(arg,owner?()=>company(owner):films,owner);
+ else if(route==='films')films();
+ else if(route==='companies'||(!route&&initial==='makers'))companies();
+ else home();
+ d.showModal();d.scrollTop=mem.scroll[page]||0
+}
+
+const portraitFrames=makers.flatMap(([make,keywords])=>[false,true].map(combo=>({id:(combo?'lab_':'sign_')+make.replace(/ /g,'_'),make,combo,cat:'brand',name:localName(make)+(combo?' · 相纸':' · 署标'),tag:keywords+(combo?' 相纸 品牌组合 黑边':' 专属 水印 摄影参数 数码')})));
+const labMap=new Map([...portraitFrames,...rolls].map(a=>[a.id,a]));
+const fold=x=>String(x).normalize('NFKC').toLowerCase().replace(/[\s_·+\-×*./()]/g,'');
+function hits(s,q){
+ if(s.cat==='brand'&&s.make&&modelHit(s.make,q))return true;
+ const keys=fold([s.name,s.tag,labels[s.cat],s.id].join(' '));
+ const words=q.toLowerCase().replace(/伊尔福|哈曼/gu,m=>/凤凰/.test(q)?'':m).replace(/([一-龥])([a-z0-9])/gi,'$1 $2').replace(/([a-z0-9])([一-龥])/gi,'$1 $2').split(/[ +]+/).filter(Boolean);
+ return words.every(word=>keys.includes(fold(word)));
+}
+let prefs={simple:false,tone:'system',color:'#ff7958',glass:false,...readStorage('look3')};
+const common=()=>({format:'',direction:'自动',fit:false,pan:50,roll:'',camera:'',model:'',custom:'',leak:false,stockText:'',paper:false});
+const quick={...common(),style:'smart'};
+function cfg(){return prefs.simple?quick:state}
+function actualBrand(item){return item.brand==='CUSTOM'?item.realBrand||item.brand:item.brand}
+function applyFormat(img,edge){
+ const o=cfg(),g=gateMap.get(o.format);
+ if(!g)return img;
+ const w=img.naturalWidth||img.width,h=img.naturalHeight||img.height;
+ const vertical=o.direction==='竖幅'||(o.direction==='自动'&&h>w);
+ const ratio=vertical?g.b/g.a:g.a/g.b;
+ const longest=Math.min(edge||Infinity,Math.max(w,h),o.fit?Infinity:Math.min(w,h*ratio)*Math.max(1,1/ratio));
+ const W=Math.max(1,Math.round(longest*Math.min(1,ratio))),H=Math.max(1,Math.round(longest/Math.max(1,ratio)));
+ if(W*H>64000000)throw Error('照片过大');
+ const t=surface(W,H),c=t.getContext('2d'),k=o.fit?Math.min(W/w,H/h):Math.max(W/w,H/h),pos=o.fit?.5:o.pan/100;
+ c.fillStyle='#101010';c.fillRect(0,0,W,H);c.drawImage(img,(W-w*k)*pos,(H-h*k)*pos,w*k,h*k);
+ return t
+}
+function printLab(out,item,w,h,s){
+ const o=cfg(),stock=s.title?s:labMap.get(o.roll),film=!!s.title||s.combo;
+ const maker=s.title?o.camera||actualBrand(item):s.make||actualBrand(item);
+ const word=maker==='CUSTOM'?o.custom:maker;
+ const model=o.model||(maker===actualBrand(item)?item.model:'')||'';
+ const title=film?(s.title?s.title:o.stockText||stock?.title||''):'';
+ const u=Math.min(w,h),p=Math.ceil(u*(.035+state.pad*.0025)),b=film?Math.ceil(.014*u):0;
+ const strip=s.title&&!o.paper,acl=stock?.color||'#e7bb70';
+ const foot=options.hidden?p:Math.round(u*(strip?.16:film?.245:.155)),W=out.width=w+2*(p+b),H=out.height=h+p+2*b+foot;
+ const c=out.getContext('2d'),x=p+b,y=x;
+ c.fillStyle=strip?'#151516':'#ffffff';c.fillRect(0,0,W,H);
+ c.save();c.shadowColor='#0003';c.shadowBlur=.014*u;c.shadowOffsetY=.005*u;c.fillStyle='#100f0d';c.fillRect(p,p,w+2*b,h+2*b);c.restore();
+ c.drawImage(item.img,x,y,w,h);
+ if(film&&o.leak){
+  c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.globalCompositeOperation='screen';
+  for(const [a,d,r] of [[1,.18,.23],[1,.48,.104],[.94,.14,.09]]){
+   const g=c.createRadialGradient(x+w*a,y+h*d,0,x+w*a,y+h*d,u*r);
+   ['#fffdda','#ff9f31c0','#ff321163','#ff351100'].forEach((k,i)=>g.addColorStop([0,.38,.68,1][i],k));
+   c.fillStyle=g;c.fillRect(x,y,w,h)
+  }c.restore()
+ }
+ const top=y+h+b;
+ function text(t,xx,yy,size,color,font='sans-serif',align='center',limit=w){
+  if(!t)return;
+  c.textAlign=align;c.textBaseline='middle';c.fillStyle=color;
+  const px=size*u*Math.min(1.12,state.fontScale/100);
+  c.font=font.replace('@',px+'px');c.fillText(t,xx,top+u*yy,limit)
+ }
+ if(strip){
+  const sequence=Array.from(stock.title).map(a=>a.charCodeAt(0));
+  const key=stock.make;
+  c.fillStyle=acl;
+  if(key==='Kodak'){
+   c.fillRect(x,y-u*.038,w,u*.007);c.fillRect(x,top+.025*u,.011*u,.09*u);
+   c.fillStyle='#e44835';c.fillRect(x,top+.025*u,.011*u,.035*u)
+  }else if(key==='HARMAN'){
+   for(let i=0;i<4;i++) {c.beginPath();c.moveTo(x+i*.024*u,p*.79);c.lineTo(x+(.02+i*.024)*u,p*.79);c.lineTo(x+(.05+i*.024)*u,p*.23);c.fill()}
+   c.fillRect(x,top+.03*u,.008*u,.08*u)
+  }else if(key==='ILFORD'||key==='Kentmere'){
+   c.fillRect(x,p*.32,.29*u,.012*u);c.fillRect(x,p*.63,.29*u,.003*u);c.fillRect(x,top+.025*u,.008*u,.09*u)
+  }else if(['LUCKY','ERA','Shanghai'].includes(key)){
+   c.beginPath();c.arc(x+.019*u,p*.5,.018*u,0,7);c.fill();c.fillRect(x+.048*u,p*.43,.25*u,.006*u);
+   c.fillRect(x,top+.025*u,.009*u,.09*u)
+  }else if(key==='FUJIFILM'){
+   c.fillRect(x,p*.39,.23*u,.01*u);c.fillStyle='#ff4336';c.fillRect(x+.24*u,p*.39,.035*u,.01*u);c.fillRect(x,top+.032*u,.009*u,.072*u)
+  }else {
+   c.fillRect(x,top+.027*u,u*.01,u*.088);
+   for(let i=0;i<5;i++)c.fillRect(x+i*.027*u,p*.25,.018*u,p*.5)
+  }
+  c.fillStyle=acl;
+  let ix=x+w;
+  for(const n of sequence.slice(0,15)){let a=(n%4+1)*u*.0026;ix-=a;c.fillRect(ix,p*.23,a,p*.54);ix-=u*.004}
+  text(stock.make.toUpperCase(),x+u*.029,.047,.032,acl,key==='HARMAN'||key==='LUCKY'?'italic bold @ sans-serif':key==='Kodak'?'bold @ serif':'bold @ sans-serif','left',w*.45);
+  text(stock.model,x+u*.029,.095,.033,'#f7f5ed','bold @ monospace','left',w*.54);
+  text(word,x+w,.047,.032,'#fff','bold @ sans-serif','right',w*.38);
+  text(model,x+w,.095,.023,'#ddd','@ sans-serif','right',w*.38);
+  return
+ }
+ if(options.hidden)return;
+ const hass=maker==='HASSELBLAD',ink=maker==='Canon'?'#b31a22':maker==='LEICA'?'#be1721':'#171717';
+ const family=hass?'italic bold @ serif':/SONY|Canon|PENTAX|MINOLTA|Rolleiflex/i.test(maker)?'bold @ serif':/Nikon|LEICA|LUMIX|DJI/.test(maker)?'italic bold @ sans-serif':'bold @ sans-serif';
+ const fontWord=hass?Array.from(word).join(' '):word;
+ if(!film){
+  const mark=({vivo:'vivo_word',OPPO:'oppo_word',SONY:'sony_alpha',HASSELBLAD:'hassel_h'})[maker]||BRAND_MAP[maker]?.variants[0]?.id;
+  const size=u*.061;
+  if(mark&&mark!=='none'&&measureBadgeWidth(mark,size)<w*.35)drawBadgeVariant(c,mark,x,top+u*.047,size,false);
+  else text(word,x,.076,.046,ink,family,'left',w*.37);
+  text([word,model&&model.toLowerCase().startsWith((word||'').toLowerCase())?'':model].filter(Boolean).join(' ')+(model&&word&&model.toLowerCase().startsWith(word.toLowerCase())?model.slice(word.length):''),x+w,.053,.033,'#222','bold @ sans-serif','right',w*.58);
+  text(getParamString(item)||state.signature,x+w,.103,.024,'#555','@ monospace','right',w*.59);return
+ }
+ text(fontWord,W/2,.074,.048,ink,family);
+ if(hass)text('C R E A T E   T O   I N S P I R E',W/2,.115,.016,'#242424','@ sans-serif');
+ text(model||state.signature,W/2,.158,.024,'#555','@ sans-serif');
+ text(title,W/2,.195,.023,'#555','@ sans-serif');
+ if(stock){c.fillStyle=acl;c.fillRect(W/2-.033*u,top+.222*u,.066*u,.003*u)}
+}
+const media=matchMedia('(prefers-color-scheme:light)');
+function theme(){
+ const day=prefs.tone==='light'||prefs.tone==='system'&&media.matches;
+ const body=document.body;body.classList.toggle('easy',prefs.simple);body.classList.toggle('day',day);body.classList.toggle('glass',prefs.glass);
+ const parts=prefs.color.slice(1).match(/../g).map(v=>parseInt(v,16));
+ const l=parts[0]*.299+parts[1]*.587+parts[2]*.114;
+ const accent=parts.map(a=>Math.round(day&&l>148?a*135/l:!day&&l<110?a+(255-a)*.48:a));
+ body.style.setProperty('--accent','rgb('+accent.join(',')+')');
+ body.style.setProperty('--contrast',accent[0]*.299+accent[1]*.587+accent[2]*.114>150?'#111':'#fff');
+ $('look').textContent=prefs.simple?'简约 ▾':'专业 ▾';
+ persist('look3',prefs)
+}
+function getModeStyle(){return prefs.simple?quick.style:state.style}
+function bindSettings(){
+ const dlg=document.createElement('dialog');dlg.id='vPanel';document.body.append(dlg);
+ function begin(title){
+  dlg.innerHTML='<h3>'+title+'<button id="done">完成</button></h3>';
+  $('done').onclick=()=>dlg.close();dlg.scrollTop=0
+ }
+ function create(tag,txt,root=dlg){
+  const e=document.createElement(tag);e.textContent=txt;root.append(e);return e
+ }
+ function row(title,arr,selected,fn,cls=''){
+  if(title)create('small',title);
+  const root=create('section','');root.className=cls;
+  for(const [key,name] of arr){
+   const btn=create('button',name,root);btn.classList.toggle('on',key===selected);
+   btn.onclick=()=>{fn(key);updatePreview()}
+  }
+ }
+ function view(){
+  begin('界面与主题');
+  row('界面模式',[[true,'简约 · 自动识别'],[false,'专业 · 自定义']],prefs.simple,k=>{
+   prefs.simple=k;theme();document.querySelector('[data-page=frames]').click();
+   $('category').value=state.cat='all';$('searchFrame').value='';onlyStars=false;$('favOnly').classList.remove('lit');
+   $('exportToggle').textContent=k?'保存':'导出';renderStyleGrid();view()
+  });
+  row('外观',[['light','白天'],['dark','夜间'],['system','跟随系统']],prefs.tone,k=>{prefs.tone=k;theme();view()},'three');
+  create('small','主题色 · 最后一格自定义');
+  const tones=create('section','');tones.className='tones';
+  for(const [i,hex] of ['#ed485d','#ff7958','#edba30','#33ba77','#22bcc7','#498fff','#aa77fa'].entries()){
+   const b=create('button',prefs.color===hex?'✓':'',tones);b.style.background=hex;
+   b.ariaLabel='红橙黄绿青蓝紫'[i]+'色';b.onclick=()=>{prefs.color=hex;theme();view()}
+  }
+  const color=create('input','',tones);color.type='color';color.value=prefs.color;color.ariaLabel='自定义主题色';
+  color.oninput=()=>{prefs.color=color.value;theme()};color.onchange=view;
+  row('面板背景',[[false,'纯色'],[true,'透明 · 磨砂']],prefs.glass,k=>{prefs.glass=k;theme();view()});
+  create('small',prefs.simple?'识别照片比例与相机，保留原图。选好边框后直接保存 JPG。':'画幅作用于框内照片。调整页中的输出比例控制整张成品。')
+ }
+ function format(){
+  begin('照片画幅');
+  const img=state.current.img,w=img.naturalWidth||img.width,h=img.naturalHeight||img.height;
+  const near=gates.find(g=>Math.abs(Math.max(w,h)/Math.min(w,h)-g.a/g.b)<.006);
+  row('',[['','自动 · '+w+'×'+h+(near?' ≈ '+near.a+':'+near.b:'')],...gates.map(g=>[g.id,g.name])],state.format,k=>{state.format=k;format()});
+  if(state.format){
+   row('方向',['自动','横幅','竖幅'].map(k=>[k,k]),state.direction,k=>{state.direction=k;format()},'three');
+   row('取景',[[false,'铺满裁切'],[true,'完整留边']],state.fit,k=>{state.fit=k;format()});
+   if(!state.fit){create('small','取景位置');const p=create('input','');p.type='range';p.value=state.pan;p.oninput=()=>{state.pan=+p.value;updatePreview()}}
+  }
+ }
+ function lab(){
+  begin('机型与落款');
+  const s=labMap.get(state.style);if(!s)return;
+  function input(label,key){
+   create('small',label);const i=create('input','');i.value=state[key];i.maxLength=65;
+   i.oninput=()=>{state[key]=i.value;updatePreview()}
+  }
+  if(s.title){
+   row(s.title,[[false,'暗房片边'],[true,'白底品牌']],state.paper,k=>{state.paper=k;lab()});
+   const picker=create('details','');picker.className='navGroup';
+   create('summary','相机 · '+(state.camera?localName(state.camera):'自动读取 EXIF'),picker);
+   const search=create('input','',picker);search.placeholder='搜索相机品牌';search.type='search';
+   const choices=create('section','',picker);
+   const chooseBrand=k=>{state.camera=k;state.model='';lab();updatePreview()};
+   search.oninput=()=>{
+    choices.replaceChildren();create('button','自动读取 EXIF',choices).onclick=()=>chooseBrand('');
+    for(const [id,name] of makers)if(fold(name+localName(id)).includes(fold(search.value)))create('button',localName(id),choices).onclick=()=>chooseBrand(id);
+   };search.oninput()
+
+  }
+  if((s.title?state.camera:s.make)==='CUSTOM')input('自定义品牌','custom');
+  const m=s.title?state.camera||actualBrand(state.current):s.make;
+  input('机型 · 留空自动匹配','model');
+  const modelBox=dlg.lastElementChild;
+  if(listModels(m).length){
+   const more=create('details','');more.className='navGroup';create('summary','选择'+localName(m)+'机型',more);
+   for(const [type,arr] of [['数码',models[m]],['胶片相机',mechanical[m]]]){
+    if(!arr)continue;
+    create('small',type,more);const group=create('section','',more);
+    for(const a of arr)create('button',a,group).onclick=()=>{modelBox.value=state.model=a;more.open=false;updatePreview()}
+   }
+  }
+  if(s.combo){
+   const info=create('small','胶卷 · '+(labMap.get(state.roll)?.title||'未指定'));
+   const q=create('input','');q.placeholder='搜索胶卷，如蓝凤凰、乐凯、Portra';
+   const results=create('div','');results.className='results';
+   q.oninput=()=>{results.replaceChildren();for(const r of [{id:'',title:'不显示胶卷'},...rolls.filter(s=>hits(s,q.value))]){
+    const b=create('button',r.title,results);b.classList.toggle('on',state.roll===r.id);
+    b.onclick=()=>{state.roll=r.id;state.stockText='';dlg.querySelectorAll('input')[dlg.querySelectorAll('input').length-1].value='';info.textContent='胶卷 · '+r.title;results.replaceChildren();q.value='';updatePreview()}
+   }};
+   q.onfocus=q.oninput;
+   input('自定义胶卷名 · 优先于所选型号','stockText')
+  }
+  if(s.combo||s.title)row('漏光效果',[[false,'关闭'],[true,'暖色漏光']],state.leak,k=>{state.leak=k;lab()});
+ }
+ function open(fn){fn();dlg.showModal();dlg.scrollTop=0}
+ $('look').onclick=()=>open(view);$('formatBtn').onclick=()=>open(format);$('labBtn').onclick=()=>open(lab);
+ media.addEventListener('change',theme);theme();
+ if(prefs.simple)$('exportToggle').textContent='保存'
+}
+function renderQuick(canvas,item,edge){
+ const old={...state},ops={...options};
+ try{
+  Object.assign(state,{style:quick.style,pad:10,fontScale:100,signature:'',showBadge:true,autoBadge:true,barTheme:'white',showDate:false,showLens:true});
+  Object.assign(options,{hidden:false,paint:'',layout:'',caption:'',translation:'',place:'',coords:''});
+  renderFrame(canvas,item,edge)
+ }finally{Object.assign(state,old);Object.assign(options,ops)}
+}
+
+const STYLES = [...fresh,
+  ...additions.map(a=>restyled[a.id]?{...a,name:restyled[a.id],tag:a.name}:a),
   ...collection,
   ...creative,
   { id: 'brand_bar', cat: 'brand', name: '品牌徽标底栏', bg: 'linear-gradient(180deg,#2c3e50 68%,#fff 68%)', tag: 'ZEISS', darkTxt: false },
@@ -1466,7 +2193,10 @@ const STYLES = [
   { id: 'overlay', cat: 'classic', name: '无框渐变水印', bg: 'linear-gradient(180deg,#0ea5e9,#0f172a)', tag: '无框' }
 ];
 
-const state = {
+const stockLinks={film_portra:'roll_Kodak_Portra_400',film_fuji:'roll_FUJIFILM_Superia_X_TRA_400',film_ilford:'roll_ILFORD_HP5_Plus_400',film_800t:'roll_CineStill_800T'};
+const smart={id:'smart',name:'自动识别',cat:'brand',tag:'自动 智能 EXIF'};
+STYLES.push(...rolls,...portraitFrames);
+const state = {...common(),
   cat: 'all',
   style: 'brand_bar',
   barTheme: 'white',
@@ -2162,7 +2892,7 @@ function draw35mmFilm(ctx, targetCanvas, img, iw, ih, base, fScale, item, cfg) {
 
   const holeW = Math.round(borderH * 0.34);
   const holeH = Math.round(borderH * 0.42);
-  const step = Math.round(holeW * 1.85);
+  const step = Math.max(1,Math.round(holeW * 1.85));
   ctx.fillStyle = cfg.hole;
   for (let x = sidePad; x < cw - holeW; x += step) {
     roundRect(ctx, x, borderH * 0.28, holeW, holeH, holeW * 0.22); ctx.fill();
@@ -2203,6 +2933,8 @@ function renderFrame(targetCanvas, item, maxEdge = 1600) {
   }
   const iw = Math.max(1,Math.round(origW * scale));
   const ih = Math.max(1,Math.round(origH * scale));
+  if(state.style==='smart'||labMap.has(state.style))return printLab(targetCanvas,item,iw,ih,labMap.get(state.style)||smart);
+  if(restyled[state.style]||fresh.some(a=>a.id===state.style))return printDesign(targetCanvas,item,iw,ih,state.style);
   if(state.style==='bare'){
     targetCanvas.width=iw;targetCanvas.height=ih;
     targetCanvas.getContext('2d').drawImage(img,0,0,iw,ih);return;
@@ -2715,6 +3447,7 @@ function renderFrame(targetCanvas, item, maxEdge = 1600) {
 }
 
 function updatePreview() {
+  if(board.active){drawBoard($('previewCanvas'),1200);return}
   scheduleThumbs();
   renderToCanvas($('previewCanvas'), state.current, 1600);
 }
@@ -2742,6 +3475,7 @@ function renderVariantChips() {
 }
 
 function updateBrandPanelVisibility() {
+  syncPick();
   const s = state.style;
   const usesBadge = (s === 'brand_bar' || s === 'brand_dual' || s === 'leica');
   const usesTheme = (s === 'brand_bar' || s === 'brand_dual' || s === 'ins_card' || s === 'ins_square' || s === 'ins_45');
@@ -2771,9 +3505,11 @@ async function parseSingleFile(file) {
     detectedCount: 0, img: null, thumbUrl: ''
   };
 
+  if(exif.Make)item.realBrand=extras.find(([k])=>exif.Make.toLowerCase().includes(k.toLowerCase()))?.[0];
   if (exif.Make || exif.Model) {
     item.brand = matchBrandId(exif.Make, exif.Model);
     item.badgeVariant = getDefaultVariant(item.brand);
+    if(item.brand==='CUSTOM'&&!item.realBrand&&exif.Make)item.realBrand=String(exif.Make).slice(0,60);
     if (exif.Model) { item.model = exif.Model; item.detectedCount++; }
     if (exif.Make) item.detectedCount++;
   }
@@ -2883,7 +3619,7 @@ function syncInputsFromCurrent() {
   if ($('inSignature')) $('inSignature').value = state.signature;
   if ($('inLens')) $('inLens').value = cur.lens;
   if ($('inDate')) $('inDate').value = cur.date;
-  if ($('badgeSelect')) $('badgeSelect').value = state.manualBadge;
+  syncPick();
 
   updateBrandPanelVisibility();
 
@@ -3077,6 +3813,7 @@ function drawLayers(c,item,w,h){
 }
 function renderToCanvas(canvas,item,edge=1600){
   if(!item.img)return;
+  if(prefs.simple)return renderQuick(canvas,item,edge);
   let img=edited(item.img,edge);
   if(img!==item.img&&strokes.has(item.img))strokes.set(img,strokes.get(item.img));
   if(studio.spread&&state.style!=='vision0')img=spreadImage({...item,originalItem:item.originalItem||item,img},edge);
@@ -3312,7 +4049,7 @@ function renderStyled(canvas,item,edge){
       this.save();this.fillStyle=bg;original.call(this,x,y,w,h);this.restore();
     }else original.call(this,x,y,w,h);
   };
-  try{renderFrame(out,input,edge)}
+  try{renderFrame(out,{...input,img:applyFormat(input.img,edge)},edge)}
   finally{ctx.fillText=letters;ctx.strokeText=stroke;ctx.fillRect=original}
   if(count)input.img.width=0;
 }
@@ -3323,12 +4060,15 @@ function persist(key,value){
   try{localStorage.setItem(key,JSON.stringify(value));return true}
   catch{showToast('无法写入本机存储');return false}
 }
-const favorites=new Set(readStorage('favorites')),presets=new Map(readStorage('presets'));
+const favorites=new Set(readStorage('favorites').map(id=>stockLinks[id]||(gateMap.has(id)?(gateMap.get(id).small?'negative':'film_120'):id))),presets=new Map(readStorage('presets'));
 let onlyStars=false,thumbTimer;
 function refreshSelection(){
-  const style=STYLES.find(s=>s.id===state.style);
-  $('selected').textContent=style.name;
-  $('star').textContent=favorites.has(style.id)?'★ 已收藏':'☆ 收藏当前';
+  const style=getModeStyle()==='smart'?smart:STYLES.find(s=>s.id===getModeStyle())||smart;
+  $('formatBtn').textContent=gateMap.get(state.format)?.name.split(' ')[0]||'画幅';
+  $('labBtn').hidden=!labMap.has(style.id);
+  $('labBtn').textContent=style.combo?'搭配':style.title?'配相机':'机型';
+  $('selected').textContent=prefs.simple?( $('searchFrame').value.trim()?'搜索结果':state.cat==='all'?'热门推荐':paths[state.cat]||'边框' ):style.make&&!style.title&&cfg().model?cfg().model:style.name;
+  $('star').textContent=favorites.has(style.id)?'★':'☆';
   $('star').classList.toggle('lit',favorites.has(style.id));
   $('previewCanvas').style.touchAction=style.id==='vision0'&&$('brush').value?'none':'auto';
 }
@@ -3338,11 +4078,11 @@ const observer=new IntersectionObserver(entries=>{
 },{root:$('styleGrid'),rootMargin:'70px'});
 function paintThumb(canvas){
   if(!thumbSource||!canvas.isConnected)return;
-  const prev=state.style;
+  const prev=getModeStyle();
   try{
-    state.style=canvas.dataset.thumb;
+    cfg().style=canvas.dataset.thumb;
     renderToCanvas(canvas,{...state.current,originalItem:state.current,img:thumbSource},180);
-  }finally{state.style=prev}
+  }finally{cfg().style=prev}
 }
 function scheduleThumbs(){
   refreshSelection();
@@ -3355,26 +4095,44 @@ function scheduleThumbs(){
     thumbSource.getContext('2d').drawImage(img,0,0,thumbSource.width,thumbSource.height);
     if(edits.has(img))edits.set(thumbSource,edits.get(img));
     const rect=$('styleGrid').getBoundingClientRect();
+    if(!rect.height)return;
     document.querySelectorAll('[data-thumb]').forEach(canvas=>{
       const r=canvas.getBoundingClientRect();
       if(r.bottom>=rect.top-70&&r.top<=rect.bottom+70)paintThumb(canvas);
     });
   },130);
 }
+function inGroup(s,key){
+ if(stockLinks[s.id])return false;
+ return key==='full'||key==='all'||subcat(s)===key||(key==='hot'&&hot.includes(s.id))
+}
 function renderStyleGrid(){
   const query=$('searchFrame').value.trim().toLowerCase();
-  const list=STYLES.filter(s=>(state.cat==='all'||s.cat===state.cat)&&(!onlyStars||favorites.has(s.id))&&
-    [s.name,labels[s.cat],s.id,s.tag].join(' ').toLowerCase().includes(query));
+  const list=STYLES.filter(s=>inGroup(s,state.cat)&&(!onlyStars||favorites.has(s.id))&&(!query||hits(s,query)));
+  if(query)list.sort((a,b)=>Number(labMap.has(b.id))-Number(labMap.has(a.id))||Number(!!b.combo||b.cat==='brand')-Number(!!a.combo||a.cat==='brand'));
+  
+  if(state.cat==='all'&&!query)list.sort((a,b)=>Number(b.id==='brand_bar')-Number(a.id==='brand_bar'));
+  if(prefs.simple&&!query&&state.cat==='all'){
+   const picks=[smart.id,...hot];
+   list.splice(0,list.length,...picks.map(id=>id==='smart'?smart:STYLES.find(s=>s.id===id)).filter(Boolean))
+  }
+  $('category').textContent=(paths[state.cat]||'分类')+' ▾';
+  if(state.cat.startsWith('roll:')&&!query){
+   const j=list.findIndex(s=>s.id===getModeStyle());if(j>0)list.unshift(list.splice(j,1)[0])
+  }
+  if(state.cat==='hot')list.sort((a,b)=>hot.indexOf(a.id)-hot.indexOf(b.id));
+  $('hotTab')?.setAttribute('aria-pressed',String(state.cat==='hot'));
+  $('styleGrid').scrollTop=0;
   observer.disconnect();
   $('matches').textContent=list.length+' 款';
   $('styleGrid').replaceChildren();
   for(const style of list){
     const button=document.createElement('button');
-    button.className='style-card'+(style.id===state.style?' active':'');
+    button.className='style-card'+(style.id===getModeStyle()?' active':'');
     button.dataset.style=style.id;
     const thumb=surface(1,1);thumb.dataset.thumb=style.id;
     const name=document.createElement('div');name.className='style-name';
-    name.textContent=(favorites.has(style.id)?'★ ':'')+style.name;
+    name.textContent=(favorites.has(style.id)?'★ ':'')+(state.cat.startsWith('roll:')?style.model:style.name);
     button.append(thumb,name);$('styleGrid').append(button);observer.observe(thumb);
   }
   if(!list.length)$('styleGrid').textContent=onlyStars?'未找到收藏，试试关闭收藏筛选':'未找到，试试全部分类';
@@ -3403,16 +4161,19 @@ function listPresets(){
   if(!presets.size)$('presets').add(new Option('暂无预设',''));
 }
 function setupTools(){
-  for(const [key,label] of Object.entries(labels)){
-    const count=STYLES.filter(s=>key==='all'||s.cat===key).length;
-    $('category').add(new Option(label+' ('+count+')',key));
-  }
+  $('category').onclick=()=>browse();
+  $('brandsJump').onclick=()=>browse('makers');
   for(const ratio of ['1:1','3:4','4:3','4:5','5:4','2:3','3:2','9:16','16:9','21:9','65:24']){
     $('ratio').add(new Option(ratio,ratio));
   }
   readOptions();listPresets();
-  $('searchFrame').oninput=renderStyleGrid;
-  $('category').onchange=()=>{state.cat=$('category').value;renderStyleGrid()};
+  $('searchFrame').oninput=()=>{
+ const q=$('searchFrame').value.trim();
+ if(q&&onlyStars){onlyStars=false;$('favOnly').classList.remove('lit')}
+ if(q)state.cat='all';
+ renderStyleGrid()
+};
+
   $('favOnly').onclick=()=>{
     onlyStars=!onlyStars;$('favOnly').classList.toggle('lit',onlyStars);
     if(onlyStars){state.cat=$('category').value='all';$('searchFrame').value=''}
@@ -3443,7 +4204,9 @@ function setupTools(){
     if(!preset)return;
     try{await restoreStudio(preset.studio||{...blankMat(),layers:[],calendarMode:'',week:'1',dateInk:'#c24333',monthPick:new Date().toISOString().slice(0,7)})}catch{return showToast('预设图片读取失败')}
     includeRatio(preset.values.ratio);
-    Object.assign(state,preset.settings);
+    Object.assign(state,common(),preset.settings);
+    if(gateMap.has(state.style)){state.format=state.style;state.style=gateMap.get(state.style).small?'negative':'film_120'}
+    state.style=stockLinks[state.style]||state.style;
     for(const k of fields)$(k).value=preset.values[k];
     $('hideText').checked=preset.values.hidden;
     for(const key of ['showBadge','autoBadge','showDate','showLens'])$(key).checked=state[key];
@@ -3550,26 +4313,28 @@ async function exportAllBatch() {
 
 // ===================== 初始化 UI =====================
 function init() {
-  setupTools();setupStudio();
+  setupTools();setupStudio();setupBoard();
   if ($('inBrand')) {
     $('inBrand').innerHTML = BRANDS.map(b => `<option value="${b.id}">${b.label}</option>`).join('');
   }
   if ($('badgeSelect')) {
-    $('badgeSelect').innerHTML = BRANDS.map(b => `
-      <optgroup label="${b.label}">
-        ${b.variants.map(v => `<option value="${v.id}">${b.id} · ${v.label}</option>`).join('')}
-      </optgroup>
-    `).join('');
+    for(const v of uniqueMarks.values())$('badgeSelect').add(new Option(v.label,v.id));
+    setupPicker();
   }
-
   renderStyleGrid();
 
   if ($('styleGrid')) {
     $('styleGrid').addEventListener('click', e => {
       const card = e.target.closest('.style-card');
       if (!card) return;
-      state.style = card.dataset.style;
-      if(['vision0','movie0','movie2','movie3','korea1','analog3'].includes(state.style)||state.style.startsWith('trip')) $('more').open=true;
+      if(labMap.get(cfg().style)?.make!==labMap.get(card.dataset.style)?.make)cfg().model='';
+      cfg().style = card.dataset.style;
+      const chosen=labMap.get(cfg().style);
+      if(chosen&&!chosen.title){
+       const model=modelHit(chosen.make,$('searchFrame').value.trim());
+       if(model)cfg().model=model
+      }
+      $('searchFrame').blur();
       document.querySelectorAll('.style-card').forEach(c => c.classList.toggle('active', c === card));
       updateBrandPanelVisibility();
       updatePreview();
@@ -3663,7 +4428,12 @@ function init() {
 
   if ($('singleInput')) {
     $('singleInput').addEventListener('change', e => {
-      if (e.target.files && e.target.files[0]) handleSingleImport(e.target.files[0]);
+      if(board.active){
+        $('joinFiles').onchange(e);
+        return;
+      }
+      if (e.target.files.length > 1) handleBatchImport(e.target.files);
+      else if(e.target.files[0]) handleSingleImport(e.target.files[0]);
       e.target.value = '';
     });
   }
@@ -3730,6 +4500,254 @@ function init() {
   loadDemo();
 }
 
+// Keep a single copy of each control so the same handlers and presets work in every panel.
+const board={items:[],index:0,mode:'auto',active:false,initialized:false};
+function boardPanel(){
+  const el=document.createElement('div');
+  el.innerHTML=`
+    <div class="boardHead"><strong id="joinCount">拼图</strong>
+    <button id="useQueue">载入当前照片</button><button id="addPics">＋ 选图</button></div>
+    <input type="file" id="joinFiles" multiple accept="image/*" hidden>
+    <div id="stripPics"></div>
+    <div class="tools" id="picActions"><button id="moveLeft">← 前移</button><button id="moveRight">后移 →</button><button id="swapPic">替换</button><button id="dropPic">移除</button></div>
+    <input type="file" id="replaceFile" accept="image/*" hidden>
+    <div id="patterns"></div>
+    <div class="tools"><select id="boardFit"><option value="natural">原比例 · 完整显示</option><option value="cover">等格 · 铺满裁切</option><option value="contain">等格 · 完整显示</option></select><input type="color" id="joinColor" value="#ffffff" aria-label="底色"></div>
+    <div id="joinRanges"></div>
+    <div class="tools"><select id="joinQuality"><option value="3840">4K 上限</option><option value="7680">8K 上限</option></select><button id="joinJpg">保存 JPG</button><button id="joinPng">保存 PNG</button></div>`;
+  return el;
+}
+function loadBoard(){
+  const originals=queue.length?queue:state.current.thumbUrl?[state.current]:[];
+  board.items.forEach(entry=>{if(entry.url)URL.revokeObjectURL(entry.url)});
+  board.items=originals.map(item=>({img:item.img}));
+  board.index=0;
+  board.initialized=true;
+  refreshBoard();
+}
+function refreshBoard(){
+  const count=board.items.length;
+  board.index=Math.max(0,Math.min(count-1,board.index));
+  $('joinCount').textContent='拼图 · '+count+' 张';
+  $('stripPics').replaceChildren();
+  board.items.forEach(({img},i)=>{
+    const b=document.createElement('button');
+    const entry=board.items[i];
+    if(!entry.thumb){
+      const c=document.createElement('canvas');c.width=c.height=120;
+      const side=Math.min(img.naturalWidth||img.width,img.naturalHeight||img.height);
+      c.getContext('2d').drawImage(img,((img.naturalWidth||img.width)-side)/2,((img.naturalHeight||img.height)-side)/2,side,side,0,0,120,120);
+      entry.thumb=new Image();entry.thumb.src=c.toDataURL('image/jpeg',.87);
+    }
+    const thumb=entry.thumb;
+    b.append(thumb,String(i+1));b.classList.toggle('chosen',i===board.index);
+    b.onclick=()=>{board.index=i;refreshBoard()};
+    $('stripPics').append(b);
+  });
+  $('stripPics').children[board.index]?.scrollIntoView({block:'nearest',inline:'nearest'});
+  $('picActions').hidden=!count;
+  $('moveLeft').disabled=board.index===0;
+  $('moveRight').disabled=board.index===count-1;
+  $('joinJpg').disabled=$('joinPng').disabled=count<2;
+  if(board.active)drawBoard($('previewCanvas'),1200);
+}
+function drawBoard(out,limit){
+  const photos=board.items.map(entry=>edited(entry.img,limit));
+  const n=photos.length;
+  if(!n){
+    out.width=760;out.height=440;
+    const c=out.getContext('2d');
+    c.fillStyle='#1b1c20';c.fillRect(0,0,760,440);
+    c.fillStyle='#ddd';c.font='30px sans-serif';c.textAlign='center';
+    c.fillText('选择两张或更多照片开始拼图',380,230);
+    return;
+  }
+  const columns=board.mode==='auto'?Math.ceil(Math.sqrt(n)):board.mode==='row'?n:Number(board.mode);
+  const natural=$('boardFit').value==='natural';
+  const gap=+$('joinGap').value/100,margin=+$('joinMargin').value/100;
+  const rows=[];
+  const width=Math.min(n,columns)+(Math.min(n,columns)-1)*gap;
+  let height=margin;
+  for(let i=0;i<n;i+=columns){
+    const slice=photos.slice(i,i+columns);
+    const ratios=slice.map(img=>natural?img.width/img.height:1);
+    const rowH=natural?(width-(slice.length-1)*gap)/ratios.reduce((a,b)=>a+b):1;
+    const left=natural?margin:margin+(width-slice.length-(slice.length-1)*gap)/2;
+    rows.push({slice,ratios,rowH,left,top:height});
+    height+=rowH+gap;
+  }
+  height+=margin-gap;
+  const longest=Math.max(width+2*margin,height);
+  const scale=Math.min(limit/longest,Math.sqrt(24000000/((width+2*margin)*height)));
+  out.width=Math.max(1,Math.round((width+2*margin)*scale));
+  out.height=Math.max(1,Math.round(height*scale));
+  const c=out.getContext('2d');
+  c.fillStyle=$('joinColor').value;c.fillRect(0,0,out.width,out.height);
+  for(const row of rows){
+    let cursor=row.left;
+    row.slice.forEach((img,j)=>{
+      const cellW=row.ratios[j]*row.rowH;
+      const x=Math.round(cursor*scale),y=Math.round(row.top*scale);
+      const w=Math.round((cursor+cellW)*scale)-x,h=Math.round((row.top+row.rowH)*scale)-y;
+      c.save();c.beginPath();c.rect(x,y,w,h);c.clip();
+      if(natural)c.drawImage(img,x,y,w,h);
+      else{
+        const fit=$('boardFit').value==='cover'?Math.max:Math.min;
+        const k=fit(w/img.width,h/img.height);
+        c.drawImage(img,x+(w-img.width*k)/2,y+(h-img.height*k)/2,img.width*k,img.height*k);
+      }
+      c.restore();cursor+=cellW+gap;
+    });
+  }
+}
+function setupBoard(){
+  for(const [mode,title,cols,rows] of [['auto','自动',2,1],['row','横拼',3,1],['1','竖拼',1,3],['2','双列',2,2],['3','三列',3,2]]){
+    const b=document.createElement('button'),icon=document.createElement('span');
+    icon.style.gridTemplateColumns='repeat('+cols+',1fr)';
+    for(let i=0;i<cols*rows;i++)icon.append(document.createElement('i'));
+    if(mode==='auto')icon.style.gridTemplateColumns='2fr 1fr';
+    b.append(icon,title);b.classList.toggle('chosen',mode===board.mode);
+    b.onclick=()=>{
+      board.mode=mode;
+      for(const other of $('patterns').children)other.classList.toggle('chosen',other===b);
+      drawBoard($('previewCanvas'),1200);
+    };
+    $('patterns').append(b);
+  }
+  for(const [id,label,start] of [['joinGap','间距 %',2],['joinMargin','外边 %',0]]){
+    const input=slider($('joinRanges'),label,start,0,15,()=>{});
+    input.id=id;
+  }
+  for(const key of ['joinColor','boardFit'])$(key).oninput=()=>drawBoard($('previewCanvas'),1200);
+  $('useQueue').onclick=loadBoard;
+  $('addPics').onclick=()=>$('joinFiles').click();
+  $('swapPic').onclick=()=>$('replaceFile').click();
+  $('dropPic').onclick=()=>{const old=board.items.splice(board.index,1)[0];if(old?.url)URL.revokeObjectURL(old.url);refreshBoard()};
+  for(const [id,step] of [['moveLeft',-1],['moveRight',1]])$(id).onclick=()=>{
+    const from=board.index;
+    board.index+=step;
+    board.items.splice(board.index,0,board.items.splice(from,1)[0]);refreshBoard();
+  };
+  for(const id of ['joinFiles','replaceFile'])$(id).onchange=async e=>{
+    const files=Array.from(e.target.files);e.target.value='';
+    let failed=0;
+    for(const file of files){
+      const url=URL.createObjectURL(file);
+      try{
+        const img=new Image();img.src=url;await img.decode();
+        if(id==='replaceFile'){const old=board.items[board.index];if(old?.url)URL.revokeObjectURL(old.url);board.items[board.index]={img,url}}
+        else {board.index=board.items.length;board.items.push({img,url})}
+      }catch{URL.revokeObjectURL(url);failed++}
+    }
+    refreshBoard();if(failed)showToast(failed+' 张读取失败');
+  };
+  for(const ext of ['jpg','png']){
+    const button=$(ext==='jpg'?'joinJpg':'joinPng');
+    button.onclick=async()=>{
+      if(board.items.length<2)return showToast('请至少选择两张照片');
+      button.disabled=true;
+      const out=surface(1,1);
+      try{
+        drawBoard(out,+$('joinQuality').value);
+        const ok=await saveCanvas(out,'FrameEXIF_'+Date.now()+'.'+ext,ext==='png'?'image/png':'image/jpeg');
+        showToast(ok?'拼图已保存至相册':'保存失败，请尝试 4K');
+      }finally{button.disabled=board.items.length<2}
+    };
+  }
+}
+
+function organizeEditor(){
+  const host=document.querySelector('.controls');
+  const info=document.querySelector('.photoInfo');
+  const picker=$('styleGrid').parentElement;
+  const [crop,mat,layers,calendarPanel]=picker.querySelectorAll('.studio > details');
+  const presetsPanel=$('presetName').closest('details');
+  const exif=$('exifBadge').closest('.section-head').parentElement;
+  const fine=$('rPad').parentElement.parentElement;
+  fine.querySelector('.section-head').remove();
+  const signature=$('inSignature').parentElement;
+  const updates=$('releaseLink').closest('details');
+  const output=host.querySelector('.export-box');
+  const dock=document.createElement('nav');
+  dock.id='dock';
+  const pages=new Map();
+  let current='frames',previous='frames';
+  function show(id){
+    if(current!=='exports')previous=current;
+    current=id;
+    const leaving=board.active&&id!=='join';
+    board.active=id==='join';
+    for(const [key,page] of pages)page.hidden=key!==id;
+    for(const button of dock.children)button.setAttribute('aria-pressed',button.dataset.page===id);
+    $('exportToggle').textContent=id==='exports'?'返回':'导出';
+    if(id==='exports')pages.get(id).scrollTop=0;
+    if(board.active){
+      if(board.initialized)refreshBoard();else loadBoard();
+      $('exportToggle').textContent='保存 JPG';
+    }else if(leaving)updatePreview();
+    if(id==='frames')scheduleThumbs();
+  }
+  function page(id,label,...elements){
+    const panel=document.createElement('div');
+    panel.id=id;panel.className='workspacePanel';panel.hidden=id!=='frames';
+    panel.append(...elements);pages.set(id,panel);
+    if(!label)return;
+    const button=document.createElement('button');
+    button.dataset.page=id;button.textContent=label;
+    button.setAttribute('aria-pressed',id==='frames');
+    button.onclick=()=>show(id);dock.append(button);
+  }
+  function section(title,...nodes){
+    const details=document.createElement('details'),summary=document.createElement('summary');
+    summary.textContent=title;details.append(summary,...nodes);
+    return details;
+  }
+  const filter=$('category').parentElement;
+  filter.append($('favOnly'));
+  const selection=document.createElement('div');
+  selection.className='current';
+  $('star').setAttribute('aria-label','收藏或取消收藏当前边框');
+  const trend=document.createElement('button');
+  trend.id='hotTab';trend.textContent='热门';
+  trend.onclick=()=>{
+    state.cat=$('category').value=state.cat==='hot'?'all':'hot';
+    onlyStars=false;$('favOnly').classList.remove('lit');$('searchFrame').value='';
+    renderStyleGrid();
+    if(state.cat==='hot')showToast('参考 CapCut 模板使用量人工精选 · 2026 年 12 月');
+  };
+  const formatBtn=document.createElement('button'),labBtn=document.createElement('button');
+  formatBtn.id='formatBtn';labBtn.id='labBtn';
+  selection.append(trend,formatBtn,$('selected'),labBtn,$('matches'),$('star'));
+  const hiddenText=$('hideText').parentElement;
+  const palette=$('ratio').parentElement;
+  const demo=document.createElement('button');
+  demo.id='btnDemo';demo.className='btn btn-ghost';demo.textContent='查看示例照片';
+  page('frames','边框',$('queueBar'),filter,selection,$('styleGrid'));
+  page('join','拼图',boardPanel());
+  page('adjust','调整',crop,section('画幅与配色',palette,$('swatches')),mat,section('边框细节',fine));
+  page('watermark','水印',signature,hiddenText,layers,$('brandBarOptions'),section('拍摄参数',exif));
+  const creativeTools=$('more');
+  const [,captionRow,locationRow,layoutRow,gapRow,layoutHint,brushRow,toleranceRow,brushHint]=creativeTools.children;
+  const captions=section('文案与地点',captionRow,locationRow);
+  const layouts=section('模板分格与单图切分',layoutRow,gapRow,layoutHint);
+  const brushes=section('主体破框',brushRow,toleranceRow,brushHint);
+  page('create','创作',captions,layouts,brushes,calendarPanel);
+  pages.get('frames').querySelector('#styleGrid').addEventListener('click',event=>{
+    const id=event.target.closest('.style-card')?.dataset.style;
+    if(!id)return;
+    const target=id==='vision0'?brushes:['movie2','movie3','korea1','analog3'].includes(id)?layouts:captions;
+    for(const panel of [captions,layouts,brushes,calendarPanel])panel.open=panel===target;
+  });
+  page('library','更多',presetsPanel,updates,info,demo);
+  page('exports','',output);
+  host.replaceChildren(...pages.values(),dock);
+  crop.open=true;layers.open=true;presetsPanel.open=true;
+  captions.open=true;
+  bindSettings();
+  $('exportToggle').onclick=()=>prefs.simple?exportCurrent('image/jpeg','jpg'):board.active?$('joinJpg').onclick():show(current==='exports'?previous:'exports');
+}
+organizeEditor();
+
 init();
 const workspace=document.querySelector('main');
 const divider=document.querySelector('.splitter');
@@ -3754,8 +4772,9 @@ divider.onkeydown=e=>{
 controls.querySelectorAll('details').forEach(panel=>{
   panel.addEventListener('toggle',()=>{
     if(!panel.open||!panel.matches(':focus-within'))return;
-    const area=controls.getBoundingClientRect(),box=panel.getBoundingClientRect();
-    if(box.bottom>area.bottom||box.top<area.top)controls.scrollTop+=box.top-area.top-6;
+    const pane=panel.closest(".workspacePanel");
+    const area=pane.getBoundingClientRect(),box=panel.getBoundingClientRect();
+    if(box.bottom>area.bottom||box.top<area.top)pane.scrollTop+=box.top-area.top-6;
   });
 });
 </script>

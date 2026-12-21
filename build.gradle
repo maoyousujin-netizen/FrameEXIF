@@ -1,0 +1,31 @@
+plugins {
+    id 'com.android.application' version '8.9.2'
+}
+android {
+    namespace 'app.frame.exif'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'app.frame.exif'
+        minSdk 31
+        targetSdk 37
+        versionCode 9
+        versionName '2.1.2'
+    }
+}
+
+// Assemble Android's directory layout from the files at the repository root.
+def sourceRoot = layout.buildDirectory.dir('frameSources')
+def prepareFrameSources = tasks.register('prepareFrameSources', Sync) {
+    into sourceRoot
+    from('index.html') { into 'assets' }
+    from('Main.java') { into 'java/app/frame/exif' }
+    from('icon.png') { into 'res/drawable-nodpi' }
+    from('launcher.xml') { into 'res/mipmap-anydpi-v26' }
+}
+android.sourceSets.main {
+    manifest.srcFile 'AndroidManifest.xml'
+    java.srcDirs = [sourceRoot.get().dir('java').asFile]
+    assets.srcDirs = [sourceRoot.get().dir('assets').asFile]
+    res.srcDirs = [sourceRoot.get().dir('res').asFile]
+}
+tasks.named('preBuild').configure { dependsOn prepareFrameSources }

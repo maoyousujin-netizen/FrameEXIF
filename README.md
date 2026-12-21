@@ -1,34 +1,33 @@
 # 影框 EXIF Pro
 
-一款面向 Android 12 及以上设备的摄影边框工具。导入照片后，可以在本机读取拍摄参数、添加边框和署名，再将成片保存到相册。
+在 Android 和 Windows 上为照片添加边框、拍摄参数和胶卷标识。照片在本机处理，支持简约与专业两种模式。
 
-**[下载 v3.1.2 APK](https://github.com/maoyousujin-netizen/FrameEXIF/releases/download/v3.1.2/FrameEXIF-3.1.2.apk) · [更新日志](./CHANGELOG.md) · [构建说明](./BUILD.md)**
+## 下载 v3.1.3
 
-[下载标准 Android 工程 ZIP](https://github.com/maoyousujin-netizen/FrameEXIF/releases/download/v3.1.2/FrameEXIF-Source-3.1.2.zip)
+| 平台 | 下载 | 使用方法 |
+| --- | --- | --- |
+| Android 12 及以上 | [APK](https://github.com/maoyousujin-netizen/FrameEXIF/releases/download/v3.1.3/FrameEXIF-3.1.3.apk) | 同签名旧版可覆盖安装 |
+| Windows 10 / 11 64 位 | [x64 便携版](https://github.com/maoyousujin-netizen/FrameEXIF/releases/download/v3.1.3/FrameEXIF-3.1.3-Win10-11-x64.zip) | 完整解压，运行 FrameEXIF.exe |
+| Windows 7 32 / 64 位 | [x86 兼容版](https://github.com/maoyousujin-netizen/FrameEXIF/releases/download/v3.1.3/FrameEXIF-3.1.3-Win7-x86.zip) | 完整解压，运行 FrameEXIF.exe |
+
+Windows 版未进行代码签名。Win7 兼容包使用已停止维护的 Electron 22，建议仅离线处理可信照片。当前版本已测试编辑界面与文件写入，尚未在目标系统真机上完成验证。
+
+[更新日志](./CHANGELOG.md) · [构建说明](./BUILD.md) · [Android 工程](https://github.com/maoyousujin-netizen/FrameEXIF/releases/download/v3.1.3/FrameEXIF-Source-3.1.3.zip) · [Windows 源码](https://github.com/maoyousujin-netizen/FrameEXIF/releases/download/v3.1.3/FrameEXIF-Windows-Source-3.1.3.zip)
 
 ## 快速上手
 
-1. 点击顶部「专业」或「简约」切换模式。简约模式打开热门推荐，第一张「自动识别」会读取照片中已有的相机信息。
-2. 导入照片，搜索品牌、机型或胶卷。也可点击「品牌」按厂牌查找，例如「富士 → 数码 → X-T5」或「富士 → 胶卷 → FUJIFILM → C200」。
-3. 简约模式点击「保存」导出 JPG。专业模式支持调整画幅、裁切、添加署名和水印，并可导出 JPG 或 PNG。摄影师署名默认留空。
-4. 多张照片合成一张时使用「拼图」。需要分别导出时使用批量队列。
+1. 导入照片，选用「自动识别」读取已有的拍摄参数，或按品牌、机型、胶卷搜索边框。
+2. 选择「品牌 → 胶片机」后点击「选胶卷」，也可以先选胶卷再点「配胶片机」。例如，可为哈苏 503CW 搭配 Kodak Portra 400。胶卷型号由用户指定，未选择机身时不会带入数码相机参数。
+3. Android 简约模式可直接保存。Windows 版按 Ctrl+O 添加照片，方向键切换，Ctrl+S 打开导出窗口，选择单张或整批及保存位置。
+4. 将多张照片合成一张请使用独立的「拼图」页面。
 
-## 版本亮点
+## 功能
 
-- 408 个边框选项（含品牌及胶卷变体），支持中英文搜索。胶卷标识由用户选择，不会自动推断冲洗型号。
-- 按品牌浏览 208 个数码机型和 54 个胶片相机机型。150 个胶卷选项可搭配相机品牌与机型。
-- 画幅独立于边框，可保留原图比例或选择 135、XPan、645、6×6 至 6×24 等 10 种规格。
-- 支持白天、夜间、跟随系统、七种主题色、自定义颜色与透明磨砂面板。
+- 408 个边框选项（含品牌和胶卷变体），208 个数码机型、260 条胶片机记录、150 个胶卷选项。普通胶卷与机身的实际画幅兼容性需自行核对。
+- 独立画幅设置，支持 135、XPan、645、6×6 至 6×24 等 10 种规格。
+- 支持裁切调直、留白、图文水印、批量导出和本机预设。摄影师署名默认留空。
+- 白天、夜间、跟随系统、七种主题色、自选颜色和透明磨砂面板。
 
-## 编辑与排版
+## 反馈
 
-- 竖屏拖动分隔条改变预览高度，横屏可对照照片调整参数。
-- 支持自由裁切、调直、旋转、翻转、对页排版及照片取色。
-- 支持双拼、三拼、四格、全景切片、摄影月历与年历。
-- 可拖动批量队列调整顺序。大尺寸照片导出遇到内存不足时，可改用 4K 模式。
-
-## 安装与反馈
-
-用安卓文件管理器打开 APK，按系统提示安装。使用同一签名的旧版本可以直接覆盖更新。开发调试包需要单独安装环境。
-
-照片编辑在本机完成。使用应用内更新时，需自行填写新版 APK 的 HTTPS 下载地址。反馈问题时请在 Issues 中注明手机型号、Android 版本、模板名和复现步骤。
+请通过 Issues 提供系统版本、软件版本、模板名称和复现步骤。大尺寸照片导出遇到内存不足时可尝试 4K 模式或分批处理。

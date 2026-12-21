@@ -482,7 +482,7 @@ main[inert],header[inert]{pointer-events:none}
 #vPanel .results button{text-align:left}
 #styleGrid .style-name{white-space:normal;line-height:1.35;overflow-wrap:anywhere}
 #exportToggle,.btn-accent{background:var(--accent)!important;color:var(--contrast)!important}
-body.easy #dock,body.easy #formatBtn,body.easy #labBtn,body.easy #star,body.easy #favOnly,body.easy #hotTab{display:none}
+body.easy #dock,body.easy #formatBtn,body.easy #labBtn:not(.forFilm),body.easy #star,body.easy #favOnly,body.easy #hotTab{display:none}
 body.easy .controls{grid-template-rows:minmax(0,1fr)}
 body.easy .current{height:26px}
 body.day{--text:#1d232c;--muted:#565d65;--bg:#f5f6fa;--panel:#fff;--card:#f0f2f6;--border:#d8dce2;color:#1d232c;background:#fff}
@@ -761,7 +761,7 @@ body.day #dock [aria-pressed=true]{color:var(--accent)}
         ⚡ 批量导出全部 (0 张 JPG)
       </button>
     </div>
-  <details><summary>应用更新 · v3.1.2</summary><div class="tools"><input id="releaseLink" type="url" placeholder="新版 APK 的 HTTPS 直链"><button id="downloadBuild">下载到手机</button></div></details></aside>
+  <details><summary>应用更新 · v3.1.3</summary><div class="tools"><input id="releaseLink" type="url" placeholder="新版 APK 的 HTTPS 直链"><button id="downloadBuild">下载到手机</button></div></details></aside>
 </main>
 
 <div id="toast"></div>
@@ -1802,6 +1802,76 @@ Casio|EX-ZR1000,EX-ZR1500,EX-ZR3500
 Minolta|DiMAGE A1,DiMAGE A2,DYNAX 7D
 ZEISS|ZX1`.split('\n').map(line=>{let [make,s]=line.split('|');return [make,s.split(',')]}));
 const mechanical={HASSELBLAD:['503CW','500C/M','501CM','XPan','XPan II'],Nikon:['F','F2','F3','F4','F5','F6','FM2','FM3A'],Canon:['AE-1','A-1','F-1','EOS-1V'],FUJIFILM:['TX-1','TX-2','GW690 III','GA645','GX617'],LEICA:['M3','M4','M6','M7','MP'],Mamiya:['645 Pro','RB67','RZ67','7 II'],PENTAX:['67','67 II','645N','K1000'],CONTAX:['T2','T3','G1','G2'],OLYMPUS:['OM-1','OM-2','μ-II'],RICOH:['GR1','GR1s'],Minolta:['X-700','X-300'],Rolleiflex:['2.8F','3.5F'],YASHICA:['T4','Mat-124G'],Polaroid:['SX-70','600'],Seagull:['4A','4B']};
+const filmAdd={
+ HASSELBLAD:['500C','500EL/M','503CX','503CXi','2000FC','203FE','SWC','903 SWC','905 SWC','H1'],
+ Nikon:['F100','F90X','F80','F65','FM','FM2n','FE','FE2','FA','FG','F3 HP','F5','35Ti','28Ti','S2','SP'],
+ Canon:['AE-1 Program','New F-1','FTb','AV-1','T70','T90','EOS-1','EOS-1N','EOS 3','EOS 5','EOS 30','EOS 300','Canonet QL17 GIII','P','7'],
+ FUJIFILM:['GS645','GS645S','GA645Zi','GSW690 III','GW680 III','GW670 III','GX680 III','GF670','GF670W','G617','Klasse S','Klasse W','Natura Black','Natura Classica','Instax Mini 12','Instax Mini 99','Instax Wide 400','Instax Square SQ1'],
+ LEICA:['M2','M5','M6 TTL','M-A','CL','IIIf','IIIg','R4','R6.2','R8','R9','Minilux','CM'],
+ Mamiya:['M645','645 1000S','645 Super','645 Pro TL','645 AFD','RB67 Pro S','RZ67 Pro II','6','7','C220','C330','Universal Press'],
+ PENTAX:['Spotmatic','MX','LX','ME Super','Super A','645','645N II','6×7','17'],
+ CONTAX:['T','T VS','G2','645','Aria','RTS III','S2','139 Quartz'],
+ OLYMPUS:['OM-1n','OM-2n','OM-3','OM-4','OM-4Ti','OM-10','PEN F','PEN FT','XA','XA2','μ-I','35 RC'],
+ RICOH:['GR1v','GR21','R1','R1s','FF-1','Auto Half'],
+ Minolta:['SRT 101','X-500','X-570','XD','XD-7','XG-M','CLE','TC-1','α-7','α-9'],
+ Rolleiflex:['2.8E','2.8GX','3.5E','SL66','6008 Integral','35','35 S'],
+ YASHICA:['T3','T5','Electro 35','Mat-124','FX-3'],
+ Polaroid:['SLR 680','OneStep 2','Now','Now+'],Seagull:['4A-103','4B-1','DF-1','DF-2'],
+ Bronica:['SQ-A','SQ-Ai','ETR','ETRS','ETRSi','GS-1','RF645','S2A'],
+ Konica:['Hexar AF','Hexar RF','C35','Big Mini BM-201','Autoreflex T3'],
+ 'Voigtländer':['Bessa R','Bessa R2','Bessa R3A','Bessa R4M','Bessa III'],
+ Kodak:['Retina IIIC','Retina IIIc','Ektra','M35','M38','Ektar H35','Ektar H35N'],
+ LOMO:['LC-A','LC-A+','LC-Wide','Lubitel 166+','Diana F+','La Sardina'],
+ Holga:['120N','120GCFN','135BC'],Zenit:['E','TTL','12XP'],Kiev:['4A','60','88'],
+ Linhof:['Master Technika','Technorama 617S III','Technorama 612 PC II'],PearlRiver:['S-201'],Phoenix:['205','DC303'],Agfa:['Optima 1035','Optima 1535'],Horizon:['202','Kompakt','Perfekt'],Minox:['35 GT','35 EL','35 ML'],Graflex:['Speed Graphic','Crown Graphic'],Praktica:['MTL 5','M42 LTL'],Chinon:['CE-4']
+};
+for(const [m,arr] of Object.entries(filmAdd)){
+ const brand=m==='Chinon'?'CHINON':m;
+ mechanical[brand]=[...new Set([...(mechanical[brand]||[]),...arr])]
+}
+const filmBodies=Object.entries(mechanical).flatMap(([make,arr])=>arr.map(model=>({make,model})));
+function analogOnly(make,model){return !!mechanical[make]?.includes(model)}
+function allowedBody(make,model,stock){
+ if(!analogOnly(make,model))return false;
+ if(stock?.make==='Instax')return make==='FUJIFILM'&&model.startsWith('Instax '+stock.model);
+ if(stock?.make==='Polaroid')return make==='Polaroid'&&(stock.model.includes('SX-70')?model==='SX-70':stock.model.includes('i-Type')?['OneStep 2','Now','Now+'].includes(model):model!=='SX-70');
+ return make!=='Polaroid'&&!model.startsWith('Instax ')
+}
+function useFilm(make,model,o){
+ o.filmMake=make;o.filmModel=model;
+ if(o.roll&&!allowedBody(make,model,labMap.get(o.roll)))o.roll='';
+ o.stockText=''
+}
+function bodyPicker(dlg,stock,select,back,selected){
+ dlg.replaceChildren();
+ const el=(tag,msg,parent=dlg)=>{const e=document.createElement(tag);e.textContent=msg;parent.append(e);return e};
+ const head=el('h3','选择胶片机');el('button','返回',head).onclick=back;
+ const q=el('input','');q.type='search';q.placeholder='搜索胶片机，如 503CW、尼康、AE-1';
+ const list=el('div','');let brand='';
+ function draw(){
+  list.replaceChildren();const key=keyModel(q.value);
+  const found=filmBodies.filter(a=>(!stock||allowedBody(a.make,a.model,stock))&&(!brand||a.make===brand)&&[a.make,localName(a.make)].some(t=>keyModel(t+a.model).includes(key)));
+  if(!brand&&!key){
+   el('small',stock?stock.title+' · 仅显示胶片机':'按胶片机品牌选择',list);
+   const g=el('section','',list);
+   for(const m of new Set(found.map(a=>a.make))){
+    const b=el('button',localName(m)+'  ›',g);b.className='maker';el('span',m,b);
+    b.onclick=()=>{brand=m;draw()}
+   }
+  }else{
+   if(brand)el('button','‹ 全部品牌',list).onclick=()=>{brand='';draw()};
+   el('small',brand||'匹配机型',list);const g=el('section','',list);
+   for(const a of found){
+    const b=el('button',a.make+' '+a.model,g);b.classList.toggle('on',selected?.make===a.make&&selected?.model===a.model);
+    b.onclick=()=>select(a.make,a.model)
+   }
+   if(!found.length)el('small','没有匹配的胶片机，请试试其他名称。',list)
+  }
+  dlg.scrollTop=0
+ }
+ q.oninput=()=>{brand='';draw()};draw()
+}
+
 const cnNames={SONY:'索尼',FUJIFILM:'富士',Apple:'苹果',HASSELBLAD:'哈苏',OLYMPUS:'奥林巴斯','OM SYSTEM':'奥之心',ZEISS:'蔡司',LEICA:'徕卡',LUMIX:'松下',Xiaomi:'小米',Nikon:'尼康',Canon:'佳能',CUSTOM:'自定义',Kodak:'柯达',Polaroid:'宝丽来',GoPro:'GoPro',DJI:'大疆',LG:'LG',vivo:'vivo',OPPO:'OPPO',Harman:'哈曼',LOMO:'乐魔',Agfa:'爱克发',Rollei:'禄来'};
 function localName(m){return cnNames[m]||makers.find(x=>x[0]===m)?.[1].match(/[一-龥]+/)?.[0]||m}
 const rollNames=Object.fromEntries(rolls.map(s=>[s.make,s.tag.slice(s.title.length+1).split(' ')[0]]));
@@ -1823,7 +1893,9 @@ function goSection(key,title,id,model){
  state.cat=key;paths[key]=title;onlyStars=false;$('favOnly').classList.remove('lit');$('searchFrame').value='';
  if(id){
   const o=cfg();o.style=id;o.model=model||'';
-  if(labMap.get(id)?.title){o.camera='';o.paper=false}
+  const selected=labMap.get(id);
+  if(selected?.title){o.camera='';o.paper=false}
+  else if(selected&&analogOnly(selected.make,o.model))useFilm(selected.make,o.model,o)
   updateBrandPanelVisibility();updatePreview()
  }
  renderStyleGrid();$('styleGrid').scrollTop=0;
@@ -1865,7 +1937,7 @@ function browse(initial){
   visit("camera:"+m);
   const n=localName(m),id=portraitFrames.find(s=>s.make===m&&!s.combo).id;
   section(n===m?n:n+'  '+m,()=>companies());
-  const use=v=>choose('body:'+m,n,id,v);
+  const use=v=>choose('body:'+m,n,analogOnly(m,v)?portraitFrames.find(t=>t.make===m&&t.combo).id:id,v);
   const base=grid('相机水印');
   btn(base,'自动读取机型',()=>use(''));btn(base,'自填机型',()=>{choose('body:'+m,n,id);if(prefs.simple)customQuick();else $('labBtn').click()});
   if(sameRoll(m).length){
@@ -1888,9 +1960,15 @@ function browse(initial){
   const g=grid(a);
   for(const s of rolls.filter(s=>s.make===a))btn(g,s.model+(a==='HARMAN'&&s.model.startsWith('Phoenix')?' · '+s.name:''),()=>choose('roll:'+a,n+'胶卷',s.id),getModeStyle()===s.id?'on':'')
  }
+ function filmEntry(){
+  const entryButton=btn(d,'胶片机 · 选机身与胶卷  ›',()=>{
+   const previous=d.querySelector('h3').textContent.includes('按品牌选')?companies:films;
+   bodyPicker(d,null,(m,v)=>{choose('body:'+m,localName(m),portraitFrames.find(t=>t.make===m&&t.combo).id,v)},previous)
+  },'on');entryButton.style.cssText='width:100%;margin:6px 0'
+ }
  function companies(){
   visit("companies");
-  section('按品牌选',home);
+  section('按品牌选',home);filmEntry();
   const q=document.createElement('input');q.type='search';q.placeholder='搜品牌或机型，如索尼、X-T5';d.append(q);
   const results=document.createElement('div');d.append(results);
   const order=['SONY','Nikon','Canon','FUJIFILM','HASSELBLAD','LEICA','RICOH','LUMIX','OM SYSTEM','OLYMPUS','PENTAX','SIGMA'];
@@ -1912,6 +1990,7 @@ function browse(initial){
  function films(){
   visit("films");
   section('胶卷与片边',home);
+  filmEntry();
   const p=grid('按外观');for(const key of ['filmEdge','instantPrint'])btn(p,paths[key],()=>choose(key,paths[key]),mem.selected===key?'on':'');
   const g=grid('按胶卷厂牌');
   for(const a of Object.keys(rollNames)){
@@ -1957,7 +2036,7 @@ function hits(s,q){
  return words.every(word=>keys.includes(fold(word)));
 }
 let prefs={simple:false,tone:'system',color:'#ff7958',glass:false,...readStorage('look3')};
-const common=()=>({format:'',direction:'自动',fit:false,pan:50,roll:'',camera:'',model:'',custom:'',leak:false,stockText:'',paper:false});
+const common=()=>({filmMake:'',filmModel:'',format:'',direction:'自动',fit:false,pan:50,roll:'',camera:'',model:'',custom:'',leak:false,stockText:'',paper:false});
 const quick={...common(),style:'smart'};
 function cfg(){return prefs.simple?quick:state}
 function actualBrand(item){return item.brand==='CUSTOM'?item.realBrand||item.brand:item.brand}
@@ -1975,11 +2054,13 @@ function applyFormat(img,edge){
  return t
 }
 function printLab(out,item,w,h,s){
- const o=cfg(),stock=s.title?s:labMap.get(o.roll),film=!!s.title||s.combo;
- const maker=s.title?o.camera||actualBrand(item):s.make||actualBrand(item);
+ const o=cfg(),film=!!s.title||s.combo;
+ const stock=s.title?s:(s.combo&&o.roll&&allowedBody(s.make,o.model,labMap.get(o.roll))?labMap.get(o.roll):null);
+ const paired=s.title&&allowedBody(o.filmMake,o.filmModel,s);
+ const maker=s.title?(paired?o.filmMake:''):s.make||actualBrand(item);
  const word=maker==='CUSTOM'?o.custom:maker;
- const model=o.model||(maker===actualBrand(item)?item.model:'')||'';
- const title=film?(s.title?s.title:o.stockText||stock?.title||''):'';
+ const model=s.title?(paired?o.filmModel:''):o.model||(maker===actualBrand(item)?item.model:'')||'';
+ const title=stock?.title||'';
  const u=Math.min(w,h),p=Math.ceil(u*(.035+state.pad*.0025)),b=film?Math.ceil(.014*u):0;
  const strip=s.title&&!o.paper,acl=stock?.color||'#e7bb70';
  const foot=options.hidden?p:Math.round(u*(strip?.16:film?.245:.155)),W=out.width=w+2*(p+b),H=out.height=h+p+2*b+foot;
@@ -2043,6 +2124,9 @@ function printLab(out,item,w,h,s){
   else text(word,x,.076,.046,ink,family,'left',w*.37);
   text([word,model&&model.toLowerCase().startsWith((word||'').toLowerCase())?'':model].filter(Boolean).join(' ')+(model&&word&&model.toLowerCase().startsWith(word.toLowerCase())?model.slice(word.length):''),x+w,.053,.033,'#222','bold @ sans-serif','right',w*.58);
   text(getParamString(item)||state.signature,x+w,.103,.024,'#555','@ monospace','right',w*.59);return
+ }
+ if(s.title&&!paired){
+  text(s.make,W/2,.084,.046,ink,'bold @ sans-serif');text(s.model,W/2,.155,.033,'#444','@ monospace');return
  }
  text(fontWord,W/2,.074,.048,ink,family);
  if(hass)text('C R E A T E   T O   I N S P I R E',W/2,.115,.016,'#242424','@ sans-serif');
@@ -2111,49 +2195,46 @@ function bindSettings(){
   }
  }
  function lab(){
-  begin('机型与落款');
-  const s=labMap.get(state.style);if(!s)return;
+  const o=cfg(),s=labMap.get(o.style);if(!s)return;
+  const isBody=!s.title&&analogOnly(s.make,o.model);
+  begin(s.title?'胶卷与胶片机':isBody?'胶片机与胶卷':'机型与落款');
+  const refresh=()=>{lab();updatePreview()};
   function input(label,key){
-   create('small',label);const i=create('input','');i.value=state[key];i.maxLength=65;
-   i.oninput=()=>{state[key]=i.value;updatePreview()}
+   create('small',label);const i=create('input','');i.value=o[key]||'';i.maxLength=65;
+   i.oninput=()=>{o[key]=i.value;updatePreview()}
   }
   if(s.title){
-   row(s.title,[[false,'暗房片边'],[true,'白底品牌']],state.paper,k=>{state.paper=k;lab()});
-   const picker=create('details','');picker.className='navGroup';
-   create('summary','相机 · '+(state.camera?localName(state.camera):'自动读取 EXIF'),picker);
-   const search=create('input','',picker);search.placeholder='搜索相机品牌';search.type='search';
-   const choices=create('section','',picker);
-   const chooseBrand=k=>{state.camera=k;state.model='';lab();updatePreview()};
-   search.oninput=()=>{
-    choices.replaceChildren();create('button','自动读取 EXIF',choices).onclick=()=>chooseBrand('');
-    for(const [id,name] of makers)if(fold(name+localName(id)).includes(fold(search.value)))create('button',localName(id),choices).onclick=()=>chooseBrand(id);
-   };search.oninput()
-
-  }
-  if((s.title?state.camera:s.make)==='CUSTOM')input('自定义品牌','custom');
-  const m=s.title?state.camera||actualBrand(state.current):s.make;
-  input('机型 · 留空自动匹配','model');
-  const modelBox=dlg.lastElementChild;
-  if(listModels(m).length){
-   const more=create('details','');more.className='navGroup';create('summary','选择'+localName(m)+'机型',more);
-   for(const [type,arr] of [['数码',models[m]],['胶片相机',mechanical[m]]]){
-    if(!arr)continue;
-    create('small',type,more);const group=create('section','',more);
-    for(const a of arr)create('button',a,group).onclick=()=>{modelBox.value=state.model=a;more.open=false;updatePreview()}
+   const paired=allowedBody(o.filmMake,o.filmModel,s);
+   create('small',s.title);
+   const buttons=create('section','');
+   create('button',paired?o.filmMake+' '+o.filmModel+' ›':'选择胶片机 ›',buttons).onclick=()=>bodyPicker(dlg,s,(m,v)=>{useFilm(m,v,o);refresh()},lab,{make:o.filmMake,model:o.filmModel});
+   const clear=create('button','仅显示胶卷',buttons);clear.classList.toggle('on',!paired);clear.onclick=()=>{useFilm('','',o);refresh()};
+   row('边框',[[false,'暗房片边'],[true,'白底相纸']],o.paper,k=>{o.paper=k;lab()});
+  }else{
+   if(s.make==='CUSTOM')input('自定义品牌','custom');
+   if(!isBody)input('机型 · 留空自动匹配','model');
+   if(mechanical[s.make]){
+    create('small','胶片机');create('button',isBody?s.make+' '+o.model+' · 更换': '选择胶片机',dlg).onclick=()=>bodyPicker(dlg,null,(m,v)=>{
+     useFilm(m,v,o);o.model=v;o.style=portraitFrames.find(t=>t.make===m&&t.combo).id;
+     state.cat='body:'+m;paths[state.cat]=localName(m);$('searchFrame').value='';renderStyleGrid();refresh()
+    },lab,{make:s.make,model:o.model})
+   }
+   if(models[s.make]){
+    const more=create('details','');more.className='navGroup';create('summary','数码机型',more);
+    const group=create('section','',more);
+    for(const a of models[s.make])create('button',a,group).onclick=()=>{o.model=a;refresh()}
+   }
+   if(isBody){
+    create('small','胶卷 · '+(labMap.get(o.roll)?.title||'未指定'));
+    const q=create('input','');q.placeholder='搜胶卷，如蓝凤凰、乐凯、Portra';q.type='search';
+    const results=create('div','');results.className='results';
+    q.oninput=()=>{results.replaceChildren();for(const r of [{id:'',title:'不显示胶卷'},...rolls.filter(r=>allowedBody(s.make,o.model,r)&&hits(r,q.value))]){
+     const b=create('button',r.title,results);b.classList.toggle('on',o.roll===r.id);
+     b.onclick=()=>{o.roll=r.id;o.stockText='';if(r.id)o.style=portraitFrames.find(t=>t.make===s.make&&t.combo).id;renderStyleGrid();refresh()}
+    }};q.oninput()
    }
   }
-  if(s.combo){
-   const info=create('small','胶卷 · '+(labMap.get(state.roll)?.title||'未指定'));
-   const q=create('input','');q.placeholder='搜索胶卷，如蓝凤凰、乐凯、Portra';
-   const results=create('div','');results.className='results';
-   q.oninput=()=>{results.replaceChildren();for(const r of [{id:'',title:'不显示胶卷'},...rolls.filter(s=>hits(s,q.value))]){
-    const b=create('button',r.title,results);b.classList.toggle('on',state.roll===r.id);
-    b.onclick=()=>{state.roll=r.id;state.stockText='';dlg.querySelectorAll('input')[dlg.querySelectorAll('input').length-1].value='';info.textContent='胶卷 · '+r.title;results.replaceChildren();q.value='';updatePreview()}
-   }};
-   q.onfocus=q.oninput;
-   input('自定义胶卷名 · 优先于所选型号','stockText')
-  }
-  if(s.combo||s.title)row('漏光效果',[[false,'关闭'],[true,'暖色漏光']],state.leak,k=>{state.leak=k;lab()});
+  if(s.combo||s.title)row('漏光效果',[[false,'关闭'],[true,'暖色漏光']],o.leak,k=>{o.leak=k;lab()});
  }
  function open(fn){fn();dlg.showModal();dlg.scrollTop=0}
  $('look').onclick=()=>open(view);$('formatBtn').onclick=()=>open(format);$('labBtn').onclick=()=>open(lab);
@@ -4066,7 +4147,9 @@ function refreshSelection(){
   const style=getModeStyle()==='smart'?smart:STYLES.find(s=>s.id===getModeStyle())||smart;
   $('formatBtn').textContent=gateMap.get(state.format)?.name.split(' ')[0]||'画幅';
   $('labBtn').hidden=!labMap.has(style.id);
-  $('labBtn').textContent=style.combo?'搭配':style.title?'配相机':'机型';
+  const body=analogOnly(style.make,cfg().model);
+  $('labBtn').classList.toggle('forFilm',!!style.title||body);
+  $('labBtn').textContent=style.title?'配胶片机':body?'选胶卷':'机型';
   $('selected').textContent=prefs.simple?( $('searchFrame').value.trim()?'搜索结果':state.cat==='all'?'热门推荐':paths[state.cat]||'边框' ):style.make&&!style.title&&cfg().model?cfg().model:style.name;
   $('star').textContent=favorites.has(style.id)?'★':'☆';
   $('star').classList.toggle('lit',favorites.has(style.id));
@@ -4332,7 +4415,7 @@ function init() {
       const chosen=labMap.get(cfg().style);
       if(chosen&&!chosen.title){
        const model=modelHit(chosen.make,$('searchFrame').value.trim());
-       if(model)cfg().model=model
+       if(model){cfg().model=model;if(analogOnly(chosen.make,model))useFilm(chosen.make,model,cfg())}
       }
       $('searchFrame').blur();
       document.querySelectorAll('.style-card').forEach(c => c.classList.toggle('active', c === card));

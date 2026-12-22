@@ -542,7 +542,69 @@ body.day #dock [aria-pressed=true]{color:var(--accent)}
 #gearPane,#marks4{padding:6px 0 16px}
 #chooser4 .row4:first-child{margin-top:0}
 @media(max-width:600px){#chooser4{margin:auto auto 0;width:100%;border-radius:20px 20px 0 0;max-height:72dvh}.kit4{font-size:13px}}
-</style></head>
+</style><style>
+#labBtn,#frames .current #hotTab,body:not(.easy) #frames #brandsJump{display:none!important}
+.modes402,.positions402{display:grid!important;grid-template-columns:repeat(4,1fr);padding:4px;background:var(--card);border-radius:13px;gap:3px!important;margin:0 0 11px;flex:none}
+body:not(.easy) #frames .modes402{display:none!important}
+body .controls .modes402 button,body .controls .positions402 button{color:inherit!important;background:transparent!important;border:none!important;border-radius:10px;font-size:13px;line-height:20px;padding:7px 0;cursor:pointer;min-width:0}
+body .controls .modes402 button[aria-pressed=true],body .controls .positions402 button[aria-pressed=true]{color:var(--contrast)!important;background:var(--accent)!important;font-weight:600}
+#simple402{margin-bottom:16px}#simple402 .positions402{margin-top:8px}
+#gearPane>div.row4>button{padding:13px 11px;border-radius:11px}
+#gearPane>details{margin-top:12px}
+#watermark>details>summary{font-size:14px;padding:15px 0}
+#marks4>strong{display:none}
+@media(max-height:675px){.modes402{padding:2px;margin-bottom:4px}body.easy #frames .current{margin-bottom:3px}}
+</style><style>
+ #dropOverlay{pointer-events:none!important}
+ #frames #exif403{display:block;flex:none;width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:left;font-size:13px;font-weight:500;color:var(--accent);background:transparent;border:0;padding:0 0 8px;cursor:pointer}
+ </style><style>
+body:not(.easy) #frames .modes402{display:grid!important}
+body:not(.easy) #frames .current :is(#selected,#matches),body.easy #frames :is(#quickCamera,#quickRoll,#restore404){display:none!important}
+body:not(.easy) #frames .current{display:flex;gap:6px;height:auto;margin:0 0 9px;flex:none}
+body:not(.easy) #frames .current button:not(#star){font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;max-width:none;padding:8px;color:var(--text);background:var(--card);border:1px solid var(--border);border-radius:10px}
+body:not(.easy) #frames #quickCamera{flex:1.35}
+body:not(.easy) #frames #quickRoll{flex:1}
+body:not(.easy) #frames #star{padding:2px 4px}
+body:not(.easy) #frames #formatBtn{flex:0 1 auto}
+body:not(.easy) #frames .modes402{margin-bottom:9px}
+#simple402 .row4 button{flex:1}
+#simple402 .field{margin-block:12px}
+.direct404{padding:8px 0 13px;display:grid;gap:12px}
+.direct404 .range-item{margin:0}
+#chooser4 .row4 button{flex:1}
+#chooser4 .row4:first-child button{flex:none}
+#chooser4 [type=search]{appearance:auto}
+#chooser4 .results4 button[aria-pressed=true]{border-color:var(--accent)}
+#chooser4 .results4 small{white-space:nowrap}
+@media(max-height:700px){body:not(.easy) #frames .current{margin-bottom:5px}#frames #styleGrid{min-height:65px}}
+</style>
+<style>
+.adjust{grid-template-columns:70px minmax(0,1fr) 35px 34px!important;gap:4px!important}
+.adjust input,.wrap406 input{min-width:0;width:100%}
+.wrap406{display:flex;align-items:center;gap:5px;width:100%}
+.range-head{align-items:center;gap:6px}
+.range-head strong{margin-left:auto}
+body button.undo406{padding:0!important;display:inline-grid;place-items:center;flex:0 0 34px!important;width:34px!important;min-width:0!important;height:34px!important;min-height:0!important;border:0!important;background:transparent!important;box-shadow:none!important;color:inherit;opacity:.7;cursor:pointer}
+body button.undo406:hover,body button.undo406:active{color:var(--accent);opacity:1;background:rgba(125,125,125,.12)!important}
+</style>
+<style>
+#chooser4.browse409{padding:0 14px 14px;max-height:84vh;max-height:84dvh;overflow-anchor:none}
+#chooser4.browse409>.row4:first-child{position:sticky;top:0;background:var(--panel);z-index:2;margin:0;padding:10px 0}
+#chooser4.browse409>details{margin:0;padding:0;border:none;border-top:1px solid var(--border)}
+#chooser4.browse409>details>summary{padding:13px 2px;margin:0;cursor:pointer;font-weight:600}
+#chooser4.browse409 .heading409{background:none;border:0;box-shadow:none;display:block;width:100%;padding:8px 2px;text-align:left;font-size:13px;font-weight:600;min-height:32px}
+.rail409{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 22px)/3.18);gap:7px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;padding:0 0 8px}
+#chooser4 .rail409 button{display:flex;flex-direction:column;gap:5px;align-items:stretch;min-width:0;padding:5px;border-radius:10px;scroll-snap-align:start}
+.rail409 canvas{width:100%;height:clamp(65px,10vh,106px);object-fit:contain;display:block}
+.rail409 span{font-size:12px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+@media(min-width:750px){#chooser4.browse409{width:min(740px,90vw)}.rail409{grid-auto-columns:calc((100% - 28px)/5)}}
+#chooser4 .part409{border-top:1px solid var(--border);margin:0;padding:0 4px}
+#chooser4 .part409 .heading409{min-height:44px;padding:10px 5px;cursor:pointer}
+#chooser4 .heading409[aria-expanded]::after{content:"＋";float:right;color:var(--accent);font-size:16px}
+#chooser4 .heading409[aria-expanded=true]::after{content:"−"}
+#chooser4 .heading409[aria-expanded=true]{color:var(--accent)}
+</style>
+</head>
 <body>
 
 <header>
@@ -638,7 +700,7 @@ body.day #dock [aria-pressed=true]{color:var(--accent)}
     <div class="sub-panel" id="brandBarOptions">
       <div class="section-head" style="margin-bottom:0;">
         <span class="section-title">品牌徽标与配色设置</span>
-        <span class="badge badge-ok">支持同品牌多标识</span>
+        <span class="badge badge-ok">跟随所选机身</span>
       </div>
       <div class="field" id="themeRow">
         <label>边框 / 底栏配色</label>
@@ -663,7 +725,7 @@ body.day #dock [aria-pressed=true]{color:var(--accent)}
         </label>
       </div>
       <div class="toggle-row" id="autoBadgeRow">
-        <span>徽标自动跟随 EXIF 品牌</span>
+        <span>自动选择当前品牌徽标</span>
         <label class="switch">
           <input type="checkbox" id="autoBadge" checked>
           <span class="slider-sw"></span>
@@ -674,7 +736,7 @@ body.day #dock [aria-pressed=true]{color:var(--accent)}
         <div class="variant-chips" id="variantChips"></div>
       </div>
       <div class="field" id="manualBadgeWrap" style="display:none;">
-        <label>手动选择徽标</label>
+        <label>同品牌徽标</label>
         <select id="badgeSelect"></select>
       </div>
     </div>
@@ -682,7 +744,7 @@ body.day #dock [aria-pressed=true]{color:var(--accent)}
     <!-- 相机与 EXIF 参数 -->
     <div>
       <div class="section-head">
-        <span class="section-title">当前照片 EXIF 参数</span>
+        <span class="section-title">当前生效的拍摄参数</span>
         <span class="badge badge-neutral" id="exifBadge">示例参数</span>
       </div>
       <div class="form-grid">
@@ -691,8 +753,8 @@ body.day #dock [aria-pressed=true]{color:var(--accent)}
           <select id="inBrand"></select>
         </div>
         <div class="field">
-          <label>相机型号</label>
-          <input type="text" id="inModel" placeholder="如 ILCE-7RM2">
+          <label>机型 · 点选更换</label>
+          <input type="text" id="inModel" placeholder="选择机身">
         </div>
         <div class="field">
           <label>焦距</label>
@@ -782,7 +844,7 @@ body.day #dock [aria-pressed=true]{color:var(--accent)}
         ⚡ 批量导出全部 (0 张 JPG)
       </button>
     </div>
-  <details id="deskAbout"><summary>关于软件 · v4.0.0</summary><button id="downloadBuild">检查更新</button><label style="display:flex;align-items:center;gap:8px;margin-top:10px"><input type="checkbox" style="width:auto" id="autoBuild">启动时自动检查更新</label></details></aside>
+  <details id="deskAbout"><summary>关于软件 · v4.0.10</summary><button id="downloadBuild">检查更新</button><label style="display:flex;align-items:center;gap:8px;margin-top:10px"><input type="checkbox" style="width:auto" id="autoBuild">启动时自动检查更新</label></details></aside>
 </main>
 
 <div id="toast"></div>
@@ -931,10 +993,10 @@ function setupPicker(){
   const rows=marks?[...uniqueMarks.values()]:BRANDS;
   btn.onclick=()=>{
    $('markTitle').textContent=marks?'选择徽标':'相机品牌';
-   query.value='';query.placeholder=marks?'搜索品牌或徽标，如奥巴、蔡司':'搜索相机品牌';
+   query.value='';query.placeholder=marks?'搜索当前品牌徽标':'搜索相机品牌';
    function build(){
     grid.replaceChildren();
-    const list=rows.filter(r=>norm([r.label,r.id,...(r.keys||[]),['om_sys','olympus_gold','OM SYSTEM','OLYMPUS'].includes(r.id)?'奥巴 奥林巴斯 奥之心 Olympus OM System':''].join(' ')).includes(norm(query.value)));
+    const list=rows.filter(r=>!marks||BRAND_MAP[current401().make]?.variants.some(v=>v.id===r.id)).filter(r=>norm([r.label,r.id,...(r.keys||[]),['om_sys','olympus_gold','OM SYSTEM','OLYMPUS'].includes(r.id)?'奥巴 奥林巴斯 奥之心 Olympus OM System':''].join(' ')).includes(norm(query.value)));
     $('markCount').textContent=list.length+(marks?' 款':' 项');
     for(const r of list){
      const cell=document.createElement('button');cell.dataset.pick=r.id;
@@ -958,13 +1020,7 @@ function setupPicker(){
  }
  syncPick()
 }
-function syncPick(){
- if(!$('badgeSelectOpen'))return;
- $('badgeSelectOpen').textContent=(uniqueMarks.get(state.manualBadge)?.label||'选择徽标').replace(' ','');
- $('inBrandOpen').textContent=BRAND_MAP[state.current.brand]?.label||'自定义 / 无品牌';
- $('badgeSelect').value=state.manualBadge;$('inBrand').value=state.current.brand;
-}
-
+function syncPick(){sync401()}
 const BRAND_MAP = Object.fromEntries(BRANDS.map(b => [b.id, b]));
 
 // ===================== 18 款经典相框风格 =====================
@@ -1759,47 +1815,59 @@ const gateMap=new Map(gates.map(g=>[g.id,g]));
 const extras='Mamiya 玛米亚|Rolleiflex 禄来 Rollei|CONTAX 康泰时|YASHICA 雅西卡|Minolta 美能达|Konica 柯尼卡|Bronica 碧浪之家 勃朗尼卡|Voigtländer 福伦达 Voigtlander|Linhof 林哈夫|Sinar 仙娜|ALPA 阿尔帕|Seagull 海鸥|PearlRiver 珠江|Phoenix 凤凰相机|Noblex 诺宝|Horizon 地平线|Zenit 泽尼特|Kiev 基辅|LOMO 乐魔|Agfa 爱克发|RED 红龙|ARRI 阿莱|Blackmagic 黑魔法 BMPCC|TAMRON 腾龙|Tokina 图丽|TTArtisan 铭匠|7Artisans 七工匠|Viltrox 唯卓仕|Laowa 老蛙|Meizu 魅族|realme 真我|Nothing 无界|Nubia 努比亚|ZTE 中兴|Motorola 摩托罗拉|Sharp 夏普|Nokia 诺基亚|LG 乐金|Casio 卡西欧|Leitz 徕兹|Holga 霍尔加|Graflex 格拉菲|Wista 维斯塔|Minox 米诺克斯|Praktica 百佳|Harman 哈曼相机|Pentacon 潘太康|CHINON 启能|LeicaFlex 徕卡弗莱克斯'.split('|').map(v=>[v.split(' ')[0],v]);
 const aliases={SONY:'索尼 大法 Sony Alpha α ILCE',Apple:'苹果 iphone',LUMIX:'松下 Panasonic',OLYMPUS:'奥巴 奥林巴斯','OM SYSTEM':'奥巴 奥之心 OM Digital',FUJIFILM:'富士 Fuji',HASSELBLAD:'哈苏 哈蘇',ZEISS:'蔡司',Xiaomi:'小米 红米 Redmi',vivo:'维沃 iqoo',OPPO:'欧珀',GoPro:'狗扑',Google:'谷歌',RICOH:'理光 GR',Polaroid:'宝丽来 拍立得',LEICA:'莱卡 徕卡',Kodak:'柯达'};
 const makers=[...BRANDS.filter(b=>b.id!=='CUSTOM').map(b=>[b.id,b.id+' '+(aliases[b.id]||b.label.split('(').pop().replace(')',''))]),...extras,['CUSTOM','自定义 其他 custom']];
-const rolls=[];
-for(const row of `Kodak|柯达|ffc234|Portra 160~炮塔人像,Portra 400~炮塔人像,Portra 800~炮塔人像,Gold 200~金胶卷金200,UltraMax 400~奥创,ColorPlus 200~易拍,Ektar 100~艾克塔,Ektachrome E100~反转片,Tri-X 400~黑白,Tri-X 320,T-Max 100,T-Max 400,T-Max P3200,Pro Image 100,Vision3 50D 5203,Vision3 250D 5207,Vision3 200T 5213,Vision3 500T 5219,Double-X 5222,Plus-X 125,Kodachrome 64~柯达克罗姆,Aerochrome III 1443~红外
+const film407={"Kodak Portra 160": [["135", "120", "大画幅"], "彩色负片", "160", "C-41"], "Kodak Portra 400": [["135", "120", "大画幅"], "彩色负片", "400", "C-41"], "Kodak Portra 800": [["135", "120"], "彩色负片", "800", "C-41"], "Kodak Gold 200": [["135", "120"], "彩色负片", "200", "C-41"], "Kodak UltraMax 400": [["135"], "彩色负片", "400", "C-41"], "Kodak ColorPlus 200": [["135"], "彩色负片", "200", "C-41"], "Kodak Ektar 100": [["135", "120", "大画幅"], "彩色负片", "100", "C-41"], "Kodak Ektachrome E100": [["135", "120", "大画幅"], "反转片", "100", "E-6"], "Kodak Tri-X 400": [["135", "120"], "黑白负片", "400", "黑白"], "Kodak Tri-X 320": [["120", "大画幅"], "黑白负片", "320", "黑白"], "Kodak T-Max 100": [["135", "120", "大画幅"], "黑白负片", "100", "黑白"], "Kodak T-Max 400": [["135", "120", "大画幅"], "黑白负片", "400", "黑白"], "Kodak T-Max P3200": [["135"], "黑白负片", "3200", "黑白"], "Kodak Pro Image 100": [["135"], "彩色负片", "100", "C-41"], "Kodak Vision3 50D 5203": [["135"], "电影卷", "50", "ECN-2"], "Kodak Vision3 250D 5207": [["135"], "电影卷", "250", "ECN-2"], "Kodak Vision3 200T 5213": [["135"], "电影卷", "200", "ECN-2"], "Kodak Vision3 500T 5219": [["135"], "电影卷", "500", "ECN-2"], "Kodak Double-X 5222": [["135"], "电影卷", "250/200", "黑白"], "Kodak Plus-X 125": [["135", "120"], "黑白负片", "125", "黑白"], "Kodak Kodachrome 64": [["135"], "反转片", "64", "K-14"], "Kodak Aerochrome III 1443": [[], "特殊实验", "", ""], "Kodak Ektachrome E100VS": [["135", "120"], "反转片", "100", "E-6"], "Kodak Ektachrome E100G": [["135", "120"], "反转片", "100", "E-6"], "Kodak Kodachrome 25": [["135"], "反转片", "25", "K-14"], "Kodak Kodachrome 200": [["135"], "反转片", "200", "K-14"], "Kodak Portra 160NC": [["135", "120"], "彩色负片", "160", "C-41"], "Kodak Portra 160VC": [["135", "120"], "彩色负片", "160", "C-41"], "Kodak Portra 400NC": [["135", "120"], "彩色负片", "400", "C-41"], "Kodak Portra 400VC": [["135", "120"], "彩色负片", "400", "C-41"], "Kodak Vision3 500T 7219": [["16mm"], "电影卷", "500", "ECN-2"], "Kodak Technical Pan 2415": [["135"], "黑白负片", "25", "黑白"], "Kodak Ektachrome E100D 5294": [["135"], "电影卷", "100", "E-6"], "HARMAN Phoenix II 200": [["135", "120"], "彩色负片", "200", "C-41"], "HARMAN Phoenix 200": [["135", "120"], "彩色负片", "200", "C-41"], "HARMAN RED 125": [["135", "120"], "特殊实验", "125", "C-41"], "HARMAN Switch Azure 125": [["135", "120"], "特殊实验", "125", "C-41"], "LUCKY C200": [["135", "120"], "彩色负片", "200", "C-41"], "LUCKY SHD 100": [["135", "120"], "黑白负片", "100", "黑白"], "LUCKY SHD 400": [["135", "120"], "黑白负片", "400", "黑白"], "LUCKY Super 200": [["135"], "彩色负片", "200", "C-41"], "Shanghai GP3 100": [["135", "120", "大画幅"], "黑白负片", "100", "黑白"], "Shanghai GP3 400": [["135"], "黑白负片", "400", "黑白"], "Shanghai Color 400": [["135"], "彩色负片", "400", "C-41"], "ERA Pan 100": [["135"], "黑白负片", "100", "黑白"], "FUJIFILM C200": [["135"], "彩色负片", "200", "C-41"], "FUJIFILM Superia X-TRA 400": [["135"], "彩色负片", "400", "C-41"], "FUJIFILM Superia Premium 400": [["135"], "彩色负片", "400", "C-41"], "FUJIFILM Pro 400H": [["135", "120"], "彩色负片", "400", "C-41"], "FUJIFILM Pro 160NS": [["120"], "彩色负片", "160", "C-41"], "FUJIFILM Velvia 50": [["135", "120", "大画幅"], "反转片", "50", "E-6"], "FUJIFILM Velvia 100": [["135", "120", "大画幅"], "反转片", "100", "E-6"], "FUJIFILM Provia 100F": [["135", "120", "大画幅"], "反转片", "100", "E-6"], "FUJIFILM Neopan Acros 100 II": [["135", "120"], "黑白负片", "100", "黑白"], "FUJIFILM Neopan 400": [["135", "120"], "黑白负片", "400", "黑白"], "FUJIFILM Industrial 100": [["135"], "彩色负片", "100", "C-41"], "FUJIFILM Venus 800": [["135"], "彩色负片", "800", "C-41"], "FUJIFILM Natura 1600": [["135"], "彩色负片", "1600", "C-41"], "FUJIFILM Color 100": [["135"], "彩色负片", "100", "C-41"], "FUJIFILM Color 200": [["135"], "彩色负片", "200", "C-41"], "FUJIFILM Color 400": [["135"], "彩色负片", "400", "C-41"], "FUJIFILM Astia 100F": [["135", "120", "大画幅"], "反转片", "100", "E-6"], "FUJIFILM Provia 400X": [["135", "120"], "反转片", "400", "E-6"], "FUJIFILM Provia 400F": [["135", "120"], "反转片", "400", "E-6"], "FUJIFILM Velvia 100F": [["135", "120"], "反转片", "100", "E-6"], "FUJIFILM Pro 160C": [["135", "120"], "彩色负片", "160", "C-41"], "FUJIFILM Pro 160S": [["135", "120"], "彩色负片", "160", "C-41"], "FUJIFILM Pro 800Z": [["135", "120"], "彩色负片", "800", "C-41"], "FUJIFILM Neopan 1600": [["135"], "黑白负片", "1600", "黑白"], "FUJIFILM Neopan Acros 100": [["135", "120"], "黑白负片", "100", "黑白"], "FUJIFILM Superia 100": [["135"], "彩色负片", "100", "C-41"], "FUJIFILM Superia 200": [["135"], "彩色负片", "200", "C-41"], "FUJIFILM Superia 800": [["135"], "彩色负片", "800", "C-41"], "FUJIFILM Reala 100": [["135", "120"], "彩色负片", "100", "C-41"], "FUJIFILM Fujichrome T64": [["135", "120"], "反转片", "64", "E-6"], "FUJIFILM Fortia SP": [["135", "120"], "反转片", "50", "E-6"], "ILFORD HP5 Plus 400": [["135", "120", "大画幅"], "黑白负片", "400", "黑白"], "ILFORD FP4 Plus 125": [["135", "120", "大画幅"], "黑白负片", "125", "黑白"], "ILFORD Pan F Plus 50": [["135", "120"], "黑白负片", "50", "黑白"], "ILFORD Delta 100": [["135", "120", "大画幅"], "黑白负片", "100", "黑白"], "ILFORD Delta 400": [["135", "120"], "黑白负片", "400", "黑白"], "ILFORD Delta 3200": [["135", "120"], "黑白负片", "3200", "黑白"], "ILFORD XP2 Super 400": [["135", "120"], "黑白负片", "400", "C-41"], "ILFORD SFX 200": [["135", "120"], "黑白负片", "200", "黑白"], "ILFORD Ortho Plus 80": [["135", "120", "大画幅"], "黑白负片", "80", "黑白"], "ILFORD Pan 100": [["135"], "黑白负片", "100", "黑白"], "ILFORD Pan 400": [["135"], "黑白负片", "400", "黑白"], "ILFORD XP2 400": [["135", "120"], "黑白负片", "400", "C-41"], "ILFORD Pan F 50": [["135", "120"], "黑白负片", "50", "黑白"], "ILFORD HP4": [["135", "120"], "黑白负片", "400", "黑白"], "ILFORD FP4": [["135", "120"], "黑白负片", "125", "黑白"], "CineStill 800T": [["135", "120"], "电影卷", "800", "C-41"], "CineStill 400D": [["135", "120"], "电影卷", "400", "C-41"], "CineStill 50D": [["135", "120"], "电影卷", "50", "C-41"], "CineStill BwXX": [["135", "120"], "电影卷", "250/200", "黑白"], "Kentmere Pan 100": [["135", "120"], "黑白负片", "100", "黑白"], "Kentmere Pan 200": [["135", "120"], "黑白负片", "200", "黑白"], "Kentmere Pan 400": [["135", "120"], "黑白负片", "400", "黑白"], "FOMA Fomapan 100 Classic": [["135", "120", "大画幅"], "黑白负片", "100", "黑白"], "FOMA Fomapan 200 Creative": [["135", "120", "大画幅"], "黑白负片", "200", "黑白"], "FOMA Fomapan 400 Action": [["135", "120", "大画幅"], "黑白负片", "400", "黑白"], "FOMA Retropan 320 Soft": [["135", "120", "大画幅"], "黑白负片", "320", "黑白"], "FOMA Ortho 400": [["135", "120", "大画幅"], "黑白负片", "400", "黑白"], "FOMA Fomapan R 100": [["135"], "反转片", "100", "黑白反转"], "ADOX CHS 100 II": [["135", "120", "大画幅"], "黑白负片", "100", "黑白"], "ADOX CMS 20 II": [["135", "120"], "黑白负片", "20", "黑白"], "ADOX Silvermax 100": [["135"], "黑白负片", "100", "黑白"], "ADOX Scala 50": [["135"], "反转片", "50", "黑白反转"], "ADOX Scala 160": [["135"], "反转片", "160", "黑白反转"], "ADOX Color Mission 200": [["135"], "彩色负片", "200", "C-41"], "ADOX HR-50": [["135", "120"], "黑白负片", "50", "黑白"], "Rollei Retro 80S": [["135", "120"], "黑白负片", "80", "黑白"], "Rollei Retro 400S": [["135", "120"], "黑白负片", "400", "黑白"], "Rollei RPX 25": [["135", "120"], "黑白负片", "25", "黑白"], "Rollei RPX 100": [["135", "120"], "黑白负片", "100", "黑白"], "Rollei RPX 400": [["135", "120"], "黑白负片", "400", "黑白"], "Rollei Infrared 400": [["135", "120"], "特殊实验", "400", "黑白"], "Rollei Superpan 200": [["135", "120"], "黑白负片", "200", "黑白"], "Rollei Ortho 25 Plus": [["135", "120"], "黑白负片", "25", "黑白"], "Rollei Retro 100": [["135", "120"], "黑白负片", "100", "黑白"], "Rollei Retro 400": [["135", "120"], "黑白负片", "400", "黑白"], "Rollei Crossbird": [["135", "120"], "反转片", "200", "E-6"], "Lomography Color Negative 100": [["135", "120"], "彩色负片", "100", "C-41"], "Lomography Color Negative 400": [["135", "120"], "彩色负片", "400", "C-41"], "Lomography Color Negative 800": [["135", "120"], "彩色负片", "800", "C-41"], "Lomography LomoChrome Purple": [["135", "120"], "特殊实验", "100–400", "C-41"], "Lomography LomoChrome Turquoise": [["135", "120"], "特殊实验", "100–400", "C-41"], "Lomography LomoChrome Metropolis": [["135", "120"], "特殊实验", "100–400", "C-41"], "Lomography LomoChrome Color 92": [["135", "120"], "彩色负片", "400", "C-41"], "Lomography LomoChrome Color 92 Sun-kissed": [["135", "120"], "彩色负片", "400", "C-41"], "Lomography Berlin Kino 400": [["135", "120"], "电影卷", "400", "黑白"], "Lomography Potsdam Kino 100": [["135", "120"], "电影卷", "100", "黑白"], "Lomography Fantom Kino 8": [["135"], "电影卷", "8", "黑白"], "Lomography Babylon Kino 13": [["135"], "电影卷", "13", "黑白"], "Lomography Lady Grey 400": [["135", "120"], "黑白负片", "400", "黑白"], "Lomography Earl Grey 100": [["135", "120"], "黑白负片", "100", "黑白"], "Lomography Redscale XR": [["135", "120"], "特殊实验", "50–200", "C-41"], "ORWO Wolfen NC500": [["135"], "彩色负片", "400", "C-41"], "ORWO Wolfen NC400": [["135"], "彩色负片", "400", "C-41"], "ORWO UN54": [["135"], "电影卷", "100", "黑白"], "ORWO N74 Plus": [["135"], "电影卷", "400", "黑白"], "Ferrania P30": [["135", "120"], "黑白负片", "80", "黑白"], "Ferrania P33": [["135"], "黑白负片", "160", "黑白"], "Ferrania Orto": [["135"], "黑白负片", "50", "黑白"], "AgfaPhoto APX 100": [["135"], "黑白负片", "100", "黑白"], "AgfaPhoto APX 400": [["135"], "黑白负片", "400", "黑白"], "AgfaPhoto Vista Plus 200": [["135"], "彩色负片", "200", "C-41"], "AgfaPhoto Vista Plus 400": [["135"], "彩色负片", "400", "C-41"], "AgfaPhoto Precisa CT 100": [["135"], "反转片", "100", "E-6"], "AgfaPhoto Vista 100": [["135"], "彩色负片", "100", "C-41"], "AgfaPhoto Vista 800": [["135"], "彩色负片", "800", "C-41"], "Bergger Pancro 400": [["135", "120", "大画幅"], "黑白负片", "400", "黑白"], "Film Washi W 25": [["135", "120"], "特殊实验", "25", ""], "Film Washi S 50": [["135", "120"], "特殊实验", "50", ""], "Film Washi Z 400": [["135", "120"], "特殊实验", "400", ""], "Film Washi X 100": [["135", "120"], "特殊实验", "100", ""], "JCH StreetPan 400": [["135", "120"], "黑白负片", "400", "黑白"], "KONO! Original Candy": [["135"], "特殊实验", "", ""], "KONO! Original Sunstroke": [["135"], "特殊实验", "", ""], "KONO! Original Moonstruck": [["135"], "特殊实验", "", ""], "Dubblefilm Bubblegum 400": [["135"], "特殊实验", "400", ""], "Dubblefilm Apollo 400": [["135"], "特殊实验", "400", ""], "Dubblefilm Pacific 400": [["135"], "特殊实验", "400", ""], "Dubblefilm Sunset 400": [["135"], "特殊实验", "400", ""], "Dubblefilm Stereo 400": [["135"], "特殊实验", "400", ""], "Revolog Kosmos": [["135"], "特殊实验", "", ""], "Revolog Rasp": [["135"], "特殊实验", "", ""], "Revolog Tesla I": [["135"], "特殊实验", "", ""], "Revolog Volvox": [["135"], "特殊实验", "", ""], "Revolog Kolor": [["135"], "特殊实验", "", ""], "Polaroid Color 600": [["600"], "即时成像", "640", "即时成像"], "Polaroid B&W 600": [["600"], "即时成像", "640", "即时成像"], "Polaroid Color SX-70": [["SX-70"], "即时成像", "160", "即时成像"], "Polaroid Color i-Type": [["i-Type"], "即时成像", "640", "即时成像"], "Polaroid B&W SX-70": [["SX-70"], "即时成像", "160", "即时成像"], "Polaroid B&W i-Type": [["i-Type"], "即时成像", "640", "即时成像"], "Polaroid Color Go": [["Go"], "即时成像", "640", "即时成像"], "Instax Mini": [["Mini"], "即时成像", "800", "即时成像"], "Instax Wide": [["Wide"], "即时成像", "800", "即时成像"], "Instax Square": [["Square"], "即时成像", "800", "即时成像"], "Silberra Color 50": [["135", "120"], "彩色负片", "50", "C-41"], "Silberra Color 100": [["135", "120"], "彩色负片", "100", "C-41"], "Silberra Color 160": [["135", "120"], "彩色负片", "160", "C-41"], "CatLABS X FILM 80 II": [["120", "大画幅"], "黑白负片", "80", "黑白"], "CatLABS X FILM 320 Pro": [["135", "120"], "黑白负片", "320", "黑白"], "Kosmo Foto Mono 100": [["135", "120"], "黑白负片", "100", "黑白"], "Kosmo Foto Agent Shadow 400": [["135"], "黑白负片", "400", "黑白"], "SantaColor 100": [["135"], "彩色负片", "100", "C-41"], "WOLFEN NP100": [["135"], "黑白负片", "100", "黑白"], "WOLFEN NP400": [["135"], "黑白负片", "400", "黑白"], "Arista EDU Ultra 100": [["135", "120", "大画幅"], "黑白负片", "100", "黑白"], "Arista EDU Ultra 200": [["135", "120", "大画幅"], "黑白负片", "200", "黑白"], "Arista EDU Ultra 400": [["135", "120", "大画幅"], "黑白负片", "400", "黑白"], "Eastman Plus-X 5231": [["135"], "电影卷", "80", "黑白"], "Eastman EXR 50D 5245": [["135"], "电影卷", "50", "ECN-2"], "Eastman Vision2 500T 5218": [["135"], "电影卷", "500", "ECN-2"], "Flic Film Elektra 100": [["135"], "彩色负片", "100", "C-41"], "Flic Film Aurora 800": [["135"], "彩色负片", "800", "C-41"], "AGFA APX 25": [["135", "120"], "黑白负片", "25", "黑白"], "AGFA Agfachrome RSX II 50": [["135", "120"], "反转片", "50", "E-6"], "AGFA Agfachrome RSX II 100": [["135", "120"], "反转片", "100", "E-6"], "AGFA Agfachrome RSX II 200": [["135", "120"], "反转片", "200", "E-6"], "AGFA Agfacolor Optima 100": [["135", "120"], "彩色负片", "100", "C-41"], "AGFA Agfacolor Portrait 160": [["135", "120"], "彩色负片", "160", "C-41"], "Konica Centuria 100": [["135"], "彩色负片", "100", "C-41"], "Konica Centuria 200": [["135"], "彩色负片", "200", "C-41"], "Konica Centuria 400": [["135"], "彩色负片", "400", "C-41"], "Konica Centuria 800": [["135"], "彩色负片", "800", "C-41"], "Konica Infrared 750": [["135", "120"], "特殊实验", "—", ""], "Konica Impressa 50": [["135"], "彩色负片", "50", "C-41"], "Reflx Lab 800T": [["135", "120"], "电影卷", "800", "C-41"], "Reflx Lab 400D": [["135", "120"], "电影卷", "400", "C-41"], "Reflx Lab 250D": [["135"], "电影卷", "250", "ECN-2"], "Reflx Lab 500T": [["135"], "电影卷", "500", "ECN-2"], "Reflx Lab 100R": [["135"], "反转片", "100", "E-6"], "Rera Pan 100": [["127"], "黑白负片", "100", "黑白"], "Rera Chrome 100": [["127"], "反转片", "100", "E-6"], "Seagull New Seagull 100": [["135"], "黑白负片", "100", "黑白"], "Seagull New Seagull 400": [["135"], "黑白负片", "400", "黑白"]};const rolls=[];
+for(const row of `Kodak|柯达|ffc234|Portra 160~炮塔人像,Portra 400~炮塔人像,Portra 800~炮塔人像,Gold 200~金胶卷金200,UltraMax 400~奥创,ColorPlus 200~易拍,Ektar 100~艾克塔,Ektachrome E100~反转片,Tri-X 400~黑白,Tri-X 320,T-Max 100,T-Max 400,T-Max P3200,Pro Image 100,Vision3 50D 5203,Vision3 250D 5207,Vision3 200T 5213,Vision3 500T 5219,Double-X 5222,Plus-X 125,Kodachrome 64~柯达克罗姆,Aerochrome III 1443~红外,Ektachrome E100VS~反转片,Ektachrome E100G~反转片,Kodachrome 25~反转片,Kodachrome 200~反转片,Portra 160NC~人像,Portra 160VC~人像,Portra 400NC~人像,Portra 400VC~人像,Vision3 500T 7219,Technical Pan 2415~黑白,Ektachrome E100D 5294~电影卷
 HARMAN|哈曼 伊尔福 伊爾福 Ilford|ff653e|Phoenix II 200~蓝凤凰 blue phoenix 凤凰二代 凤凰2 phoenix2 凤凰II 蓝凤, Phoenix 200~红凤凰 red phoenix 凤凰一代 凤凰1,RED 125~红调,Switch Azure 125~蓝调
 LUCKY|乐凯 樂凱 国产|fa4e46|C200~彩色200 Color200,SHD 100~黑白,SHD 400~黑白,Super 200~彩色
-Shanghai|上海 上海牌 国产|64d5da|GP3 100~黑白,GP3 400~黑白
+Shanghai|上海 上海牌 国产|64d5da|GP3 100~黑白,GP3 400~黑白,Color 400~彩色
 ERA|公元 国产|ed564b|Pan 100~黑白
-FUJIFILM|富士 Fuji|58da98|C200,Superia X-TRA 400~超级亚,Superia Premium 400,Pro 400H~人像,Pro 160NS,Velvia 50~维尔维亚反转片,Velvia 100~反转片,Provia 100F~反转片,Neopan Acros 100 II~黑白,Neopan 400,Industrial 100~业务卷,Venus 800~维纳斯,Natura 1600~月光,Color 100,Color 200,Color 400,Astia 100F~反转片
-ILFORD|伊尔福 依尔福 黑白|e8e8de|HP5 Plus 400,FP4 Plus 125,Pan F Plus 50,Delta 100,Delta 400,Delta 3200,XP2 Super 400,SFX 200,Ortho Plus 80,Pan 100,Pan 400
+FUJIFILM|富士 Fuji|58da98|C200,Superia X-TRA 400~超级亚,Superia Premium 400,Pro 400H~人像,Pro 160NS,Velvia 50~维尔维亚反转片,Velvia 100~反转片,Provia 100F~反转片,Neopan Acros 100 II~黑白,Neopan 400,Industrial 100~业务卷,Venus 800~维纳斯,Natura 1600~月光,Color 100,Color 200,Color 400,Astia 100F~反转片,Provia 400X~反转片,Provia 400F~反转片,Velvia 100F~反转片,Pro 160C,Pro 160S,Pro 800Z,Neopan 1600~黑白,Neopan Acros 100~黑白,Superia 100,Superia 200,Superia 800,Reala 100,Fujichrome T64~反转片,Fortia SP~反转片
+ILFORD|伊尔福 依尔福 黑白|e8e8de|HP5 Plus 400,FP4 Plus 125,Pan F Plus 50,Delta 100,Delta 400,Delta 3200,XP2 Super 400,SFX 200,Ortho Plus 80,Pan 100,Pan 400,XP2 400~黑白,Pan F 50~黑白,HP4~黑白,FP4~黑白
 CineStill|电影卷 西尼 电影胶片|fd7e64|800T~钨丝灯,400D~日光,50D~日光,BwXX~黑白
 Kentmere|肯特米尔 凯特马 黑白|98b6ff|Pan 100,Pan 200,Pan 400
-FOMA|福马 黑白|70c1ed|Fomapan 100 Classic,Fomapan 200 Creative,Fomapan 400 Action,Retropan 320 Soft,Ortho 400
+FOMA|福马 黑白|70c1ed|Fomapan 100 Classic,Fomapan 200 Creative,Fomapan 400 Action,Retropan 320 Soft,Ortho 400,Fomapan R 100~反转片
 ADOX|阿多克斯 爱多克斯|ff755e|CHS 100 II,CMS 20 II,Silvermax 100,Scala 50,Scala 160,Color Mission 200,HR-50
-Rollei|禄来|c7ccff|Retro 80S,Retro 400S,RPX 25,RPX 100,RPX 400,Infrared 400~红外,Superpan 200,Ortho 25 Plus
+Rollei|禄来|c7ccff|Retro 80S,Retro 400S,RPX 25,RPX 100,RPX 400,Infrared 400~红外,Superpan 200,Ortho 25 Plus,Retro 100~黑白,Retro 400~黑白,Crossbird~反转片
 Lomography|乐魔 洛莫 Lomo|ed90c0|Color Negative 100,Color Negative 400,Color Negative 800,LomoChrome Purple~紫调,LomoChrome Turquoise~绿松石,LomoChrome Metropolis~大都会,LomoChrome Color 92,LomoChrome Color 92 Sun-kissed~日晒,Berlin Kino 400~柏林,Potsdam Kino 100~波茨坦,Fantom Kino 8,Babylon Kino 13,Lady Grey 400,Earl Grey 100,Redscale XR
 ORWO|奥沃 狼牌 沃尔芬|ffac5c|Wolfen NC500,Wolfen NC400,UN54,N74 Plus
 Ferrania|费拉尼亚 意大利|efa47a|P30,P33,Orto
-AgfaPhoto|爱克发 Agfa|ff6061|APX 100,APX 400,Vista Plus 200,Vista Plus 400,Precisa CT 100
+AgfaPhoto|爱克发 Agfa|ff6061|APX 100,APX 400,Vista Plus 200,Vista Plus 400,Precisa CT 100,Vista 100,Vista 800
 Bergger|贝杰 伯格|efd6b5|Pancro 400
 Film Washi|和纸 和紙|ead9bd|W 25,S 50,Z 400,X 100
 JCH|日本相机猎人 街拍|ff4648|StreetPan 400
 KONO!|科诺|59c6f1|Original Candy,Original Sunstroke,Original Moonstruck
 Dubblefilm|双重胶片 双曝|f597cb|Bubblegum 400~泡泡糖,Apollo 400~阿波罗,Pacific 400~太平洋,Sunset 400~日落,Stereo 400
 Revolog|雷沃洛格 特效|89dfbd|Kosmos,Rasp,Tesla I,Volvox,Kolor
-Polaroid|宝丽来 拍立得|91b3ff|Color 600,B&W 600,Color SX-70,Color i-Type
+Polaroid|宝丽来 拍立得|91b3ff|Color 600,B&W 600,Color SX-70,Color i-Type,B&W SX-70,B&W i-Type,Color Go
 Instax|富士 拍立得|b4d9fc|Mini,Wide,Square
 Silberra|银堡 俄罗斯|adc7f2|Color 50,Color 100,Color 160
 CatLABS|猫实验室|c0db86|X FILM 80 II,X FILM 320 Pro
 Kosmo Foto|宇宙 相机|ff6355|Mono 100,Agent Shadow 400
 SantaColor|圣诞彩色|e7725a|100
-WOLFEN|沃尔芬|f8b348|NP100`.split('\n')){
+WOLFEN|沃尔芬|f8b348|NP100,NP400~黑白
+Arista EDU|阿里斯塔|bba982|Ultra 100~黑白,Ultra 200~黑白,Ultra 400~黑白
+Eastman|伊士曼 柯达|bba982|Plus-X 5231~电影卷,EXR 50D 5245~电影卷,Vision2 500T 5218~电影卷
+Flic Film|弗里克|bba982|Elektra 100~彩色,Aurora 800~彩色
+AGFA|爱克发 阿克发|bba982|APX 25~黑白,Agfachrome RSX II 50~反转片,Agfachrome RSX II 100~反转片,Agfachrome RSX II 200~反转片,Agfacolor Optima 100~彩色,Agfacolor Portrait 160~彩色
+Konica|柯尼卡 柯尼卡美能达|bba982|Centuria 100,Centuria 200,Centuria 400,Centuria 800,Infrared 750~黑白,Impressa 50
+Reflx Lab|反思实验室|bba982|800T~电影卷,400D~电影卷,250D~电影卷,500T~电影卷,100R~反转片
+Rera|雷拉|bba982|Pan 100~黑白,Chrome 100~反转片
+Seagull|海鸥 东方|bba982|New Seagull 100~黑白,New Seagull 400~黑白`.split('\n')){
  const [make,cn,hex,models]=row.split('|');
  for(let token of models.split(',')){
  const [model,alias='']=token.trim().split('~'),title=make+' '+model;
  const color=model.startsWith('Phoenix II')?'68abff':model.includes('Purple')?'c592ff':model.includes('Portra')?'ffbb84':hex;
  rolls.push({title,make,model,color:'#'+color,id:'roll_'+title.replace(/\W/g,'_'),name:model.startsWith('Phoenix')?(alias.startsWith('蓝')?'蓝凤凰 II':'红凤凰 I'):make+' '+model,cat:'film',tag:[title,cn,alias,make+model,'胶卷 胶片 底片 film',cn.split(' ')[0]+model].join(' ')});
  }}
+for(const x of rolls){
+ const [sizes,kind,iso,process]=film407[x.title];
+ x.tag+=' '+[sizes.join(' '),kind,iso?'ISO'+iso:'',process].join(' ')
+}
 const models=Object.fromEntries(`SONY|α1 II,α1,α9 III,α9 II,α7R V,α7R IV,α7R III,α7 IV,α7 III,α7 II,α7S III,α7C II,α7CR,α7C,α6700,α6600,α6400,α6000,ZV-E10 II,ZV-E10,ZV-1,RX100 VII,RX1R II
 Nikon|Z9,Z8,Z7 II,Z7,Z6 III,Z6 II,Z6,Z5 II,Z5,Zf,Z fc,Z50 II,Z50,Z30,D6,D850,D810,D780,D750,D700,D500,D7500,D3500
 Canon|EOS R1,EOS R3,EOS R5 Mark II,EOS R5,EOS R6 Mark II,EOS R6,EOS R7,EOS R8,EOS R10,EOS R50,EOS R100,EOS R,EOS RP,EOS 5D Mark IV,EOS 5D Mark III,EOS 6D Mark II,EOS 90D,EOS M50 Mark II,PowerShot G7 X Mark III
 FUJIFILM|X100VI,X100V,X100F,X-T5,X-T4,X-T3,X-T50,X-T30 II,X-Pro3,X-Pro2,X-H2S,X-H2,X-S20,X-S10,X-E5,X-E4,X-M5,GFX100RF,GFX100 II,GFX100S II,GFX100S,GFX 50S II,GFX 50R
-HASSELBLAD|X2D 100C,X1D II 50C,X1D-50c,907X CFV 100C,907X 50C,H6D-100c
+HASSELBLAD|X2D II 100C,X2D 100C,X1D II 50C,X1D-50c,907X CFV 100C,907X 50C,H6D-100c
 LEICA|M11,M11-P,M11 Monochrom,M10,M10-P,Q3,Q3 43,Q2,Q,SL3,SL2,SL2-S,D-Lux 8
 RICOH|GR IV,GR IIIx,GR III,GR II,GR,GXR
 PENTAX|K-1 Mark II,K-1,K-3 Mark III,K-70,KP,645Z,645D
@@ -1824,7 +1892,7 @@ Minolta|DiMAGE A1,DiMAGE A2,DYNAX 7D
 ZEISS|ZX1`.split('\n').map(line=>{let [make,s]=line.split('|');return [make,s.split(',')]}));
 const mechanical={HASSELBLAD:['503CW','500C/M','501CM','XPan','XPan II'],Nikon:['F','F2','F3','F4','F5','F6','FM2','FM3A'],Canon:['AE-1','A-1','F-1','EOS-1V'],FUJIFILM:['TX-1','TX-2','GW690 III','GA645','GX617'],LEICA:['M3','M4','M6','M7','MP'],Mamiya:['645 Pro','RB67','RZ67','7 II'],PENTAX:['67','67 II','645N','K1000'],CONTAX:['T2','T3','G1','G2'],OLYMPUS:['OM-1','OM-2','μ-II'],RICOH:['GR1','GR1s'],Minolta:['X-700','X-300'],Rolleiflex:['2.8F','3.5F'],YASHICA:['T4','Mat-124G'],Polaroid:['SX-70','600'],Seagull:['4A','4B']};
 const filmAdd={
- HASSELBLAD:['500C','500EL/M','503CX','503CXi','2000FC','203FE','SWC','903 SWC','905 SWC','H1'],
+ HASSELBLAD:['501C','500EL','500ELX','553ELX','555ELD','H2','500C','500EL/M','503CX','503CXi','2000FC','203FE','SWC','903 SWC','905 SWC','H1'],
  Nikon:['F100','F90X','F80','F65','FM','FM2n','FE','FE2','FA','FG','F3 HP','F5','35Ti','28Ti','S2','SP'],
  Canon:['AE-1 Program','New F-1','FTb','AV-1','T70','T90','EOS-1','EOS-1N','EOS 3','EOS 5','EOS 30','EOS 300','Canonet QL17 GIII','P','7'],
  FUJIFILM:['GS645','GS645S','GA645Zi','GSW690 III','GW680 III','GW670 III','GX680 III','GF670','GF670W','G617','Klasse S','Klasse W','Natura Black','Natura Classica','Instax Mini 12','Instax Mini 99','Instax Wide 400','Instax Square SQ1'],
@@ -2056,7 +2124,7 @@ function hits(s,q){
  const words=q.toLowerCase().replace(/伊尔福|哈曼/gu,m=>/凤凰/.test(q)?'':m).replace(/([一-龥])([a-z0-9])/gi,'$1 $2').replace(/([a-z0-9])([一-龥])/gi,'$1 $2').split(/[ +]+/).filter(Boolean);
  return words.every(word=>keys.includes(fold(word)));
 }
-let prefs={simple:false,tone:'system',color:'#ff7958',glass:false,...readStorage('look3')};
+let prefs={simple:true,tone:'system',color:'#ff7958',glass:false,...readStorage('look3')};
 const common=()=>({filmMake:'',filmModel:'',format:'',direction:'自动',fit:false,pan:50,roll:'',camera:'',model:'',custom:'',leak:false,stockText:'',paper:false});
 const quick={...common(),style:'smart'};
 function cfg(){return prefs.simple?quick:state}
@@ -2131,7 +2199,7 @@ function printLab(out,item,w,h,s){
   for(const n of sequence.slice(0,15)){let a=(n%4+1)*u*.0026;ix-=a;c.fillRect(ix,p*.23,a,p*.54);ix-=u*.004}
   if(activeKit?.more)text(activeKit.more,W/2,.137,.019,'#ccc','@ sans-serif');if(!activeKit||activeKit.film)text(stock.make.toUpperCase(),x+u*.029,.047,.032,acl,key==='HARMAN'||key==='LUCKY'?'italic bold @ sans-serif':key==='Kodak'?'bold @ serif':'bold @ sans-serif','left',w*.45);
   if(!activeKit||activeKit.film)text(stock.model,x+u*.029,.095,.033,'#f7f5ed','bold @ monospace','left',w*.54);
-  if(activeKit&&word&&kit.badge==='原厂风格'&&getDefaultVariant(word)!=='none'){const v=getDefaultVariant(word),z=.035*u;drawBadgeVariant(c,v,x+w-measureBadgeWidth(v,z),top+u*.03,z,true)}else text(kit.badge==='极简图标'&&word?'◉ '+word:word,x+w,.047,.032,'#fff','bold @ sans-serif','right',w*.38);
+  if(activeKit&&word&&kit.badge==='原厂风格'&&badge401(word)!=='none'){const v=badge401(word),z=.035*u;drawBadgeVariant(c,v,x+w-measureBadgeWidth(v,z),top+u*.03,z,true)}else text(state.showBadge&&kit.badge==='极简图标'&&word?'◉ '+word:word,x+w,.047,.032,'#fff','bold @ sans-serif','right',w*.38);
   text(model,x+w,.095,.023,'#ddd','@ sans-serif','right',w*.38);
   return
  }
@@ -2150,7 +2218,7 @@ function printLab(out,item,w,h,s){
  if(activeKit?.more)text(activeKit.more,W/2,.228,.017,'#444','@ sans-serif');if(s.title&&!paired){if(activeKit&&!activeKit.film)return;
   text(s.make,W/2,.084,.046,ink,'bold @ sans-serif');text(s.model,W/2,.155,.033,'#444','@ monospace');return
  }
- text(kit.badge==='极简图标'&&fontWord?'◉ '+fontWord:fontWord,W/2,.074,.048,ink,family);
+ if(badge401(word)!=='none'){const v=badge401(word),sz=.06*u;drawBadgeVariant(c,v,(W-measureBadgeWidth(v,sz))/2,top+.04*u,sz,false)}else text(state.showBadge&&kit.badge==='极简图标'&&fontWord?'◉ '+fontWord:fontWord,W/2,.074,.048,ink,family);
  if(hass&&kit.badge==='原厂风格')text('C R E A T E   T O   I N S P I R E',W/2,.115,.016,'#242424','@ sans-serif');
  text(model||state.signature,W/2,.158,.024,'#555','@ sans-serif');
  if(!activeKit||activeKit.film)text(title,W/2,.195,.023,'#555','@ sans-serif');
@@ -2187,9 +2255,9 @@ function bindSettings(){
   }
  }
  function view(){
-  begin('界面与主题');create('button','检查更新 · v4.0.0').onclick=()=>window.openUpdates();
+  begin('界面与主题');create('button','检查更新 · v4.0.10').onclick=()=>window.openUpdates();
   row('界面模式',[[true,'简约 · 自动识别'],[false,'专业 · 自定义']],prefs.simple,k=>{
-   prefs.simple=k;theme();document.querySelector('[data-page=frames]').click();
+   const savedStyle=getModeStyle();prefs.simple=k;cfg().style=savedStyle==='smart'&&!k?'brand_dual':savedStyle;theme();document.querySelector('[data-page=frames]').click();
    $('category').value=state.cat='all';$('searchFrame').value='';onlyStars=false;$('favOnly').classList.remove('lit');
    $('exportToggle').textContent=k?'保存':'导出';renderStyleGrid();view()
   });
@@ -2213,7 +2281,7 @@ function bindSettings(){
   if(state.format){
    row('方向',['自动','横幅','竖幅'].map(k=>[k,k]),state.direction,k=>{state.direction=k;format()},'three');
    row('取景',[[false,'铺满裁切'],[true,'完整留边']],state.fit,k=>{state.fit=k;format()});
-   if(!state.fit){create('small','取景位置');const p=create('input','');p.type='range';p.value=state.pan;p.oninput=()=>{state.pan=+p.value;updatePreview()}}
+   if(!state.fit){create('small','取景位置');const p=create('input','');p.type='range';p.value=state.pan;reset406(p,50,'取景位置');p.oninput=()=>{state.pan=+p.value;updatePreview()}}
   }
  }
  function lab(){
@@ -2266,7 +2334,7 @@ function bindSettings(){
 function renderQuick(canvas,item,edge){
  const old={...state},ops={...options};
  try{
-  Object.assign(state,{style:quick.style,pad:10,fontScale:100,signature:'',showBadge:true,autoBadge:true,barTheme:'white',showDate:false,showLens:true});
+  Object.assign(state,{style:quick.style,pad:10,fontScale:100,signature:'',barTheme:'white',showDate:false,showLens:true});
   Object.assign(options,{hidden:false,paint:'',layout:'',caption:'',translation:'',place:'',coords:''});
   drawKit4(canvas,{...item,img:applyFormat(item.img,edge)},edge)
  }finally{Object.assign(state,old);Object.assign(options,ops)}
@@ -2382,37 +2450,72 @@ function createDemoScenicCanvas() {
 }
 
 // ===================== 纯原生二进制 EXIF + XMP 解析器 =====================
-function parseExifAndXmp(arrayBuffer) {
-  const view = new DataView(arrayBuffer);
-  const len = view.byteLength;
-  const out = {};
-  if (len < 12 || view.getUint16(0, false) !== 0xFFD8) return out;
-
-  let offset = 2;
-  while (offset + 4 < len) {
-    if (view.getUint8(offset) !== 0xFF) { offset++; continue; }
-    const marker = view.getUint8(offset + 1);
-    if (marker === 0xDA || marker === 0xD9) break;
-    if (marker === 0x00 || (marker >= 0xD0 && marker <= 0xD8)) { offset += 2; continue; }
-    const segLen = view.getUint16(offset + 2, false);
-    if (segLen < 2 || offset + 2 + segLen > len) break;
-
-    if (marker === 0xE1) {
-      const start = offset + 4;
-      const head = readAscii(view, start, 6);
-      if (head === 'Exif\0\0') {
-        parseTiff(view, start + 6, out);
-      } else {
-        const xmpHead = readAscii(view, start, 29);
-        if (xmpHead.includes('http://ns.adobe.com/xap/1.0/')) {
-          const xmpStr = decodeUtf8(new Uint8Array(arrayBuffer, start + 29, Math.max(0, segLen - 31)));
-          parseXmpFallback(xmpStr, out);
-        }
-      }
-    }
-    offset += 2 + segLen;
+async function metadata403(file){
+ const out={};
+ const chunk=async(pos,size)=>new DataView(await file.slice(pos,pos+size).arrayBuffer());
+ try{
+  const head=await chunk(0,32);
+  if(head.byteLength<12)return out;
+  const png=head.getUint32(0)===0x89504e47,web=readAscii(head,0,4)==='RIFF'&&readAscii(head,8,4)==='WEBP';
+  const jpeg=head.getUint16(0)===0xffd8;
+  if(!png&&!web&&!jpeg)return out;
+  let pos=png?8:web?12:2,budget=8388608;
+  for(let i=0;i<2048&&pos+4<=file.size&&budget>0;i++){
+   const h=await chunk(pos,8);
+   let length,start,kind;
+   if(jpeg){
+    if(h.getUint8(0)!==255)break;
+    const m=h.getUint8(1);
+    if(m===255){pos++;continue}
+    if(m===218||m===217)break;
+    if(m>=208&&m<=216||m===1){pos+=2;continue}
+    length=h.getUint16(2)-2;start=pos+4;pos=start+length;
+    if(length<0||pos>file.size)break;
+    if(m!==225)continue;
+    kind='APP1'
+   }else{
+    if(h.byteLength<8)break;
+    kind=readAscii(h,png?4:0,4);
+    if(kind==='IEND')break;
+    length=h.getUint32(png?0:4,web);start=pos+8;pos=start+length+(png?4:length%2);
+    if(start+length>file.size)break;
+    if(!['eXIf','EXIF','XMP ','iTXt'].includes(kind))continue
+   }
+   if(!length||length>budget)continue;
+   budget-=length;
+   const data=await chunk(start,length);
+   const isExif=readAscii(data,0,6)==='Exif\0\0';
+   if(isExif||kind==='EXIF'||kind==='eXIf'){
+    try{parseTiff(data,isExif?6:0,out)}catch{}
+   }else if(kind!=='iTXt'||readAscii(data,0,22).startsWith('XML:com.adobe.xmp')){
+    parseXmpFallback(decodeUtf8(new Uint8Array(data.buffer)),out)
+   }
   }
-  return out;
+ }catch{out.failed=true}
+ for(const k of ['FNumber','ExposureTime','ISO','FocalLength','FocalLength35'])if(!Number.isFinite(out[k])||out[k]<=0)delete out[k];
+ return out
+}
+function camera403(it){
+ const m=actualBrand(it),brand=m==='CUSTOM'?'':m||'',name=it.model||'';
+ return name.toLowerCase().startsWith(brand.toLowerCase())?name:[brand,name].filter(Boolean).join(' ')
+}
+function status403(){
+ const ui=$('exif403');if(!ui)return;
+ const it=state.current,cam=camera403(it);
+ ui.hidden=it.detectedCount===-1;
+ const manual=kit.batch!=='逐张 EXIF'&&(kit.body||kit.roll)||labMap.get(cfg().style)?.title;
+ const off=kit.display==='无水印'||!prefs.simple&&options.hidden;
+ const note=cam?'已识别 '+cam:it.metadataError?'参数读取失败':it.detectedCount?'未找到机型':'未读到拍摄信息';
+ const action=off?'开启水印':manual?'恢复自动':cam?'更换':'选择机身';
+ ui.textContent=note+(manual?' · 手动中':'')+'　'+action+' ›';
+ ui.title=ui.textContent;
+ ui.onclick=()=>{
+  if(off||manual){
+   if(manual){Object.assign(kit,{body:null,roll:'',lens:'',lensMode:'auto',batch:'统一器材'});for(const o of [state,quick])if(labMap.has(o.style))o.style='brand_dual'}
+   kit.display='自动';state.autoBadge=true;state.showBadge=true;$('hideText').checked=options.hidden=false;
+   persist4();renderStyleGrid()
+  }else open4('相机')
+ }
 }
 
 function readAscii(view, start, length) {
@@ -2435,7 +2538,7 @@ function parseTiff(view, tiffStart, out) {
   if (view.getUint16(tiffStart + 2, le) !== 0x002A) return;
   const ifd0Offset = view.getUint32(tiffStart + 4, le);
 
-  const readIfd = (dirOffset) => {
+  const visited=new Set();const readIfd = (dirOffset) => {if(!dirOffset||visited.has(dirOffset)||visited.size>=6)return;visited.add(dirOffset);
     const pos = tiffStart + dirOffset;
     if (pos + 2 > view.byteLength) return;
     const count = view.getUint16(pos, le);
@@ -2468,7 +2571,7 @@ function parseTiff(view, tiffStart, out) {
 function readTagValue(view, tiffStart, type, num, valOff, le) {
   const sizes = { 1:1, 2:1, 3:2, 4:4, 5:8, 7:1, 9:4, 10:8 };
   const unit = sizes[type];
-  if (!unit) return null;
+  if (!unit||!num||num>8192) return null;
   const total = unit * num;
   const dataPos = total <= 4 ? valOff : tiffStart + view.getUint32(valOff, le);
   if (dataPos < 0 || dataPos + total > view.byteLength) return null;
@@ -2593,7 +2696,7 @@ function drawBadgeVariant(ctx, variantId, x, y, h, isDarkBg) {
       ctx.fillStyle = fg;
       ctx.font = `800 ${h * 0.52}px Georgia, "Times New Roman", serif`;
       ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-      ctx.fillText('SONY', x, y + h * 0.52);
+      w=ctx.measureText('SONY').width;ctx.fillText('SONY', x, y + h * 0.52);
       break;
     case 'leica_red':
       w = h;
@@ -2621,7 +2724,7 @@ function drawBadgeVariant(ctx, variantId, x, y, h, isDarkBg) {
       ctx.fillText('SUMMILUX', x + h * 0.5, y + h * 0.52);
       break;
     case 'fuji_film':
-      w = h * 2.15;
+      w = h * 2.65;
       ctx.fillStyle = fg;
       ctx.font = `900 ${h * 0.45}px "Arial Black", sans-serif`;
       ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
@@ -2648,7 +2751,7 @@ function drawBadgeVariant(ctx, variantId, x, y, h, isDarkBg) {
       break;
     case 'canon_red':
       w = h * 1.85;
-      ctx.fillStyle = '#bc0024';
+      ctx.fillStyle = isDarkBg?'#ff7772':'#bc0024';
       ctx.font = `900 ${h * 0.52}px Georgia, serif`;
       ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
       ctx.fillText('Canon', x, y + h * 0.52);
@@ -2666,7 +2769,7 @@ function drawBadgeVariant(ctx, variantId, x, y, h, isDarkBg) {
       ctx.font = `italic 900 ${h * 0.5}px "Arial Black", sans-serif`;
       ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
       ctx.fillText('EOS', x, y + h * 0.52);
-      ctx.fillStyle = '#bc0024'; ctx.fillText('R', x + h * 1.28, y + h * 0.52);
+      ctx.fillStyle = isDarkBg?'#ff7772':'#bc0024'; ctx.fillText('R', x + h * 1.28, y + h * 0.52);
       break;
     case 'nikon_yellow':
       w = h;
@@ -2699,13 +2802,11 @@ function drawBadgeVariant(ctx, variantId, x, y, h, isDarkBg) {
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText('H', x + w / 2, y + h * 0.53);
       break;
-    case 'hassel_word':
-      w = h * 2.75;
-      ctx.fillStyle = fg;
-      ctx.font = `700 ${h * 0.34}px "Helvetica Neue", sans-serif`;
-      ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-      ctx.fillText('HASSELBLAD', x, y + h * 0.52);
-      break;
+    case 'hassel_word': {
+      ctx.font='italic 700 '+h*.61+'px Georgia, serif';ctx.fillStyle=fg;
+      ctx.textBaseline='middle';ctx.textAlign='left';
+      w=0;for(const ch of 'HASSELBLAD'){if(w)w+=h*.14;ctx.fillText(ch,x+w,y+h*.54);w+=ctx.measureText(ch).width}break;
+    }
     case 'mi_orange':
       w = h;
       roundRect(ctx, x, y + h * 0.05, h * 0.9, h * 0.9, h * 0.28);
@@ -2966,6 +3067,25 @@ function roundRect(ctx, x, y, w, h, r) {
   ctx.closePath();
 }
 
+const exposure408=['focal','aperture','shutter','iso'];
+function manual408(it){
+ return exposure408.filter(k=>it.edits408?.[k]).map(k=>{
+  const v=String(it[k]||'').trim();
+  if(!v||!/^\d+(?:\.\d+|\/\d+)?$/.test(v))return v;
+  return k==='focal'?v+'mm':k==='aperture'?'F'+v:k==='iso'?'ISO'+v:v+'s'
+ }).filter(Boolean).join('  ')
+}
+function feedback408(){
+ const it=state.current,has=!!manual408(it),badge=$('exifBadge'),btn=$('show408');
+ if(!btn)return;
+ btn.hidden=!has||(!options.hidden&&['自动','完整参数'].includes(kit.display));
+ if(has){
+  badge.textContent='已手填 · 当前照片';badge.className='badge badge-ok';$('exifWarn').classList.remove('show')
+ }else if(badge.textContent==='已手填 · 当前照片'){
+  badge.textContent=it.detectedCount<0?'示例参数':it.detectedCount?'已识别 EXIF':'未读到 EXIF';
+  badge.className='badge badge-neutral';$('exifWarn').classList.toggle('show',it.detectedCount===0)
+ }
+}
 function getParamString(item) {
   return [item.focal, item.aperture, item.shutter, item.iso].filter(Boolean).join('  ');
 }
@@ -3501,6 +3621,18 @@ function baseFrame4(targetCanvas, item, maxEdge = 1600) {
     const tSize = Math.round(base * 0.03 * fScale);
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillStyle = isDark ? '#f3f4f6' : '#18181b';
+    if(item.paper409){
+     const [title,notes,params]=item.paper409,sub=[notes,params].filter(Boolean);
+     const f=Math.min(bottomPad/(sub.length>1?4.4:3.35),base*.039*fScale);
+     const leading=f*1.14,mid=cy-(sub.length+(title?1:0)-1)*leading/2;
+     if(title){
+      ctx.font=state.style==='polaroid'?`italic 600 ${f*1.14}px Georgia, "Kaiti SC", serif`:`600 ${f*1.14}px Arial,sans-serif`;
+      ctx.fillText(title,cw/2,mid,iw*.92)
+     }
+     ctx.fillStyle=isDark?'#c3c5ca':'#52545a';
+     ctx.font=`400 ${f*.81}px Arial, "Microsoft YaHei", sans-serif`;
+     sub.forEach((line,i)=>ctx.fillText(line,cw/2,mid+(i+(title?1:0))*leading,iw*.92));return
+    }
     ctx.font = state.style === 'polaroid'
       ? `italic 600 ${Math.round(tSize * 1.15)}px "Kaiti SC", Georgia, serif`
       : `700 ${tSize}px -apple-system, sans-serif`;
@@ -3550,33 +3682,14 @@ function baseFrame4(targetCanvas, item, maxEdge = 1600) {
 }
 
 function updatePreview() {
+  sync401();
   if(board.active){drawBoard($('previewCanvas'),1200);return}
   scheduleThumbs();
   renderToCanvas($('previewCanvas'), state.current, 1600);
 }
 
 // ===================== 品牌徽标面板联动 =====================
-function renderVariantChips() {
-  const wrap = $('variantWrap');
-  if (!wrap) return;
-  const b = BRAND_MAP[state.current.brand] || BRAND_MAP.CUSTOM;
-  const variants = b.variants || [];
-  if (!state.showBadge || !state.autoBadge || variants.length <= 1) {
-    wrap.style.display = 'none';
-    return;
-  }
-  wrap.style.display = 'flex';
-  if (!variants.some(v => v.id === state.current.badgeVariant)) {
-    state.current.badgeVariant = variants[0].id;
-  }
-  const chips = $('variantChips');
-  if (chips) {
-    chips.innerHTML = variants.map(v => `
-      <button type="button" class="v-chip ${v.id === state.current.badgeVariant ? 'active' : ''}" data-vid="${v.id}">${v.label}</button>
-    `).join('');
-  }
-}
-
+function renderVariantChips(){sync401()}
 function updateBrandPanelVisibility() {
   syncPick();
   const s = state.style;
@@ -3587,25 +3700,19 @@ function updateBrandPanelVisibility() {
   if (panel) panel.style.display = (usesBadge || usesTheme) ? 'flex' : 'none';
   if ($('themeRow')) $('themeRow').style.display = usesTheme ? 'flex' : 'none';
   if ($('rightContentRow')) $('rightContentRow').style.display = s === 'brand_bar' ? 'flex' : 'none';
-  if ($('showBadgeRow')) $('showBadgeRow').style.display = usesBadge ? 'flex' : 'none';
-  if ($('autoBadgeRow')) $('autoBadgeRow').style.display = (usesBadge && state.showBadge) ? 'flex' : 'none';
-  if ($('manualBadgeWrap')) $('manualBadgeWrap').style.display = (usesBadge && state.showBadge && !state.autoBadge) ? 'flex' : 'none';
-
-  if (usesBadge && state.showBadge) renderVariantChips();
-  else if ($('variantWrap')) $('variantWrap').style.display = 'none';
+  sync401();
 }
 
 // ===================== 单张导入 & 批量导入 =====================
 async function parseSingleFile(file) {
-  const buf = await file.arrayBuffer();
-  const exif = parseExifAndXmp(buf);
+  const exif=await metadata403(file);
   const item = {
     id: Math.random().toString(36).slice(2),
     fileName: file.name,
     brand: 'CUSTOM',
     badgeVariant: 'none',
     model: '', focal: '', aperture: '', shutter: '', iso: '', lens: '', date: '',
-    detectedCount: 0, img: null, thumbUrl: ''
+    metadataError:!!exif.failed,detectedCount: 0, img: null, thumbUrl: ''
   };
 
   if(exif.Make)item.realBrand=extras.find(([k])=>exif.Make.toLowerCase().includes(k.toLowerCase()))?.[0];
@@ -3677,6 +3784,7 @@ function selectQueueItem(idx) {
   if (idx < 0 || idx >= queue.length) return;
   activeIdx = idx;
   state.current = queue[idx];
+  if($('gearPane'))panel4();
   syncInputsFromCurrent();
   renderQueueUI();
   updatePreview();
@@ -3904,7 +4012,7 @@ function drawLayers(c,item,w,h){
         c.drawImage(img,-size/2,-height/2,size,height);
       }
     }else if(!options.hidden){
-      const values={camera:getBrandModelLabel(item),params:getParamString(item),lens:item.lens,date:item.date,
+      const effective=current401(item);const values={camera:[effective.make,effective.model].filter(Boolean).join(' '),params:getParamString(item),lens:effective.lens,date:item.date,
         focal:item.focal,iso:item.iso,shutter:item.shutter,aperture:item.aperture,signature:state.signature};
       const value=layer.kind==='text'?layer.text:layer.text.replace(/\{(\w+)\}/g,(_,key)=>values[key]||'');
       c.textAlign='center';c.textBaseline='middle';c.font=(layer.bold?'bold ':'')+size+'px '+layer.font;
@@ -3952,14 +4060,29 @@ function renderToCanvas(canvas,item,edge=1600){
   }
   if(kit.display!=='无水印')drawLayers(canvas.getContext('2d'),item,canvas.width,canvas.height);
 }
-function slider(parent,label,value,min,max,apply,step=1){
+function reset406(input,value,label){
+ const b=document.createElement('button');
+ b.className='undo406';b.type='button';b.setAttribute('aria-label','复位'+label);
+ b.innerHTML='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3.6 10a8.5 8.5 0 1 1 .9 7"/></svg>';
+ b.onclick=e=>{
+  e.preventDefault();e.stopPropagation();
+  input.value=value;input.dataset.reset406='1';
+  try{input.dispatchEvent(new Event('input',{bubbles:true}));input.dispatchEvent(new Event('change',{bubbles:true}))}finally{delete input.dataset.reset406}
+ };
+ const p=input.parentElement;
+ if(p.classList.contains('adjust'))p.append(b);
+ else if(p.classList.contains('range-item'))p.querySelector('.range-head').append(b);
+ else{const wrap=document.createElement('div');wrap.className='wrap406';input.before(wrap);wrap.append(input,b)}
+}
+
+function slider(parent,label,value,min,max,apply,step=1,original=value){
   const row=document.createElement('label');
   row.className='adjust';
   const input=document.createElement('input'),output=document.createElement('output');
   Object.assign(input,{type:'range',min,max,step,value});
   output.textContent=value;
   input.oninput=()=>{output.textContent=input.value;apply(+input.value);updatePreview()};
-  row.append(label,input,output);parent.append(row);
+  row.append(label,input,output);parent.append(row);reset406(input,original,label);
   return input;
 }
 function cropControls(){
@@ -3967,7 +4090,7 @@ function cropControls(){
   box.replaceChildren();$('cropRatio').value=e.ratio;
   for(const [key,label] of Object.entries({tilt:'调直 °',wide:'宽度 %',tall:'高度 %',cx:'水平位置',cy:'垂直位置'})){
     const tilt=key==='tilt';
-    slider(box,label,e[key],tilt?-45:['wide','tall'].includes(key)?5:0,tilt?45:100,v=>e[key]=v,tilt?.1:1);
+    slider(box,label,e[key],tilt?-45:['wide','tall'].includes(key)?5:0,tilt?45:100,v=>e[key]=v,tilt?.1:1,blankCrop()[key]);
   }
   for(const key of ['flipX','flipY'])$(key).classList.toggle('lit',e[key==='flipX'?'horizontal':'vertical']===-1);
 }
@@ -3976,12 +4099,12 @@ function matControls(){
   for(const [key,label] of Object.entries({top:'上边 %',bottom:'下边 %',left:'左边 %',right:'右边 %',depth:'装裱阴影',space:'对页间距'})){
     ranges[key]=slider(box,label,studio[key],0,key==='depth'?15:50,v=>{
       studio[key]=v;
-      if($('linked').checked&&['top','bottom','left','right'].includes(key)){
+      if(!ranges[key].dataset.reset406&&$('linked').checked&&['top','bottom','left','right'].includes(key)){
         for(const side of ['top','bottom','left','right']){
           studio[side]=v;ranges[side].value=v;ranges[side].nextSibling.textContent=v;
         }
       }
-    });
+    },1,blankMat()[key]);
   }
   for(const key of ['spread','back','backColor','calendarMode','monthPick','week','dateInk'])$(key).value=studio[key];
   $('dateFollow').checked=studio.dateFollow;
@@ -4027,9 +4150,9 @@ function layersUI(selected=studio.layers.length-1){
     color.oninput=()=>{layer.color=color.value;updatePreview()};panel.append(color);
   }
   for(const [k,label] of Object.entries({x:'横坐标',y:'纵坐标',size:'尺寸',rotate:'旋转 °',alpha:'透明度'})){
-    slider(panel,label,layer[k],k==='rotate'?-180:k==='size'?1:0,k==='rotate'?180:100,v=>layer[k]=v,k==='size'?.1:1);
+    slider(panel,label,layer[k],k==='rotate'?-180:k==='size'?1:0,k==='rotate'?180:100,v=>layer[k]=v,k==='size'?.1:1,({x:50,y:85,size:layer.kind==='image'?20:layer.kind==='line'?60:4,alpha:100,rotate:0})[k]);
   }
-  if(layer.kind==='line')slider(panel,'粗细',layer.weight,1,25,v=>layer.weight=v);
+  if(layer.kind==='line')slider(panel,'粗细',layer.weight,1,25,v=>layer.weight=v,1,2);
 }
 function addLayer(kind,src=''){
   studio.layers.push({kind,src,text:kind==='exif'?'{camera}   {params}':state.signature||'摄影署名',color:'#ffffff',
@@ -4167,7 +4290,7 @@ function refreshSelection(){
   $('labBtn').hidden=false;
   const body=analogOnly(style.make,cfg().model);
   $('labBtn').classList.toggle('forFilm',!!style.title||body);
-  $('labBtn').textContent=kit.body?.model||stock4()?.model||'选胶卷';
+  $('labBtn').textContent=kit.batch==='逐张 EXIF'?'逐张 EXIF':kit.body?.model||stock4()?.model||'选胶卷';
   $('selected').textContent=prefs.simple?( $('searchFrame').value.trim()?'搜索结果':state.cat==='all'?'热门推荐':paths[state.cat]||'边框' ):style.make&&!style.title&&cfg().model?cfg().model:style.name;
   $('star').textContent=favorites.has(style.id)?'★':'☆';
   $('star').classList.toggle('lit',favorites.has(style.id));
@@ -4220,7 +4343,7 @@ function renderStyleGrid(){
   
   if(state.cat==='all'&&!query)list.sort((a,b)=>Number(b.id==='brand_bar')-Number(a.id==='brand_bar'));
   if(prefs.simple&&!query&&!onlyStars&&state.cat==='all'){
-   const picks=[smart.id,...hot];
+   const picks=[...new Set([smart.id,'brand_bar','minimal0',...hot.filter(k=>!['booth','analog4'].includes(k))])];
    list.splice(0,list.length,...picks.map(id=>id==='smart'?smart:STYLES.find(s=>s.id===id)).filter(Boolean))
   }
   $('category').textContent=(paths[state.cat]||'分类')+' ▾';
@@ -4498,29 +4621,28 @@ function init() {
   }
   if ($('badgeSelect')) {
     $('badgeSelect').addEventListener('change', e => {
-      state.manualBadge = e.target.value;
+      const id=current401().make;
+      if(!BRAND_MAP[id]?.variants.some(v=>v.id===e.target.value)){sync401();return}
+      state.manualBadge=e.target.value;state.autoBadge=false;state.showBadge=true;kit.badge='原厂风格';
+      if(['仅机型','仅胶卷','无水印'].includes(kit.display))kit.display='自动';
+      options.hidden=$('hideText').checked=false;
+      kit.badges={...kit.badges,[id]:state.manualBadge};persist4();
       updatePreview();
     });
   }
 
   const bindCur = (id, key) => {
     const el = $(id);
-    if (el) el.addEventListener('input', e => { state.current[key] = e.target.value; updatePreview(); });
+    if (el) el.addEventListener('input', e => { state.current[key] = e.target.value;
+    if(exposure408.includes(key)){const it=state.current;it.edits408=it.edits408||{};it.edits408[key]=true}
+    updatePreview(); });
   };
-  if ($('inBrand')) {
-    $('inBrand').addEventListener('change', e => {
-      state.current.brand = e.target.value;
-      state.current.badgeVariant = getDefaultVariant(state.current.brand);
-      renderVariantChips();
-      updatePreview();
-    });
-  }
-  bindCur('inModel', 'model');
+  $('inBrand').onchange=()=>{sync401();open4('相机')};
   bindCur('inFocal', 'focal');
   bindCur('inAperture', 'aperture');
   bindCur('inShutter', 'shutter');
   bindCur('inIso', 'iso');
-  bindCur('inLens', 'lens');
+  $('inLens').oninput=e=>{if(kit.batch!=='逐张 EXIF'&&(kit.body||kit.roll||kit.lensMode==='manual')){kit.lensMode='manual';kit.lens=e.target.value;persist4()}else{state.current.lens=e.target.value;updatePreview()}};
   bindCur('inDate', 'date');
 
   if ($('inSignature')) $('inSignature').addEventListener('input', e => { state.signature = e.target.value; updatePreview(); });
@@ -4779,6 +4901,9 @@ function organizeEditor(){
   const [crop,mat,layers,calendarPanel]=picker.querySelectorAll('.studio > details');
   const presetsPanel=$('presetName').closest('details');
   const exif=$('exifBadge').closest('.section-head').parentElement;
+ const show408=document.createElement('button');show408.id='show408';show408.hidden=true;show408.textContent='当前模式隐藏了参数 · 切换为详细';
+ show408.onclick=()=>{kit.display='完整参数';options.hidden=$('hideText').checked=false;persist4()};
+ $('inIso').closest('.form-grid').after(show408);
   const fine=$('rPad').parentElement.parentElement;
   fine.querySelector('.section-head').remove();
   const signature=$('inSignature').parentElement;
@@ -4801,7 +4926,7 @@ function organizeEditor(){
       if(board.initialized)refreshBoard();else loadBoard();
       $('exportToggle').textContent='保存 JPG';
     }else if(leaving)updatePreview();
-    if(id==='frames')scheduleThumbs();if(id==='equipment')panel4();
+    if(id==='frames'){status403();refresh404();scheduleThumbs()}if(id==='equipment')panel4();
   }
   function page(id,label,...elements){
     const panel=document.createElement('div');
@@ -4840,8 +4965,8 @@ function organizeEditor(){
   demo.id='btnDemo';demo.className='btn btn-ghost';demo.textContent='查看示例照片';
   page('frames','边框',$('queueBar'),filter,selection,$('styleGrid'));
   const gearPane=document.createElement('div');gearPane.id='gearPane';gearPane.className='kit4';page('equipment','器材',gearPane);page('join','拼图',boardPanel());
-  page('adjust','调整',crop,section('画幅与配色',palette,$('swatches')),mat,section('边框细节',fine));
-  const marks=document.createElement('div');marks.id='marks4';marks.className='kit4';page('watermark','水印',marks,signature,hiddenText,layers,$('brandBarOptions'),section('拍摄参数',exif));
+  page('adjust','调整',crop,section('画幅与配色',palette,$('swatches')),mat,section('圆角、模糊与阴影',fine));
+  const marks=document.createElement('div');marks.id='marks4';marks.className='kit4';page('watermark','水印',marks,$('brandBarOptions'),signature,hiddenText,layers,section('拍摄参数',exif));
   const creativeTools=$('more');
   const [,captionRow,locationRow,layoutRow,gapRow,layoutHint,brushRow,toleranceRow,brushHint]=creativeTools.children;
   const captions=section('文案与地点',captionRow,locationRow);
@@ -4852,13 +4977,13 @@ function organizeEditor(){
     const id=event.target.closest('.style-card')?.dataset.style;
     if(!id)return;
     const target=id==='vision0'?brushes:['movie2','movie3','korea1','analog3'].includes(id)?layouts:captions;
-    for(const panel of [captions,layouts,brushes,calendarPanel])panel.open=panel===target;
+    for(const panel of [captions,layouts,brushes,calendarPanel])panel.open=panel===target&&target!==captions;
   });
   page('library','更多',presetsPanel,captions,layouts,brushes,calendarPanel,updates,info,demo);
   page('exports','',output);
   host.replaceChildren(...pages.values(),dock);
-  crop.open=true;layers.open=true;presetsPanel.open=true;
-  captions.open=true;
+  crop.open=false;layers.open=false;presetsPanel.open=false;
+  captions.open=false;
   bindSettings();
   $('exportToggle').onclick=()=>prefs.simple?exportCurrent('image/jpeg','jpg'):board.active?$('joinJpg').onclick():show(current==='exports'?previous:'exports');
 }
@@ -4876,42 +5001,17 @@ function bodySize(m,n){
  return '135'
 }
 const bodies4=[...filmBodies.map(({make,model})=>({make,model,type:'胶片机',size:bodySize(make,model)})),...Object.entries(models).flatMap(([make,ns])=>ns.map(model=>({make,model,type:phone4.includes(make)?'手机':'数码',size:''})))];
-function sizes4(s){
- const m=s.make,n=s.model;
- if(m==='Polaroid')return [n.split(' ').pop()];
- if(m==='Instax')return [n];
- if(m==='Kodak'){
- if(/Tri-X 320/.test(n))return ['大画幅','120'];
- if(/Aerochrome/.test(n))return [];
- if(/Portra|Ektar|Ektachrome|T-Max [14]|Tri-X 400/.test(n))return ['135','120','大画幅'].slice(0,/Portra 800|Tri-X 400/.test(n)?2:3);
- if(/Gold 200|Plus-X/.test(n))return ['135','120'];return ['135']
- }
- if(m==='FUJIFILM')return /Velvia|Provia|Astia|Pro 400H|160NS|Acros/.test(n)?['135','120',...(/Velvia 50|Provia/.test(n)?['大画幅']:[])]:['135'];
- if(m==='ILFORD')return /Pan [14]00/.test(n)?['135']:['135','120',...(/HP5|FP4|Ortho|Delta 100/.test(n)?['大画幅']:[])];
- if(m==='HARMAN')return /Phoenix/.test(n)?['135','120']:['135'];
- if(['CineStill','Kentmere','Bergger','Shanghai','FOMA','CatLABS'].includes(m))return ['135','120'];
- if(m==='Lomography')return /Fantom|Babylon|Sun-kissed/.test(n)?['135']:['135','120'];
- if(m==='Rollei'||m==='ADOX'&&/CHS|CMS|HR-50/.test(n))return ['135','120'];
- if(/LUCKY|ERA|AgfaPhoto|KONO|Revolog|Dubblefilm|ORWO|WOLFEN|SantaColor/.test(m))return ['135'];
- return []
-}
-function kind4(s){
- if(['Instax','Polaroid'].includes(s.make))return '即时成像';
- if(/Velvia|Provia|Astia|Ektachrome|Kodachrome|Scala|Precisa/.test(s.model))return '反转片';
- if(/CineStill|Vision3|Double-X|Kino|UN54|N74/.test(s.title))return '电影卷';
- if(/Purple|Metropolis|Turquoise|Redscale|Aerochrome|Revolog|Dubblefilm|KONO|Infrared|RED 125|Switch Azure|Film Washi/i.test(s.title))return '特殊实验';
- if(/黑白|Tri-X|T-Max|Plus-X|Acros|Neopan|APX|ILFORD|Kentmere|FOMA|Rollei|Bergger|Ferrania|JCH|WOLFEN|Kosmo Foto|320 Pro|ADOX (?!Color)/.test(s.tag))return '黑白负片';
- return '彩色负片'
-}
+function sizes4(s){return film407[s.title]?.[0]||[]}
+function kind4(s){return film407[s.title]?.[1]||'其他'}
 function fits4(b,s){
  if(!b||!s)return true;
  if(b.type!=='胶片机')return false;
  if(!kit.limit)return true;
- return sizes4(s).some(x=>b.size.split(' / ').includes(x))
+ return !sizes4(s).length||sizes4(s).some(x=>b.size.split(' / ').includes(x))
 }
 const stock4=()=>labMap.get(kit.roll);
 const match4=(s,q)=>q.trim().split(/\s+/).every(t=>keyModel(s).includes(keyModel(t)));
-function line4(){return [kit.body?.model,stock4()?.title,kit.lensMode==='manual'?kit.lens:''].filter(Boolean).join('  ·  ')||'自动读取 EXIF'}
+function line4(){if(kit.batch==='逐张 EXIF')return '逐张 EXIF';return [kit.body?.model,stock4()?.title,kit.lensMode==='manual'?kit.lens:''].filter(Boolean).join('  ·  ')||'自动读取 EXIF'}
 function persist4(){
  localStorage.setItem('frame.kit4',JSON.stringify(kit));
  $('labBtn').title=line4();$('labBtn').textContent=kit.body?.model||stock4()?.model||'选器材';
@@ -4924,13 +5024,16 @@ function choose4(b,s,done){
   if(!confirm(why+'\n'+(dropping?'移除胶卷，使用 '+b.model+'？':'移除 '+b.model+'，单独使用 '+s.title+'？')+(b.type==='胶片机'?'\n也可取消后到器材关闭规格限制。':'')))return false;
   if(dropping)s=null;else b=null
  }
+ if(kit.body?.make!==b?.make||kit.body?.model!==b?.model){kit.lens='';kit.lensMode='auto'}
  kit.body=b;kit.roll=s?.id||'';
+ if(kit.display==='仅胶卷'&&!s)kit.display='自动';
+ if(kit.display==='仅品牌'&&!b&&s)kit.display='仅胶卷';
  for(const o of [quick,state])if(labMap.get(o.style)?.title)o.style=kit.roll||'brand_dual';
  kit.batch='统一器材';if(done)done();persist4();return true
 }
 function selectFrame4(id){
  const s=labMap.get(id);
- if(id==='smart'){Object.assign(kit,emptyKit);persist4()}
+ if(id==='smart'){Object.assign(kit,emptyKit);state.autoBadge=true;state.showBadge=true;options.hidden=$('hideText').checked=false;persist4()}
  if(s?.make&&!s.title&&kit.body?.make!==s.make){
    const exact=modelHit(s.make,$('searchFrame').value.trim());
    const candidate=bodies4.find(b=>b.make===s.make&&b.model===exact)||{make:s.make,model:'',type:mechanical[s.make]&&(!models[s.make]||kit.roll)?'胶片机':'数码',size:'135 / 120'};
@@ -4955,40 +5058,156 @@ function input4(p,hint,value,fn){
 function dialog4(title){
  const d=$('chooser4');d.replaceChildren();const head=row4(d);node4(head,'strong',title);btn4(head,'完成',()=>d.close());if(!d.open)d.showModal();return d
 }
+// Derived from Lensfun contributors, CC BY-SA 3.0. See LENS-NOTICE.txt.
+const glass405=[["索尼 Sony","E 10-18mm F4 OSS",["Sony E"],"变焦"],["索尼 Sony","E 11mm F1.8",["Sony E"],"定焦"],["索尼 Sony","FE 12-24mm F4 G",["Sony E"],"变焦"],["索尼 Sony","FE 14mm F1.8 GM",["Sony E"],"定焦"],["索尼 Sony","E 15mm F1.4 G",["Sony E"],"定焦"],["索尼 Sony","E 16mm F2.8",["Sony E"],"定焦"],["索尼 Sony","E PZ 16-50mm F3.5-5.6 OSS I/II",["Sony E"],"变焦"],["索尼 Sony","E 16-70mm F4 ZA OSS",["Sony E"],"变焦"],["索尼 Sony","FE 16-35mm F2.8 GM",["Sony E"],"变焦"],["索尼 Sony","FE 16-35mm F4 ZA OSS",["Sony E"],"变焦"],["索尼 Sony","E 16-55mm F2.8 G",["Sony E"],"变焦"],["索尼 Sony","FE 16mm F1.8 G",["Sony E"],"定焦"],["索尼 Sony","AF DT 16-105mm F3.5-5.6",["Sony A"],"变焦"],["索尼 Sony","DT 16-50mm F2.8 SSM (SAL1650)",["Sony A"],"变焦"],["索尼 Sony","Carl Zeiss Vario-Sonnar T* 16-35mm F2.8 ZA SSM II (SAL1635Z2)",["Sony A"],"变焦"],["索尼 Sony","E 18-55mm F3.5-5.6 OSS",["Sony E"],"变焦"],["索尼 Sony","E 18-200mm F3.5-6.3 OSS",["Sony E"],"变焦"],["索尼 Sony","E 18-200mm F3.5-6.3 OSS LE",["Sony E"],"变焦"],["索尼 Sony","E PZ 18-105mm F4 G OSS",["Sony E"],"变焦"],["索尼 Sony","E 18-135mm F3.5-5.6 OSS",["Sony E"],"变焦"],["索尼 Sony","DT 18-55mm F3.5-5.6 SAM (SAL1855)",["Sony A"],"变焦"],["索尼 Sony","Minolta/Sony AF DT 18-70mm F3.5-5.6 (D)",["Sony A"],"变焦"],["索尼 Sony","DT 18-135mm F3.5-5.6 SAM (SAL18135)",["Sony A"],"变焦"],["索尼 Sony","AF DT 18-250mm F3.5-6.3 (SAL18250)",["Sony A"],"变焦"],["索尼 Sony","E 20mm F2.8",["Sony E"],"定焦"],["索尼 Sony","FE 20mm F1.8 G",["Sony E"],"定焦"],["索尼 Sony","FE 20-70mm F4 G",["Sony E"],"变焦"],["索尼 Sony","FE 21mm F2.8",["Sony E"],"定焦"],["索尼 Sony","E 24mm F1.8 ZA",["Sony E"],"定焦"],["索尼 Sony","FE 24-70mm F4 ZA OSS",["Sony E"],"变焦"],["索尼 Sony","FE 24-240mm F3.5-6.3 OSS",["Sony E"],"变焦"],["索尼 Sony","FE 24-70mm F2.8 GM",["Sony E"],"变焦"],["索尼 Sony","FE 24-105mm F4 G OSS",["Sony E"],"变焦"],["索尼 Sony","FE 24mm F2.8 G",["Sony E"],"定焦"],["索尼 Sony","FE 24mm F1.4 GM",["Sony E"],"定焦"],["索尼 Sony","FE 24-70mm F2.8 GM II",["Sony E"],"变焦"],["索尼 Sony","Carl Zeiss Vario-Sonnar T* 24-70mm F2.8 ZA SSM II (SAL2470Z2)",["Sony A"],"变焦"],["索尼 Sony","Carl Zeiss Distagon T* 24mm F2 ZA SSM (SAL24F20Z)",["Sony A"],"定焦"],["索尼 Sony","FE 28-70mm F3.5-5.6 OSS",["Sony E"],"变焦"],["索尼 Sony","FE 28mm F2",["Sony E"],"定焦"],["索尼 Sony","FE 28-60mm F4-5.6",["Sony E"],"变焦"],["索尼 Sony","28-75mm F2.8 SAM (SAL2875)",["Sony A"],"变焦"],["索尼 Sony","E 30mm F3.5 Macro",["Sony E"],"微距"],["索尼 Sony","AF DT 30mm F2.8 SAM Macro (SAL30M28)",["Sony A"],"微距"],["索尼 Sony","E 35mm F1.8 OSS",["Sony E"],"定焦"],["索尼 Sony","FE 35mm F1.4 ZA",["Sony E"],"定焦"],["索尼 Sony","FE 35mm F1.8",["Sony E"],"定焦"],["索尼 Sony","FE 35mm F2.8 ZA",["Sony E"],"定焦"],["索尼 Sony","FE 35mm F1.4 GM (SEL35F14GM)",["Sony E"],"定焦"],["索尼 Sony","DT 35mm F1.8 SAM (SAL35F18)",["Sony A"],"定焦"],["索尼 Sony","35mm F1.4 G (SAL35F14G)",["Sony A"],"定焦"],["索尼 Sony","FE 40mm F2.5 G",["Sony E"],"定焦"],["索尼 Sony","E 50mm F1.8 OSS",["Sony E"],"定焦"],["索尼 Sony","FE 50mm F1.8",["Sony E"],"定焦"],["索尼 Sony","FE 50mm F2.5 G",["Sony E"],"定焦"],["索尼 Sony","FE 50mm F2.8 Macro",["Sony E"],"微距"],["索尼 Sony","FE 50mm F1.2 GM",["Sony E"],"定焦"],["索尼 Sony","FE 50mm F1.4 GM",["Sony E"],"定焦"],["索尼 Sony","50mm F1.4 (SAL50F14)",["Sony A"],"定焦"],["索尼 Sony","DT 50mm F1.8 SAM",["Sony A"],"定焦"],["索尼 Sony","Carl Zeiss Planar T* 50mm F1.4 ZA SSM (SALF0F14Z)",["Sony A"],"定焦"],["索尼 Sony","E 55-210mm F4.5-6.3 OSS",["Sony E"],"变焦"],["索尼 Sony","FE 55mm F1.8 ZA",["Sony E"],"定焦"],["索尼 Sony","AF DT 55-200mm F4-5.6 SAM (SAL55200-2)",["Sony A"],"变焦"],["索尼 Sony","DT 55-300mm F4.5-5.6 SAM (SAL55300)",["Sony A"],"变焦"],["索尼 Sony","FE 70-300mm F4.5-5.6 G OSS",["Sony E"],"变焦"],["索尼 Sony","FE 70-200mm F4 G OSS",["Sony E"],"变焦"],["索尼 Sony","FE 70-200mm F2.8 GM OSS",["Sony E"],"变焦"],["索尼 Sony","E 70-350mm F4.5-6.3 G OSS",["Sony E"],"变焦"],["索尼 Sony","70-300mm F4.5-5.6 G SSM II (SAL70300G2)",["Sony A"],"变焦"],["索尼 Sony","FE 85mm F1.4 GM",["Sony E"],"定焦"],["索尼 Sony","FE 85mm F1.8",["Sony E"],"定焦"],["索尼 Sony","85mm F2.8 SAM (SAL85F28)",["Sony A"],"定焦"],["索尼 Sony","FE 90mm F2.8 Macro G OSS",["Sony E"],"微距"],["索尼 Sony","FE 100-400mm F4.5-5.6 GM OSS",["Sony E"],"变焦"],["索尼 Sony","Minolta/Sony AF 100mm F2.8 Macro (D)",["Sony A"],"微距"],["索尼 Sony","Carl Zeiss Sonnar T* 135mm F1.8 ZA (SAL135F18Z)",["Sony A"],"定焦"],["索尼 Sony","FE 200-600mm F5.6-6.3 G OSS",["Sony E"],"变焦"],["索尼 Sony","Minolta/Sony AF 500mm F8 Reflex",["Sony A"],"定焦"],["腾龙 Tamron","SP AF 10-24mm F3.5-4.5 Di II LD Aspherical (IF)",["Canon EF","Nikon F","Pentax K","Sony A"],"变焦"],["腾龙 Tamron","10-24mm F3.5-4.5 Di II VC HLD B023",["Canon EF","Nikon F"],"变焦"],["腾龙 Tamron","11-20mm F2.8 DiIII-A RXD B060",["Canon RF","Fujifilm X","Sony E"],"变焦"],["腾龙 Tamron","SP AF 11-18mm F4.5-5.6 Di-II LD Aspherical (IF)",["Canon EF","Nikon F","Pentax K","Sony A"],"变焦"],["腾龙 Tamron","14-150mm F3.5-5.8 DiIII C001:",["M4/3"],"变焦"],["腾龙 Tamron","SP 15-30mm F2.8 Di VC USD (A012)",["Canon EF","Nikon F","Sony A"],"变焦"],["腾龙 Tamron","SP 15-30mm F2.8 Di VC USD G2 (A041)",["Canon EF","Nikon F"],"变焦"],["腾龙 Tamron","16-300mm F3.5-6.3 Di II VC PZD Macro B016",["Canon EF","Nikon F","Sony A"],"变焦"],["腾龙 Tamron","17-70mm F2.8 B070",["Canon RF","Fujifilm X","Nikon Z","Sony E"],"变焦"],["腾龙 Tamron","17-28mm F2.8 A046",["Sony E"],"变焦"],["腾龙 Tamron","SP AF 17-35mm F2.8-4 Di LD Aspherical (IF)",["Canon EF","Nikon F","Pentax K"],"变焦"],["腾龙 Tamron","17-35mm F2.8-4 Di OSD (A037)",["Canon EF","Nikon F"],"变焦"],["腾龙 Tamron","AF 17-50mm F2.8 XR Di-II LD (Model A16)",["Canon EF","Nikon F","Pentax K","Sony A"],"变焦"],["腾龙 Tamron","SP AF 17-50mm F2.8 XR Di II LD Aspherical (IF)",["Canon EF","Nikon F","Pentax K","Sony A"],"变焦"],["腾龙 Tamron","SP AF 17-50mm F2.8 XR Di II VC LD Aspherical (IF)",["Canon EF","Nikon F"],"变焦"],["腾龙 Tamron","18-200mm F3.5-6.3 Di III VC",["Canon EF-M","Sony E"],"变焦"],["腾龙 Tamron","18-300mm F3.5-6.3 B061",["Sony E"],"变焦"],["腾龙 Tamron","18-300mm F3.5-6.3 B061 RF",["Canon RF"],"变焦"],["腾龙 Tamron","18-300mm F3.5-6.3 DiIII-A VC VXD B061X",["Fujifilm X"],"变焦"],["腾龙 Tamron","AF 18-200mm F3.5-6.3 XR Di II LD Aspherical (IF) Macro A14",["Canon EF","Nikon F","Pentax K","Sony A"],"变焦"],["腾龙 Tamron","18-200mm F3.5-6.3 Di II VC",["Canon EF","Nikon F","Sony A"],"变焦"],["腾龙 Tamron","AF 18-200mm F3.5-6.3 XR Di II LD Aspherical (IF) Macro",["Canon EF","Nikon F","Pentax K","Sony A"],"变焦"],["腾龙 Tamron","AF 18-250mm F3.5-6.3 Di II LD Aspherical (IF) Macro",["Canon EF","Nikon F","Pentax K","Sony A"],"变焦"],["腾龙 Tamron","AF 18-270mm F3.5-6.3 Di II VC PZD",["Canon EF","Nikon F","Sony A"],"变焦"],["腾龙 Tamron","AF 18-270mm F3.5-6.3 Di II VC LD Aspherical (IF) Macro",["Canon EF","Nikon F"],"变焦"],["腾龙 Tamron","AF 18-400mm F3.5-6.3 Di II VC HLD (B028)",["Canon EF","Nikon F"],"变焦"],["腾龙 Tamron","AF 19-35mm F3.5-4.5",["Canon EF","Nikon F","Pentax K"],"变焦"],["腾龙 Tamron","20mm F2.8 F050",["Sony E"],"定焦"],["腾龙 Tamron","20-40mm F2.8 A062",["Sony E"],"变焦"],["腾龙 Tamron","24mm F2.8 F051",["Sony E"],"定焦"],["腾龙 Tamron","SP 24-70mm F2.8 Di VC USD",["Canon EF","Nikon F"],"变焦"],["腾龙 Tamron","SP 24-70mm F2.8 Di VC USD G2 (A032)",["Canon EF","Nikon F"],"变焦"],["腾龙 Tamron","SP AF 24-135mm F3.5-5.6 AD Aspherical (IF) Macro",["Canon EF","Nikon F","Pentax K","Sony A"],"变焦"],["腾龙 Tamron","28-75mm F2.8 A036",["Sony E"],"变焦"],["腾龙 Tamron","28-200mm F2.8-5.6 A071",["Sony E"],"变焦"],["腾龙 Tamron","28-75mm F2.8 Di III VXD G2 A063",["Nikon Z","Sony E"],"变焦"],["腾龙 Tamron","SP AF 28-75mm F2.8 XR Di LD Aspherical (IF) Macro",["Canon EF","Nikon F","Pentax K","Sony A"],"变焦"],["腾龙 Tamron","SP AF 28-105mm F2.8 LD Aspherical IF",["Canon EF","Nikon F","Pentax K"],"变焦"],["腾龙 Tamron","AF 28-300mm F3.5-6.3 XR Di LD Aspherical (IF)",["Canon EF","Nikon F","Pentax K","Sony A"],"变焦"],["腾龙 Tamron","28-300mm F3.5-6.3 Di VC PZD A010",["Canon EF","Nikon F","Sony A"],"变焦"],["腾龙 Tamron","AF 28-300mm F3.5-6.3 XR Di VC LD Aspherical (IF) Macro (A20)",["Canon EF","Nikon F"],"变焦"],["腾龙 Tamron","35mm F2.8 F053",["Sony E"],"定焦"],["腾龙 Tamron","35-150mm F2-2.8 Di III VXD A058",["Nikon Z","Sony E"],"变焦"],["腾龙 Tamron","35-100mm F2.8 A078",["Nikon Z","Sony E"],"变焦"],["腾龙 Tamron","35-70mm F3.5 CF Macro",["Nikon F","Pentax K"],"变焦"],["腾龙 Tamron","SP 35mm F1.8 Di VC USD F012",["Canon EF","Nikon F","Sony A"],"定焦"],["腾龙 Tamron","SP 35mm F1.4 Di USD",["Canon EF","Nikon F"],"定焦"],["腾龙 Tamron","35-150mm F2.8-4.0 Di VC OSD A043",["Canon EF","Nikon F"],"变焦"],["腾龙 Tamron","SP 45mm F1.8 Di VC USD",["Canon EF","Nikon F","Sony A"],"定焦"],["腾龙 Tamron","50-400mm F4.5-6.3 Di III VC VXD A067",["Nikon Z","Sony E"],"变焦"],["腾龙 Tamron","SP AF 60mm F2 Di II LD (IF) Macro 1:1",["Canon EF","Nikon F","Sony A"],"微距"],["腾龙 Tamron","70-180mm F2.8 A056",["Sony E"],"变焦"],["腾龙 Tamron","70-180mm F2.8 A065",["Nikon Z","Sony E"],"变焦"],["腾龙 Tamron","70-300mm F4.5-6.3 Di III RXD A047",["Nikon Z","Sony E"],"变焦"],["腾龙 Tamron","AF 70-300mm F4-5.6 LD Macro 1:2",["Canon EF","Nikon F","Pentax K","Sony A"],"变焦"],["腾龙 Tamron","SP 70-300mm F4-5.6 Di VC USD (A005)",["Canon EF","Nikon F","Sony A"],"变焦"],["腾龙 Tamron","SP 70-300mm F4-5.6 Di USD",["Sony A"],"变焦"],["腾龙 Tamron","SP AF 70-200mm F2.8 Di LD (IF) Macro (A001)",["Canon EF","Nikon F","Pentax K","Sony A"],"变焦"],["腾龙 Tamron","SP 70-200mm F2.8 Di VC USD A009",["Canon EF","Nikon F","Sony A"],"变焦"],["腾龙 Tamron","SP 70-200mm F2.8 Di VC USD G2",["Canon EF","Nikon F"],"变焦"],["腾龙 Tamron","AF 80-210mm F4.5-5.6 280D",["Canon EF","Nikon F","Pentax K","Sony A"],"变焦"],["腾龙 Tamron","SP 85mm F1.8 Di VC USD F016",["Canon EF","Nikon F","Sony A"],"定焦"],["腾龙 Tamron","SP AF 90mm F2.8 Di Macro 1:1",["Canon EF","Nikon F","Pentax K","Sony A"],"微距"],["腾龙 Tamron","SP AF 90mm F2.8 (172E)",["Canon EF","Nikon F","Pentax K","Sony A"],"定焦"],["腾龙 Tamron","SP 90mm F2.8 Di VC USD MACRO 1:1 F004",["Canon EF","Nikon F","Sony A"],"微距"],["腾龙 Tamron","90mm F2.8 Macro F072",["Nikon Z","Sony E"],"微距"],["腾龙 Tamron","100-400mm F4.5-6.3 Di VC USD A035",["Canon EF","Nikon F"],"变焦"],["腾龙 Tamron","150-500mm F5-6.7 Di III VC VXD A057",["Nikon Z","Sony E"],"变焦"],["腾龙 Tamron","SP AF 150-600mm F5-6.3 Di VC USD (A011)",["Canon EF","Nikon F","Sony A"],"变焦"],["腾龙 Tamron","SP AF 150-600mm F5-6.3 Di VC USD G2 (A022)",["Canon EF","Nikon F","Sony A"],"变焦"],["腾龙 Tamron","200mm F3.5 CT-200 BBAR",["Tamron Adaptall"],"定焦"],["适马 Sigma","4.5mm F2.8 EX DC HSM circular fisheye",["Canon EF","Nikon F","Pentax K","Sigma SA","Sony A"],"定焦"],["适马 Sigma","8mm F3.5 EX DG Circular",["Canon EF","Nikon F","Sigma SA"],"定焦"],["适马 Sigma","8-16mm F4.5-5.6 DC HSM",["Canon EF","Nikon F","Pentax K","Sigma SA","Sony A"],"变焦"],["适马 Sigma","10-18mm F2.8 DC DN Contemporary 023",["Canon RF","Fujifilm X","Leica L","Sony E"],"变焦"],["适马 Sigma","10-20mm F4-5.6 EX DC HSM",["4/3","Canon EF","Nikon F","Pentax K","Sigma SA","Sony A"],"变焦"],["适马 Sigma","10-20mm F3.5 EX DC HSM",["Canon EF","Nikon F","Pentax K","Sigma SA","Sony A"],"变焦"],["适马 Sigma","10mm F2.8 EX DC Fisheye HSM",["Canon EF","Nikon F","Pentax K","Sigma SA","Sony A"],"定焦"],["适马 Sigma","12-24mm F4 DG HSM A",["Canon EF","Nikon F","Sigma SA"],"变焦"],["适马 Sigma","12-24mm F4.5-5.6 EX DG Aspherical HSM",["Canon EF","Nikon F","Pentax K","Sigma SA"],"变焦"],["适马 Sigma","12-24mm F4.5-5.6 II DG HSM",["Canon EF","Nikon F","Pentax K","Sigma SA","Sony A"],"变焦"],["适马 Sigma","14-24mm F2.8 DG DN Art 019",["Leica L","Sony E"],"变焦"],["适马 Sigma","14mm F1.8 DG HSM A",["Canon EF","Nikon F","Sigma SA","Sony E"],"定焦"],["适马 Sigma","14mm F2.8 EX",["Canon EF","Nikon F","Pentax K","Sigma SA","Sony A"],"定焦"],["适马 Sigma","14mm F3.5 EX",["Canon EF","Nikon F","Pentax K","Sigma SA","Sony A"],"定焦"],["适马 Sigma","14mm F2.8 EX Aspherical HSM",["Canon EF","Nikon F","Pentax K","Sigma SA","Sony A"],"定焦"],["适马 Sigma","15-30mm F3.5-4.5 EX DG Aspherical",["Canon EF","Nikon F","Pentax K","Sigma SA","Sony A"],"变焦"],["适马 Sigma","15mm F2.8 EX DG Diagonal Fisheye",["Canon EF","Nikon F","Pentax K","Sigma SA","Sony A"],"定焦"],["适马 Sigma","16mm F1.4 DC DN Contemporary 017",["Canon EF-M","Canon RF","Fujifilm X","Leica L","M4/3","Nikon Z","Sony E"],"定焦"],["适马 Sigma","16-28mm F2.8 DG DN Contemporary 022",["Leica L","Sony E"],"变焦"],["适马 Sigma","16-300mm F3.5-6.7 DC OS Contemporary 025",["Canon RF","Fujifilm X","Leica L","Sony E"],"变焦"],["适马 Sigma","17mm F4 DG DN Contemporary 023",["Leica L","Sony E"],"定焦"],["适马 Sigma","17-40mm F1.8 DC Art 025",["Canon RF"],"变焦"],["适马 Sigma","17-35mm F2.8-4 EX DG",["Canon EF","Nikon F","Pentax K","Sigma SA","Sony A"],"变焦"],["适马 Sigma","17-35mm F2.8-4 EX DG Aspherical HSM",["Canon EF","Nikon F","Pentax K","Sigma SA","Sony A"],"变焦"],["适马 Sigma","17-70mm F2.8-4.5 DC Macro",["Canon EF","Nikon F","Pentax K","Sigma SA","Sony A"],"变焦"],["适马 Sigma","17-50mm F2.8 EX DC OS HSM",["Canon EF","Nikon F","Pentax K","Sigma SA","Sony A"],"变焦"],["适马 Sigma","17-50mm F2.8 EX DC HSM",["Pentax K"],"变焦"],["适马 Sigma","17-70mm F2.8-4 DC Macro OS HSM",["Canon EF","Nikon F","Pentax K","Sigma SA","Sony A"],"变焦"],["适马 Sigma","17-70mm F2.8-4 DC MACRO OS HSM Contemporary",["Canon EF","Nikon F","Sigma SA"],"变焦"],["适马 Sigma","18-50mm F2.8 DC DN Contemporary 021",["Canon RF","Fujifilm X","Leica L","Sony E"],"变焦"],["适马 Sigma","18-50mm F2.8 EX DC",["Canon EF","Nikon F","Pentax K","Sigma SA"],"变焦"],["适马 Sigma","18-50mm F3.5-5.6 DC",["4/3","Canon EF","Nikon F","Pentax K","Sigma SA"],"变焦"],["适马 Sigma","18-125mm F3.5-5.6 DC",["4/3","Canon EF","Nikon F","Pentax K","Sigma SA"],"变焦"],["适马 Sigma","18-200mm F3.5-6.3 DC",["Canon EF","Nikon F","Pentax K","Sigma SA","Sony A"],"变焦"],["适马 Sigma","18-200mm F3.5-6.3 II DC OS HSM",["Canon EF","Nikon F","Pentax K"],"变焦"],["适马 Sigma","18-200mm F3.5-6.3 DC Macro OS HSM",["Canon EF","Nikon F","Pentax K","Sigma SA","Sony A"],"变焦"],["适马 Sigma","18-250mm F3.5-6.3 DC OS Macro HSM",["Canon EF","Nikon F","Pentax K","Sigma SA","Sony A"],"变焦"],["适马 Sigma","18-35mm F1.8 DC HSM [A]",["Canon EF","Nikon F","Pentax K","Sigma SA","Sony A"],"变焦"],["适马 Sigma","18-300mm F3.5-6.3 DC Macro OS HSM",["Canon EF","Nikon F","Pentax K","Sigma SA","Sony A"],"变焦"],["适马 Sigma","19mm F2.8 EX DN",["M4/3","Sony E"],"定焦"],["适马 Sigma","19mm F2.8 DN",["M4/3","Sony E"],"定焦"],["适马 Sigma","20mm F2 DG DN Contemporary 022",["Leica L","Sony E"],"定焦"],["适马 Sigma","20-200mm F3.5-6.3 DG Contemporary 025",["Leica L","Sony E"],"变焦"],["适马 Sigma","20mm F1.8 EX DG",["Canon EF","Nikon F","Pentax K","Sigma SA","Sony A"],"定焦"],["适马 Sigma","20mm F1.4 DG HSM Art 015",["Canon EF","Nikon F","Sigma SA"],"定焦"],["适马 Sigma","24mm F2 DG DN Contemporary 021",["Leica L","Sony E"],"定焦"],["适马 Sigma","24-70mm F2.8 DG DN Art 019",["Leica L","Sony E"],"变焦"],["适马 Sigma","24-70mm F2.8 DG DN II Art 024",["Leica L","Sony E"],"变焦"],["适马 Sigma","24mm F3.5 DG DN Contemporary 021",["Leica L","Sony E"],"定焦"],["适马 Sigma","24-35mm F2 DG HSM Art 015",["Canon EF","Nikon F","Sigma SA"],"变焦"],["适马 Sigma","24-60mm F2.8 EX DG",["Canon EF","Nikon F","Pentax K","Sigma SA","Sony A"],"变焦"],["适马 Sigma","24-70mm F2.8 EX DG Macro",["Canon EF","Nikon F","Pentax K","Sigma SA","Sony A"],"变焦"],["适马 Sigma","24-70mm F2.8 IF EX DG HSM",["Canon EF","Nikon F","Pentax K","Sigma SA","Sony A"],"变焦"],["适马 Sigma","24mm F1.4 DG HSM Art 015",["Canon EF","Leica L","Nikon F","Sigma SA","Sony E"],"定焦"],["适马 Sigma","24mm F1.4 DG HSM A",["Canon EF","Leica L","Nikon F","Sigma SA","Sony E"],"定焦"],["适马 Sigma","24-105mm F4.0 DG OS HSM [A]",["Canon EF","Nikon F","Sigma SA","Sony A"],"变焦"],["适马 Sigma","24mm F2.8 Super Wide II",["Pentax K","Sony A"],"定焦"],["适马 Sigma","24-70mm F2.8 DG OS HSM Art 017",["Canon EF","Nikon F","Sigma SA"],"变焦"],["适马 Sigma","28-70mm F2.8 DG DN Contemporary 021",["Leica L","Sony E"],"变焦"],["适马 Sigma","28mm F1.4 DG HSM A",["Canon EF","Leica L","Nikon F","Sigma SA","Sony E"],"定焦"],["适马 Sigma","28-70mm F2.8 EX DG",["Canon EF","Nikon F","Pentax K","Sigma SA"],"变焦"],["适马 Sigma","28-70mm F2.8 AF",["Sony A"],"变焦"],["适马 Sigma","28-300mm F3.5-6.3 Macro ASP IF",["Canon EF","Nikon F","Pentax K","Sigma SA","Sony A"],"变焦"],["适马 Sigma","28mm F1.8 EX DG",["Canon EF","Nikon F","Pentax K","Sigma SA","Sony A"],"定焦"],["适马 Sigma","E 30mm F2.8",["M4/3","Sony E"],"定焦"],["适马 Sigma","30mm F2.8 EX DN",["M4/3","Sony E"],"定焦"],["适马 Sigma","30mm F1.4 DC DN Contemporary 016",["Canon EF-M","Canon RF","Fujifilm X","Leica L","M4/3","Nikon Z","Sony E"],"定焦"],["适马 Sigma","30mm F1.4 EX DC HSM",["4/3","Canon EF","Nikon F","Pentax K","Sigma SA","Sony A"],"定焦"],["适马 Sigma","30mm F1.4 DC HSM Art 013",["Canon EF","Nikon F","Pentax K","Sigma SA","Sony A"],"定焦"],["适马 Sigma","35mm F1.2 DG DN Art 019",["Sony E"],"定焦"],["适马 Sigma","35mm F2 DG DN Contemporary 020",["Leica L","Sony E"],"定焦"],["适马 Sigma","35mm F1.4 DG HSM A",["Canon EF","Nikon F","Pentax K","Sigma SA","Sony A"],"定焦"],["适马 Sigma","35–80mm F4–5.6 DL-II AF",["Canon EF","Nikon F","Pentax K","Sony A"],"变焦"],["适马 Sigma","40mm F1.4 DG HSM Art 018",["Canon EF","Leica L","Nikon F","Sigma SA","Sony E"],"定焦"],["适马 Sigma","45mm F2.8 DG DN Contemporary 019",["Leica L","Sony E"],"定焦"],["适马 Sigma","50-500mm F4-6.3 EX DG HSM",["4/3","Canon EF","Nikon F","Pentax K","Sigma SA","Sony A"],"变焦"],["适马 Sigma","50-500mm F4.5-6.3 APO DG OS HSM",["Canon EF","Nikon F","Pentax K","Sigma SA","Sony A"],"变焦"],["适马 Sigma","50mm F1.4 EX DG HSM",["4/3","Canon EF","Nikon F","Pentax K","Sigma SA","Sony A"],"定焦"],["适马 Sigma","50-150mm F2.8 APO EX DC HSM II",["Canon EF","Nikon F","Pentax K","Sigma SA","Sony A"],"变焦"],["适马 Sigma","50-150mm F2.8 APO EX DC OS HSM",["Canon EF","Nikon F","Pentax K","Sigma SA","Sony A"],"变焦"],["适马 Sigma","50mm F1.4 DG HSM [A]",["Canon EF","Nikon F","Sigma SA","Sony A"],"定焦"],["适马 Sigma","50-100mm F1.8 DC HSM Art",["Canon EF","Nikon F","Sigma SA"],"变焦"],["适马 Sigma","55-200mm F4-5.6 DC",["4/3","Canon EF","Nikon F","Pentax K"],"变焦"],["适马 Sigma","56mm F1.4 DC DN C 018",["M4/3"],"定焦"],["适马 Sigma","56mm F1.4 DC DN Contemporary 018",["Canon EF-M","Fujifilm X","Leica L","Nikon Z","Sony E"],"定焦"],["适马 Sigma","60mm F2.8 DN",["M4/3","Sony E"],"定焦"],["适马 Sigma","60-600mm F4.5-6.3 DG OS HSM S",["Canon EF","Nikon F","Sigma SA"],"变焦"],["适马 Sigma","65mm F2 DG DN Contemporary 020",["Leica L","Sony E"],"定焦"],["适马 Sigma","70mm F2.8 DG Macro Art 018",["Canon EF","Leica L","Nikon F","Sigma SA","Sony E"],"微距"],["适马 Sigma","70-300mm F4-5.6 APO Macro Super II",["Canon EF","Nikon F","Pentax K","Sigma SA","Sony A"],"变焦"],["适马 Sigma","70-300mm F4-5.6 DG OS",["Canon EF","Nikon F","Pentax K","Sigma SA","Sony A"],"变焦"],["适马 Sigma","70-300mm F4-5.6 DL Macro",["Canon EF","Nikon F","Pentax K","Sigma SA","Sony A"],"变焦"],["适马 Sigma","70mm F2.8 EX DG Macro",["Canon EF","Nikon F","Pentax K","Sigma SA","Sony A"],"微距"],["适马 Sigma","70-200mm F2.8 EX DG Macro HSM II",["4/3","Canon EF","Nikon F","Pentax K","Sigma SA","Sony A"],"变焦"],["适马 Sigma","70-200mm F2.8 EX DG APO OS HSM",["4/3","Canon EF","Nikon F","Pentax K","Sigma SA","Sony A"],"变焦"],["适马 Sigma","70-200mm F2.8 APO EX HSM",["Canon EF","Nikon F","Pentax K","Sigma SA"],"变焦"],["适马 Sigma","70-300mm F4-5.6 DG Macro",["Canon EF","Nikon F","Pentax K","Sigma SA","Sony A"],"变焦"],["适马 Sigma","70-200mm F2.8 DG OS HSM Sports 018",["Canon EF","Nikon F","Sigma SA","Sony E"],"变焦"],["适马 Sigma","80-400mm F4.5-5.6 EX DG OS",["Canon EF","Nikon F"],"变焦"],["适马 Sigma","85mm F1.4 DG DN Art 020",["Leica L","Sony E"],"定焦"],["适马 Sigma","85mm F1.4 DG HSM A Art 016",["Canon EF","Leica L","Nikon F","Sigma SA","Sony E"],"定焦"],["适马 Sigma","85mm F1.4 EX DG HSM",["Canon EF","Nikon F","Pentax K","Sigma SA","Sony A"],"定焦"],["适马 Sigma","90mm F2.8 DG DN Contemporary 021",["Leica L","Sony E"],"定焦"],["适马 Sigma","90mm F2.8 Macro AF",["Canon EF","Nikon F","Pentax K","Sigma SA","Sony A"],"微距"],["适马 Sigma","100-300mm F4 APO EX DG HSM",["Canon EF","Nikon F","Pentax K","Sigma SA","Sony A"],"变焦"],["适马 Sigma","100-400mm F5-6.3 DG OS HSM Contemporary 017",["Canon EF","Nikon F","Sigma SA","Sony E"],"变焦"],["适马 Sigma","105mm F1.4 DG HSM Art 018",["Canon EF","Leica L","Nikon F","Sigma SA","Sony E"],"定焦"],["适马 Sigma","105mm F2.8 DG DN MACRO Art 020",["Leica L","Sony E"],"微距"],["适马 Sigma","105mm F2.8 EX DG OS HSM Macro",["Canon EF","Nikon F","Sigma SA","Sony A"],"微距"],["适马 Sigma","150-500mm F5-6.3 APO DG OS HSM",["Canon EF","Nikon F","Pentax K","Sigma SA","Sony A"],"变焦"],["适马 Sigma","150mm F2.8 EX DG APO HSM Macro",["4/3","Canon EF","Nikon F"],"微距"],["适马 Sigma","150-600mm F5-6.3 DG OS HSM C",["Canon EF","Nikon F","Sigma SA"],"变焦"],["适马 Sigma","180mm F2.8 EX DG OS HSM APO Macro",["Canon EF","Nikon F","Sigma SA","Sony A"],"微距"],["适马 Sigma","180mm F5.6 APO Macro",["Canon FD","Nikon F","Olympus OM","Pentax K","Sony A"],"微距"],["佳能 Canon","EF 8-15mm F4L Fisheye USM",["Canon EF"],"变焦"],["佳能 Canon","RF-S 10-18mm F4.5-6.3 IS STM",["Canon RF"],"变焦"],["佳能 Canon","RF 10-20mm F4L IS STM",["Canon RF"],"变焦"],["佳能 Canon","EF-S 10-22mm F3.5-4.5 USM",["Canon EF"],"变焦"],["佳能 Canon","EF-S 10-18mm F4.5-5.6 IS STM",["Canon EF"],"变焦"],["佳能 Canon","EF-M 11-22mm F4-5.6 IS STM",["Canon EF-M"],"变焦"],["佳能 Canon","EF 11-24mm F4L USM",["Canon EF"],"变焦"],["佳能 Canon","RF 14-35mm F4 L IS USM",["Canon RF"],"变焦"],["佳能 Canon","EF 14mm F2.8L II USM",["Canon EF"],"定焦"],["佳能 Canon","EF-M 15-45mm F3.5-6.3 IS STM",["Canon EF-M"],"变焦"],["佳能 Canon","RF 15-35mm F2.8L IS USM",["Canon RF"],"变焦"],["佳能 Canon","RF 15-30mm F4.5-6.3 IS STM",["Canon RF"],"变焦"],["佳能 Canon","EF-S 15-85mm F3.5-5.6 IS USM",["Canon EF"],"变焦"],["佳能 Canon","EF 15mm F2.8 Fisheye",["Canon EF"],"定焦"],["佳能 Canon","RF 16mm F2.8 STM",["Canon RF"],"定焦"],["佳能 Canon","EF 16-35mm F2.8L USM",["Canon EF"],"变焦"],["佳能 Canon","EF 16-35mm F2.8L II USM",["Canon EF"],"变焦"],["佳能 Canon","EF 16-35mm F2.8L III USM",["Canon EF"],"变焦"],["佳能 Canon","EF 16-35mm F4L IS USM",["Canon EF"],"变焦"],["佳能 Canon","EF 17-35mm F2.8L USM",["Canon EF"],"变焦"],["佳能 Canon","EF 17-40mm F4L USM",["Canon EF"],"变焦"],["佳能 Canon","EF-S 17-55mm F2.8 IS USM",["Canon EF"],"变焦"],["佳能 Canon","EF-S 17-85mm F4-5.6 IS USM",["Canon EF"],"变焦"],["佳能 Canon","EF-M 18-55mm F3.5-5.6 IS STM",["Canon EF-M"],"变焦"],["佳能 Canon","RF-S 18-150mm F3.5-6.3 IS STM",["Canon RF"],"变焦"],["佳能 Canon","RF-S 18-45mm F4.5-6.3 IS STM",["Canon RF"],"变焦"],["佳能 Canon","EF-S 18-55mm F3.5-5.6",["Canon EF"],"变焦"],["佳能 Canon","EF-S 18-55mm F3.5-5.6 IS II",["Canon EF"],"变焦"],["佳能 Canon","EF-S 18-55mm F3.5-5.6 III",["Canon EF"],"变焦"],["佳能 Canon","EF-S 18-55mm F3.5-5.6 IS STM",["Canon EF"],"变焦"],["佳能 Canon","EF-S 18-135mm F3.5-5.6 IS",["Canon EF"],"变焦"],["佳能 Canon","EF-S 18-135mm F3.5-5.6 IS USM",["Canon EF"],"变焦"],["佳能 Canon","EF-S 18-135mm F3.5-5.6 IS STM",["Canon EF"],"变焦"],["佳能 Canon","EF-S 18-55mm F3.5-5.6 IS",["Canon EF"],"变焦"],["佳能 Canon","EF-S 18-200mm F3.5-5.6 IS",["Canon EF"],"变焦"],["佳能 Canon","EF-S18-55mm F4-5.6 IS STM",["Canon EF"],"变焦"],["佳能 Canon","EF-S 18-55mm F3.5-5.6 II",["Canon EF"],"变焦"],["佳能 Canon","EF 20mm F2.8 USM",["Canon EF"],"定焦"],["佳能 Canon","EF 20-35mm F3.5-4.5 USM",["Canon EF"],"变焦"],["佳能 Canon","EF-M 22mm F2 STM",["Canon EF-M"],"定焦"],["佳能 Canon","EF 22-55mm F4-5.6 USM",["Canon EF"],"变焦"],["佳能 Canon","RF 24-105mm F4L IS USM",["Canon RF"],"变焦"],["佳能 Canon","RF 24-105mm F4-7.1 IS STM",["Canon RF"],"变焦"],["佳能 Canon","RF 24-240mm F4-6.3 IS USM",["Canon RF"],"变焦"],["佳能 Canon","RF 24-70mm F2.8L IS USM",["Canon RF"],"变焦"],["佳能 Canon","RF 24mm F1.8 MACRO IS STM",["Canon RF"],"微距"],["佳能 Canon","RF 24-50mm F4.5-6.3 IS STM",["Canon RF"],"变焦"],["佳能 Canon","RF 24mm F1.4 L VCM",["Canon RF"],"定焦"],["佳能 Canon","EF 24-70mm F2.8L USM",["Canon EF"],"变焦"],["佳能 Canon","EF 24-85mm F3.5-4.5 USM",["Canon EF"],"变焦"],["佳能 Canon","EF 24-105mm F4L IS USM",["Canon EF"],"变焦"],["佳能 Canon","EF 24mm F1.4L USM",["Canon EF"],"定焦"],["佳能 Canon","EF 24mm F2.8",["Canon EF"],"定焦"],["佳能 Canon","TS-E 24mm F3.5L",["Canon EF"],"定焦"],["佳能 Canon","EF 24-70mm F2.8L II USM",["Canon EF"],"变焦"],["佳能 Canon","EF 24-70mm F4L IS USM",["Canon EF"],"变焦"],["佳能 Canon","EF-S 24mm F2.8 STM",["Canon EF"],"定焦"],["佳能 Canon","FDn 24mm 1:2.8",["Canon FD"],"定焦"],["佳能 Canon","EF 24mm F2.8 IS USM",["Canon EF"],"定焦"],["佳能 Canon","EF 24-105mm F4L IS II USM",["Canon EF"],"变焦"],["佳能 Canon","EF 24mm F1.4L II USM",["Canon EF"],"定焦"],["佳能 Canon","EF 24-105mm F3.5-5.6 IS STM",["Canon EF"],"变焦"],["佳能 Canon","EF-M 28mm F3.5 Macro IS STM",["Canon EF-M"],"微距"],["佳能 Canon","RF 28mm F2.8 STM",["Canon RF"],"定焦"],["佳能 Canon","RF 28-70mm F2 L USM",["Canon RF"],"变焦"],["佳能 Canon","RF 28-70mm F2.8 IS STM",["Canon RF"],"变焦"],["佳能 Canon","EF 28-70mm F2.8L USM",["Canon EF"],"变焦"],["佳能 Canon","EF 28-105mm F3.5-4.5 II USM",["Canon EF"],"变焦"],["佳能 Canon","EF 28-300mm F3.5-5.6L IS USM",["Canon EF"],"变焦"],["佳能 Canon","EF 28-135mm F3.5-5.6 IS USM",["Canon EF"],"变焦"],["佳能 Canon","EF 28mm F1.8",["Canon EF"],"定焦"],["佳能 Canon","EF 28mm F1.8 USM",["Canon EF"],"定焦"],["佳能 Canon","EF 28mm F2.8",["Canon EF"],"定焦"],["佳能 Canon","EF 28-80mm F3.5-5.6 USM IV",["Canon EF"],"变焦"],["佳能 Canon","EF 28-80mm F3.5-5.6 USM",["Canon EF"],"变焦"],["佳能 Canon","FDn 28mm F2.8",["Canon FD"],"定焦"],["佳能 Canon","EF 28-90mm F4-5.6 USM",["Canon EF"],"变焦"],["佳能 Canon","EF-M 32mm F1.4 STM",["Canon EF-M"],"定焦"],["佳能 Canon","RF 35mm F1.8 MACRO IS STM",["Canon RF"],"微距"],["佳能 Canon","RF 35mm F1.4 L VCM",["Canon RF"],"定焦"],["佳能 Canon","EF 35mm F1.4L USM",["Canon EF"],"定焦"],["佳能 Canon","EF35mm F1.4L II USM (750)",["Canon EF"],"定焦"],["佳能 Canon","EF 35mm F2 IS USM",["Canon EF"],"定焦"],["佳能 Canon","EF 35-70mm F3.5-4.5",["Canon EF"],"变焦"],["佳能 Canon","EF 35-80mm F4-5.6 III",["Canon EF"],"变焦"],["佳能 Canon","EF 35-105mm F3.5-4.5",["Canon EF"],"变焦"],["佳能 Canon","EF 35-105mm F4.5-5.6",["Canon EF"],"变焦"],["佳能 Canon","EF 35-135mm F4-5.6 USM",["Canon EF"],"变焦"],["佳能 Canon","EF 35mm F2",["Canon EF"],"定焦"],["佳能 Canon","FD 35mm F2",["Canon FD"],"定焦"],["佳能 Canon","EF 40mm F2.8 STM",["Canon EF"],"定焦"],["佳能 Canon","RF 45mm F1.2 STM",["Canon RF"],"定焦"],["佳能 Canon","TS-E 45mm F2.8",["Canon EF"],"定焦"],["佳能 Canon","RF 50mm F1.8 STM",["Canon RF"],"定焦"],["佳能 Canon","RF 50mm F1.2 L USM",["Canon RF"],"定焦"],["佳能 Canon","RF 50mm F1.4 L VCM",["Canon RF"],"定焦"],["佳能 Canon","EF 50mm F1.4 USM",["Canon EF"],"定焦"],["佳能 Canon","EF 50mm F1.2L USM",["Canon EF"],"定焦"],["佳能 Canon","EF 50mm F1.8",["Canon EF"],"定焦"],["佳能 Canon","EF 50mm F1.8 MkII",["Canon EF"],"定焦"],["佳能 Canon","FDn 50mm 1:1.4",["Canon FD"],"定焦"],["佳能 Canon","EF 50-200mm F3.5-4.5L",["Canon EF"],"变焦"],["佳能 Canon","Lens FL 50mm F1.4",["Canon FL"],"定焦"],["佳能 Canon","FDn 50mm 1:1.8",["Canon FD"],"定焦"],["佳能 Canon","EF 50mm F1.8 STM",["Canon EF"],"定焦"],["佳能 Canon","EF 50mm F2.5 Compact Macro",["Canon EF"],"微距"],["佳能 Canon","FD 50mm F1.4 S.S.C.",["Canon FD"],"定焦"],["佳能 Canon","FD 50mm F1.4",["Canon FD"],"定焦"],["佳能 Canon","EF-M 55-200mm F4.5-6.3 IS STM",["Canon EF-M"],"变焦"],["佳能 Canon","RF-S55-210mm F5-7.1 IS STM",["Canon RF"],"变焦"],["佳能 Canon","EF 55-200mm F4.5-5.6",["Canon EF"],"变焦"],["佳能 Canon","EF-S 55-250mm F4-5.6 IS",["Canon EF"],"变焦"],["佳能 Canon","EF-S 55-250mm F4-5.6 IS II",["Canon EF"],"变焦"],["佳能 Canon","EF-S 55-250mm F4-5.6 IS STM",["Canon EF"],"变焦"],["佳能 Canon","EF-S 60mm F2.8 Macro USM",["Canon EF"],"微距"],["佳能 Canon","RF 70-200mm F2.8L IS USM",["Canon RF"],"变焦"],["佳能 Canon","RF 70-200mm F4L IS USM",["Canon RF"],"变焦"],["佳能 Canon","EF 70-200mm F2.8L USM",["Canon EF"],"变焦"],["佳能 Canon","EF 70-200mm F2.8L IS USM",["Canon EF"],"变焦"],["佳能 Canon","EF 70-200mm F2.8L IS II USM",["Canon EF"],"变焦"],["佳能 Canon","EF 70-200mm F4L USM",["Canon EF"],"变焦"],["佳能 Canon","EF 70-200mm F4L IS USM",["Canon EF"],"变焦"],["佳能 Canon","EF 70-300mm F4.5-5.6 DO IS USM",["Canon EF"],"变焦"],["佳能 Canon","EF 70-300mm F4-5.6 IS USM",["Canon EF"],"变焦"],["佳能 Canon","EF 70-300mm F4-5.6L IS USM",["Canon EF"],"变焦"],["佳能 Canon","EF 70-210mm F3.5-4.5 USM",["Canon EF"],"变焦"],["佳能 Canon","EF 70-210mm F4",["Canon EF"],"变焦"],["佳能 Canon","EF 70-300mm F4-5.6 IS II USM",["Canon EF"],"变焦"],["佳能 Canon","EF 75-300mm F4-5.6 IS USM",["Canon EF"],"变焦"],["佳能 Canon","EF 75-300mm F4-5.6 III",["Canon EF"],"变焦"],["佳能 Canon","EF 75-300mm F4-5.6 III USM",["Canon EF"],"变焦"],["佳能 Canon","EF 80-200mm F2.8L",["Canon EF"],"变焦"],["佳能 Canon","EF 80-200mm F4.5-5.6",["Canon EF"],"变焦"],["佳能 Canon","RF 85mm F1.2L USM",["Canon RF"],"定焦"],["佳能 Canon","RF 85mm F2 MACRO IS STM",["Canon RF"],"微距"],["佳能 Canon","EF 85mm F1.2L II USM",["Canon EF"],"定焦"],["佳能 Canon","EF 85mm F1.2L USM",["Canon EF"],"定焦"],["佳能 Canon","EF 85mm F1.8 USM",["Canon EF"],"定焦"],["佳能 Canon","EF 85mm F1.4L IS USM",["Canon EF"],"定焦"],["佳能 Canon","FD 85mm F1.2 L",["Canon FD"],"定焦"],["佳能 Canon","TS-E 90mm F2.8",["Canon EF"],"定焦"],["佳能 Canon","EF 90-300mm F4.5-5.6",["Canon EF"],"变焦"],["佳能 Canon","RF 100-500mm F4.5-7.1L IS USM",["Canon RF"],"变焦"],["佳能 Canon","RF 100-400mm F5.6-8 IS USM",["Canon RF"],"变焦"],["佳能 Canon","RF 100mm F2.8L Macro IS USM",["Canon RF"],"微距"],["佳能 Canon","EF 100mm F2.8 Macro USM",["Canon EF"],"微距"],["佳能 Canon","EF 100-200mm F4.5A",["Canon EF"],"变焦"],["佳能 Canon","EF 100-300mm F5.6L",["Canon EF"],"变焦"],["佳能 Canon","EF 100-400mm F4.5-5.6L IS USM",["Canon EF"],"变焦"],["佳能 Canon","EF 100-400mm F4.5-5.6L IS II USM",["Canon EF"],"变焦"],["佳能 Canon","EF 100mm F2.8L Macro IS USM",["Canon EF"],"微距"],["佳能 Canon","EF 100mm F2.8 Macro",["Canon EF"],"微距"],["佳能 Canon","FDn 100mm 1:2.8",["Canon FD"],"定焦"],["佳能 Canon","FDn 100mm F2.8",["Canon FD"],"定焦"],["佳能 Canon","EF 100-300mm F4.5-5.6 USM",["Canon EF"],"变焦"],["佳能 Canon","RF 135mm F1.8L IS USM",["Canon RF"],"定焦"],["佳能 Canon","EF 135mm F2L",["Canon EF"],"定焦"],["佳能 Canon","EF 135mm F2.8 Soft Focus",["Canon EF"],"定焦"],["佳能 Canon","Lens FL 135mm F3.5",["Canon FL"],"定焦"],["佳能 Canon","FDn 135mm 1:2.8",["Canon FD"],"定焦"],["佳能 Canon","RF 200-800mm F6.3-9 IS USM",["Canon RF"],"变焦"],["佳能 Canon","EF 200mm F2.8L USM",["Canon EF"],"定焦"],["佳能 Canon","EF 200mm F2.8L II USM",["Canon EF"],"定焦"],["佳能 Canon","FDn 200mm 1:4",["Canon FD"],"定焦"],["佳能 Canon","FD 200mm F2.8 S.S.C.",["Canon FD"],"定焦"],["佳能 Canon","EF 300mm F2.8L IS II USM",["Canon EF"],"定焦"],["佳能 Canon","EF 300mm F4L IS USM",["Canon EF"],"定焦"],["佳能 Canon","EF 300mm F2.8L IS USM",["Canon EF"],"定焦"],["佳能 Canon","EF 400mm F5.6L USM",["Canon EF"],"定焦"],["佳能 Canon","EF 500mm F4L IS II USM",["Canon EF"],"定焦"],["佳能 Canon","RF 600mm F11 IS STM",["Canon RF"],"定焦"],["佳能 Canon","RF 800mm F11 IS STM",["Canon RF"],"定焦"],["尼康 Nikon","AI-S Fisheye-Nikkor 6mm F2.8",["Nikon F"],"定焦"],["尼康 Nikon","AF-S DX Nikkor 10-24mm F3.5-4.5G ED",["Nikon F"],"变焦"],["尼康 Nikon","AF-P DX Nikkor 10-20mm F4.5-5.6G VR",["Nikon F"],"变焦"],["尼康 Nikon","AF DX Fisheye-Nikkor 10.5mm F2.8G ED",["Nikon F"],"定焦"],["尼康 Nikon","Nikkor Z DX 12-28mm F3.5-5.6 PZ VR",["Nikon Z"],"变焦"],["尼康 Nikon","AF-S DX Zoom-Nikkor 12-24mm F4G IF-ED",["Nikon F"],"变焦"],["尼康 Nikon","Nikkor Z 14-24mm F2.8 S",["Nikon Z"],"变焦"],["尼康 Nikon","Nikkor Z 14-30mm F4 S",["Nikon Z"],"变焦"],["尼康 Nikon","AF Nikkor 14mm F2.8D ED",["Nikon F"],"定焦"],["尼康 Nikon","AF-S Zoom-Nikkor 14-24mm F2.8G ED",["Nikon F"],"变焦"],["尼康 Nikon","AI Nikkor 15mm F3.5",["Nikon F"],"定焦"],["尼康 Nikon","Nikkor Z DX 16-50mm F3.5-6.3 VR",["Nikon Z"],"变焦"],["尼康 Nikon","Nikkor Z DX 16-50mm F2.8 VR",["Nikon Z"],"变焦"],["尼康 Nikon","AF-S Nikkor 16-35mm F4G ED VR",["Nikon F"],"变焦"],["尼康 Nikon","AF-S DX Nikkor 16-80mm F2.8-4E ED VR",["Nikon F"],"变焦"],["尼康 Nikon","AF-S DX Zoom-Nikkor 16-85mm F3.5-5.6G ED VR",["Nikon F"],"变焦"],["尼康 Nikon","AF-S Zoom-Nikkor 17-35mm F2.8D IF-ED",["Nikon F"],"变焦"],["尼康 Nikon","AF-S DX Zoom-Nikkor 17-55mm F2.8G IF-ED",["Nikon F"],"变焦"],["尼康 Nikon","Nikkor Z 17-28mm F2.8",["Nikon Z"],"变焦"],["尼康 Nikon","Nikkor Z DX 18-140mm F3.5-6.3 VR",["Nikon Z"],"变焦"],["尼康 Nikon","AF Zoom-Nikkor 18-35mm F3.5-4.5D IF-ED",["Nikon F"],"变焦"],["尼康 Nikon","AF-S DX Zoom-Nikkor 18-55mm F3.5-5.6G ED",["Nikon F"],"变焦"],["尼康 Nikon","AF-S DX Zoom-Nikkor 18-55mm F3.5-5.6G VR",["Nikon F"],"变焦"],["尼康 Nikon","AF-S DX VR Nikkor 18-55mm F3.5-5.6G II",["Nikon F"],"变焦"],["尼康 Nikon","AF-S DX Zoom-Nikkor 18-70mm F3.5-4.5G IF-ED",["Nikon F"],"变焦"],["尼康 Nikon","AF-S DX Zoom-Nikkor 18-105mm F3.5-5.6G ED VR",["Nikon F"],"变焦"],["尼康 Nikon","AF-S DX Zoom-Nikkor 18-135mm F3.5-5.6G IF-ED",["Nikon F"],"变焦"],["尼康 Nikon","AF-S DX VR Zoom-Nikkor 18-200mm F3.5-5.6G IF-ED",["Nikon F"],"变焦"],["尼康 Nikon","AF-S DX VR Zoom-Nikkor 18-200mm F3.5-5.6G IF-ED II",["Nikon F"],"变焦"],["尼康 Nikon","AF-S DX Nikkor 18-140mm F3.5-5.6G ED VR",["Nikon F"],"变焦"],["尼康 Nikon","AF-S DX Nikkor 18-300mm F3.5-6.3G ED VR",["Nikon F"],"变焦"],["尼康 Nikon","AF-S DX Nikkor 18-300mm F3.5-5.6G ED VR",["Nikon F"],"变焦"],["尼康 Nikon","AF-P DX Nikkor 18-55mm F3.5-5.6G VR",["Nikon F"],"变焦"],["尼康 Nikon","AF-S Nikkor 18-35mm F3.5-4.5G ED",["Nikon F"],"变焦"],["尼康 Nikon","Nikkor Z 20mm F1.8 S",["Nikon Z"],"定焦"],["尼康 Nikon","AF-S Nikkor 20mm F1.8G ED",["Nikon F"],"定焦"],["尼康 Nikon","AF Nikkor 20mm F2.8D",["Nikon F"],"定焦"],["尼康 Nikon","AI-S Nikkor 20mm F2.8",["Nikon F"],"定焦"],["尼康 Nikon","AF Zoom-Nikkor 20-35mm F2.8D IF",["Nikon F"],"变焦"],["尼康 Nikon","Nikkor AI 20mm F3.5",["Nikon F"],"定焦"],["尼康 Nikon","Nikkor Z 24-70mm F2.8 S",["Nikon Z"],"变焦"],["尼康 Nikon","Nikkor Z 24-70mm F4 S",["Nikon Z"],"变焦"],["尼康 Nikon","Nikkor Z 24-200mm F4-6.3 VR",["Nikon Z"],"变焦"],["尼康 Nikon","Nikkor Z 24-120mm F4 S",["Nikon Z"],"变焦"],["尼康 Nikon","Nikkor Z DX 24mm F1.7",["Nikon Z"],"定焦"],["尼康 Nikon","Nikkor Z 24-105mm F4-7.1",["Nikon Z"],"变焦"],["尼康 Nikon","Nikkor Z 24mm F1.8 S",["Nikon Z"],"定焦"],["尼康 Nikon","Nikkor Z 24-70mm F2.8 S II",["Nikon Z"],"变焦"],["尼康 Nikon","AF Zoom-Nikkor 24-50mm F3.3-4.5D",["Nikon F"],"变焦"],["尼康 Nikon","AF Zoom-Nikkor 24-50mm F3.3-4.5",["Nikon F"],"变焦"],["尼康 Nikon","AF Zoom-Nikkor 24-85mm F2.8-4D IF",["Nikon F"],"变焦"],["尼康 Nikon","AF-S Zoom-Nikkor 24-85mm F3.5-4.5G IF-ED",["Nikon F"],"变焦"],["尼康 Nikon","AF-S VR Zoom-Nikkor 24-120mm F3.5-5.6G IF-ED",["Nikon F"],"变焦"],["尼康 Nikon","AF-S Nikkor 24-120mm F4G ED VR",["Nikon F"],"变焦"],["尼康 Nikon","AI-S Nikkor 24mm F2.8",["Nikon F"],"定焦"],["尼康 Nikon","AF Nikkor 24mm F2.8D 54",["Nikon F"],"定焦"],["尼康 Nikon","AF Nikkor 24mm F2.8D",["Nikon F"],"定焦"],["尼康 Nikon","AI-S Nikkor 24mm F2",["Nikon F"],"定焦"],["尼康 Nikon","AF-S Zoom-Nikkor 24-70mm F2.8G ED",["Nikon F"],"变焦"],["尼康 Nikon","AF-S Nikkor 24-85 mm F3.5-4.5G ED VR",["Nikon F"],"变焦"],["尼康 Nikon","AF-S Nikkor 24-70mm F2.8E ED VR",["Nikon F"],"变焦"],["尼康 Nikon","AF-S Nikkor 24mm F1.8G ED",["Nikon F"],"定焦"],["尼康 Nikon","Nikkor Z 26mm F2.8",["Nikon Z"],"定焦"],["尼康 Nikon","Nikkor Z 28-75mm F2.8",["Nikon Z"],"变焦"],["尼康 Nikon","Nikkor Z 28mm F2.8",["Nikon Z"],"定焦"],["尼康 Nikon","Nikkor Z 28-400mm F4-8 VR",["Nikon Z"],"变焦"],["尼康 Nikon","AF Zoom-Nikkor 28-85mm F3.5-4.5",["Nikon F"],"变焦"],["尼康 Nikon","AF Zoom-Nikkor 28-200mm F3.5-5.6G IF-ED",["Nikon F"],"变焦"],["尼康 Nikon","AF-S Zoom-Nikkor 28-300mm F3.5-5.6G ED VR",["Nikon F"],"变焦"],["尼康 Nikon","AI-S Nikkor 28mm F2.8",["Nikon F"],"定焦"],["尼康 Nikon","AF Nikkor 28mm F2.8D 62",["Nikon F"],"定焦"],["尼康 Nikon","AI-S Nikkor 28mm F2",["Nikon F"],"定焦"],["尼康 Nikon","AI-S Nikkor 28mm F3.5 PC (unshifted)",["Nikon F"],"定焦"],["尼康 Nikon","AF-S Nikkor 28mm F1.8G",["Nikon F"],"定焦"],["尼康 Nikon","AF Nikkor 28mm F1.4D",["Nikon F"],"定焦"],["尼康 Nikon","AF Zoom-Nikkor 28-80mm F3.3-5.6G",["Nikon F"],"变焦"],["尼康 Nikon","Lens Series E 28mm F2.8",["Nikon F"],"定焦"],["尼康 Nikon","AF Zoom-Nikkor 28-70mm F3.5-4.5D",["Nikon F"],"变焦"],["尼康 Nikon","AF Zoom-Nikkor 28-105mm F3.5-4.5D IF",["Nikon F"],"变焦"],["尼康 Nikon","AF Zoom-Nikkor 28-200mm F3.5-5.6D IF",["Nikon F"],"变焦"],["尼康 Nikon","AI-S 28mm F2.8",["Nikon F"],"定焦"],["尼康 Nikon","Nikkor Z 35mm F1.8 S",["Nikon Z"],"定焦"],["尼康 Nikon","Nikkor Z 35mm F1.4",["Nikon Z"],"定焦"],["尼康 Nikon","AF Zoom-Nikkor 35-70mm F2.8D",["Nikon F"],"变焦"],["尼康 Nikon","AI-S Nikkor 35mm F2",["Nikon F"],"定焦"],["尼康 Nikon","AI-S Nikkor 35mm F1.4",["Nikon F"],"定焦"],["尼康 Nikon","AF-S DX Nikkor 35mm F1.8G",["Nikon F"],"定焦"],["尼康 Nikon","AF Nikkor 35mm F2D 66",["Nikon F"],"定焦"],["尼康 Nikon","AF Nikkor 35mm F2.8 PC \"black knob\"",["Nikon F"],"定焦"],["尼康 Nikon","AF-S Nikkor 35mm F1.8G ED",["Nikon F"],"定焦"],["尼康 Nikon","AF Nikkor 35-70mm F2.8",["Nikon F"],"变焦"],["尼康 Nikon","AF-S Nikkor 35mm F1.4G",["Nikon F"],"定焦"],["尼康 Nikon","AF Zoom-Nikkor 35-70mm F3.3-4.5 N",["Nikon F"],"变焦"],["尼康 Nikon","Nikkor Z 40mm F2",["Nikon Z"],"定焦"],["尼康 Nikon","AF-S DX Micro Nikkor 40mm F2.8G",["Nikon F"],"微距"],["尼康 Nikon","Zoom-NIKKOR Auto 43-86mm F3.5",["Nikon F"],"变焦"],["尼康 Nikon","AI Nikkor 45mm F2.8 GN",["Nikon F"],"定焦"],["尼康 Nikon","Nikkor Z MC 50mm F2.8",["Nikon Z"],"微距"],["尼康 Nikon","Nikkor Z 50mm F1.8 S",["Nikon Z"],"定焦"],["尼康 Nikon","Nikkor Z 50mm F1.2 S",["Nikon Z"],"定焦"],["尼康 Nikon","Nikkor Z DX 50-250mm F4.5-6.3 VR",["Nikon Z"],"变焦"],["尼康 Nikon","Nikkor Z 50mm F1.4",["Nikon Z"],"定焦"],["尼康 Nikon","AI-S Zoom-Nikkor 50-135mm F3.5",["Nikon F"],"变焦"],["尼康 Nikon","AF Nikkor 50mm F1.4D",["Nikon F"],"定焦"],["尼康 Nikon","AI-S Nikkor 50mm F1.4",["Nikon F"],"定焦"],["尼康 Nikon","AF Nikkor 50mm F1.8D",["Nikon F"],"定焦"],["尼康 Nikon","AI-S Nikkor 50mm F1.8",["Nikon F"],"定焦"],["尼康 Nikon","Nikkor 50mm F2",["Nikon F"],"定焦"],["尼康 Nikon","AI-S Nikkor 50mm F1.2",["Nikon F"],"定焦"],["尼康 Nikon","AF-S Nikkor 50mm F1.8G",["Nikon F"],"定焦"],["尼康 Nikon","AF-S Nikkor 50mm F1.4G",["Nikon F"],"定焦"],["尼康 Nikon","Lens Series E 50mm F1.8",["Nikon F"],"定焦"],["尼康 Nikon","AI-S 50mm F1.4",["Nikon F"],"定焦"],["尼康 Nikon","AF-S DX Zoom-Nikkor 55-200mm F4-5.6G ED",["Nikon F"],"变焦"],["尼康 Nikon","AI Nikkor 55mm F1.2",["Nikon F"],"定焦"],["尼康 Nikon","AI-S Nikkor 55mm F2.8 Micro",["Nikon F"],"定焦"],["尼康 Nikon","AF-S DX Nikkor 55-300mm F4.5-5.6G ED VR",["Nikon F"],"变焦"],["尼康 Nikon","Nikkor 55mm F3.5 Micro",["Nikon F"],"定焦"],["尼康 Nikon","AF-S DX Nikkor 55-200mm F4-5.6G ED VR II",["Nikon F"],"变焦"],["尼康 Nikon","AI-S Nikkor 58mm F1.2 Noct",["Nikon F"],"定焦"],["尼康 Nikon","AF-S Nikkor 58mm F1.4G",["Nikon F"],"定焦"],["尼康 Nikon","Nikkor Z 58mm F0.95 S Noct",["Nikon Z"],"定焦"],["尼康 Nikon","AF Micro-Nikkor 60mm F2.8D",["Nikon F"],"微距"],["尼康 Nikon","AF-S Micro Nikkor 60mm F2.8G ED",["Nikon F"],"微距"],["尼康 Nikon","Nikkor Z 70-200mm F2.8 VR S",["Nikon Z"],"变焦"],["尼康 Nikon","Nikkor Z 70-180mm F2.8",["Nikon Z"],"变焦"],["尼康 Nikon","AF Zoom-Nikkor 70-180mm F4.5-5.6D ED Micro",["Nikon F"],"变焦"],["尼康 Nikon","AF-S VR Zoom-Nikkor 70-200mm F2.8G IF-ED",["Nikon F"],"变焦"],["尼康 Nikon","AI-S Zoom-Nikkor 70-210mm F4.5-5.6",["Nikon F"],"变焦"],["尼康 Nikon","AF Zoom-Nikkor 70-210mm F4",["Nikon F"],"变焦"],["尼康 Nikon","AF Nikkor 70-210mm F4-5.6",["Nikon F"],"变焦"],["尼康 Nikon","AF Zoom-Nikkor 70-300mm F4-5.6D ED",["Nikon F"],"变焦"],["尼康 Nikon","AF Zoom-Nikkor 70-300mm F4-5.6G",["Nikon F"],"变焦"],["尼康 Nikon","AF-S VR Zoom-Nikkor 70-300mm F4.5-5.6G IF-ED",["Nikon F"],"变焦"],["尼康 Nikon","AF-S VR Zoom-Nikkor 70-200mm F4G IF-ED",["Nikon F"],"变焦"],["尼康 Nikon","AF-S Nikkor 70-200mm F2.8G ED VR II",["Nikon F"],"变焦"],["尼康 Nikon","AF-P DX Nikkor 70-300mm F4.5-6.3G ED VR",["Nikon F"],"变焦"],["尼康 Nikon","AF-P Nikkor 70-300mm F4.5-5.6E ED VR",["Nikon F"],"变焦"],["尼康 Nikon","AF-S Nikkor 70-200mm F2.8E FL ED VR",["Nikon F"],"变焦"],["尼康 Nikon","AF Zoom-Nikkor 80-200mm F2.8D ED",["Nikon F"],"变焦"],["尼康 Nikon","AF Zoom-Nikkor 80-200mm F2.8 ED",["Nikon F"],"变焦"],["尼康 Nikon","AF-S Nikkor 80-400mm F4.5-5.6G ED VR",["Nikon F"],"变焦"],["尼康 Nikon","AF Zoom-Nikkor 80-400mm F4.5-5.6D ED VR",["Nikon F"],"变焦"],["尼康 Nikon","AF VR Zoom-Nikkor 80-400mm F4.5-5.6D ED",["Nikon F"],"变焦"],["尼康 Nikon","AI 80-200mm F4.5 Zoom New",["Nikon F"],"变焦"],["尼康 Nikon","Nikkor Z 85mm F1.8 S",["Nikon Z"],"定焦"],["尼康 Nikon","Nikkor Z 85mm F1.2 S",["Nikon Z"],"定焦"],["尼康 Nikon","AF Nikkor 85mm F1.8D",["Nikon F"],"定焦"],["尼康 Nikon","AF-S Nikkor 85mm F1.8G",["Nikon F"],"定焦"],["尼康 Nikon","AF Nikkor 85mm F1.8 21",["Nikon F"],"定焦"],["尼康 Nikon","AF-S Nikkor 85mm F1.4G",["Nikon F"],"定焦"],["尼康 Nikon","Nikkor AI-S 85mm F2.0",["Nikon F"],"定焦"],["尼康 Nikon","Nikkor Z 100-400mm F4.5-5.6 VR S",["Nikon Z"],"变焦"],["尼康 Nikon","Lens Series E 100mm F2.8",["Nikon F"],"定焦"],["尼康 Nikon","Nikkor Z MC 105mm F2.8 VR S",["Nikon Z"],"微距"],["尼康 Nikon","AF Nikkor 105mm F2.8D",["Nikon F"],"定焦"],["尼康 Nikon","AF-S VR Micro-Nikkor 105mm F2.8G IF-ED",["Nikon F"],"微距"],["尼康 Nikon","AF Micro-Nikkor 105mm F2.8D",["Nikon F"],"微距"],["尼康 Nikon","AF DC-Nikkor 105mm F2D",["Nikon F"],"定焦"],["尼康 Nikon","AI-S Nikkor 105mm F2.5",["Nikon F"],"定焦"],["尼康 Nikon","AF-S Nikkor 105mm F1.4E ED",["Nikon F"],"定焦"],["尼康 Nikon","AI-S 105mm F2.5",["Nikon F"],"定焦"],["尼康 Nikon","Nikkor Z 135mm F1.8 S Plena",["Nikon Z"],"定焦"],["尼康 Nikon","AI-S Nikkor 135mm F2",["Nikon F"],"定焦"],["尼康 Nikon","AF DC-Nikkor 135mm F2D",["Nikon F"],"定焦"],["尼康 Nikon","AI-S Nikkor 135mm F2.8",["Nikon F"],"定焦"],["尼康 Nikon","AI-S Nikkor 135mm F3.5",["Nikon F"],"定焦"],["尼康 Nikon","Nikkor Z 180-600mm F5.6-6.3 VR",["Nikon Z"],"变焦"],["尼康 Nikon","AI-S Nikkor 180mm F2.8 ED",["Nikon F"],"定焦"],["尼康 Nikon","AF Nikkor 180mm F2.8D IF-ED",["Nikon F"],"定焦"],["尼康 Nikon","AI-S Nikkor 200mm F4",["Nikon F"],"定焦"],["尼康 Nikon","200-500mm F5.6",["Nikon F"],"变焦"],["尼康 Nikon","AF-S Nikkor 200-500mm F5.6E ED VR",["Nikon F"],"变焦"],["尼康 Nikon","AF-S VR Zoom-Nikkor 200-400mm F4G IF-ED",["Nikon F"],"变焦"],["尼康 Nikon","AF-S Nikkor 300mm F4E PF ED VR",["Nikon F"],"定焦"],["尼康 Nikon","AI-S Nikkor 300mm F4.5",["Nikon F"],"定焦"],["尼康 Nikon","AF-S Nikkor 300mm F4D IF-ED",["Nikon F"],"定焦"],["尼康 Nikon","AF Nikkor 300mm F4 IF-ED",["Nikon F"],"定焦"],["尼康 Nikon","Nikkor Z 400mm F4.5 VR S",["Nikon Z"],"定焦"],["尼康 Nikon","AF-S VR Nikkor 400mm F2.8G ED",["Nikon F"],"定焦"],["尼康 Nikon","AI-S Nikkor 400mm F3.5",["Nikon F"],"定焦"],["尼康 Nikon","Nikkor Z 400mm F2.8 TC VR S",["Nikon Z"],"定焦"],["尼康 Nikon","AI-S Nikkor 500mm F8 Reflex",["Nikon F"],"定焦"],["尼康 Nikon","AF-S Nikkor 500mm F5.6E PF ED VR",["Nikon F"],"定焦"],["尼康 Nikon","AF-S VR Nikkor 500mm F4G ED",["Nikon F"],"定焦"],["尼康 Nikon","Nikkor Z 600mm F6.3 VR S",["Nikon Z"],"定焦"],["尼康 Nikon","AF-S Nikkor 600mm F4G ED VR",["Nikon F"],"定焦"],["尼康 Nikon","AF-S Nikkor 600mm F4E FL ED VR",["Nikon F"],"定焦"],["尼康 Nikon","Nikkor Z 600mm F4 TC VR S",["Nikon Z"],"定焦"],["尼康 Nikon","AF-S Nikkor 800mm F5.6E FL ED VR",["Nikon F"],"定焦"],["尼康 Nikon","Nikkor Z 800mm F6.3 VR S",["Nikon Z"],"定焦"],["富士 Fujifilm","XF10-24mmF4 R OIS",["Fujifilm X"],"变焦"],["富士 Fujifilm","XF10-24mmF4 R OIS WR",["Fujifilm X"],"变焦"],["富士 Fujifilm","XF14mmF2.8 R",["Fujifilm X"],"定焦"],["富士 Fujifilm","XC15-45mmF3.5-5.6 OIS PZ",["Fujifilm X"],"变焦"],["富士 Fujifilm","XC16-50mmF3.5-5.6 OIS",["Fujifilm X"],"变焦"],["富士 Fujifilm","XC16-50mmF3.5-5.6 OIS II",["Fujifilm X"],"变焦"],["富士 Fujifilm","XF16mmF1.4 R WR",["Fujifilm X"],"定焦"],["富士 Fujifilm","XF16-55mmF2.8 R LM WR",["Fujifilm X"],"变焦"],["富士 Fujifilm","XF16mmF2.8 R WR",["Fujifilm X"],"定焦"],["富士 Fujifilm","XF16-80mmF4 R OIS WR",["Fujifilm X"],"变焦"],["富士 Fujifilm","XF16-50mmF2.8-4.8 R LM WR",["Fujifilm X"],"变焦"],["富士 Fujifilm","XF16-55mmF2.8 R LM WR II",["Fujifilm X"],"变焦"],["富士 Fujifilm","XF18-55mmF2.8-4 R LM OIS",["Fujifilm X"],"变焦"],["富士 Fujifilm","XF18mmF2 R",["Fujifilm X"],"定焦"],["富士 Fujifilm","XF18-135mmF3.5-5.6R LM OIS WR",["Fujifilm X"],"变焦"],["富士 Fujifilm","XF 18mm F1.4",["Fujifilm X"],"定焦"],["富士 Fujifilm","GF 20-35mm F4",["Fujifilm G"],"变焦"],["富士 Fujifilm","XF23mmF1.4 R",["Fujifilm X"],"定焦"],["富士 Fujifilm","XF23mmF2 R WR",["Fujifilm X"],"定焦"],["富士 Fujifilm","GF23mmF4 R LM WR",["Fujifilm G"],"定焦"],["富士 Fujifilm","XF23mmF1.4 R LM WR",["Fujifilm X"],"定焦"],["富士 Fujifilm","XF27mmF2.8 R WR",["Fujifilm X"],"定焦"],["富士 Fujifilm","XF30mmF2.8 R LM WR Macro",["Fujifilm X"],"微距"],["富士 Fujifilm","GF 30mm F3.5",["Fujifilm G"],"定焦"],["富士 Fujifilm","GF 32-64mm F4",["Fujifilm G"],"变焦"],["富士 Fujifilm","XF33mmF1.4 R LM WR",["Fujifilm X"],"定焦"],["富士 Fujifilm","XF35mmF1.4 R",["Fujifilm X"],"定焦"],["富士 Fujifilm","XF35mmF2 R WR",["Fujifilm X"],"定焦"],["富士 Fujifilm","XC35mmF2",["Fujifilm X"],"定焦"],["富士 Fujifilm","GF35-70mmF4.5-5.6 WR",["Fujifilm G"],"变焦"],["富士 Fujifilm","GF45mmF2.8 R WR",["Fujifilm G"],"定焦"],["富士 Fujifilm","GF 45-100mm F4",["Fujifilm G"],"变焦"],["富士 Fujifilm","XC50-230mmF4.5-6.7 OIS",["Fujifilm X"],"变焦"],["富士 Fujifilm","XC50-230mmF4.5-6.7 OIS II",["Fujifilm X"],"变焦"],["富士 Fujifilm","XF50mmF2 R WR",["Fujifilm X"],"定焦"],["富士 Fujifilm","XF50-140mmF2.8 R LM OIS WR",["Fujifilm X"],"变焦"],["富士 Fujifilm","GF50mmF3.5 R LM WR",["Fujifilm G"],"定焦"],["富士 Fujifilm","XF55-200mmF3.5-4.8 R LM OIS",["Fujifilm X"],"变焦"],["富士 Fujifilm","GF55mmF1.7 R WR",["Fujifilm G"],"定焦"],["富士 Fujifilm","XF56mmF1.2 R APD",["Fujifilm X"],"定焦"],["富士 Fujifilm","XF56mmF1.2 R",["Fujifilm X"],"定焦"],["富士 Fujifilm","XF56mmF1.2 R WR",["Fujifilm X"],"定焦"],["富士 Fujifilm","XF60mmF2.4 R Macro",["Fujifilm X"],"微距"],["富士 Fujifilm","GF63mmF2.8 R WR",["Fujifilm G"],"定焦"],["富士 Fujifilm","XF70-300mmF4-5.6 R LM OIS WR",["Fujifilm X"],"变焦"],["富士 Fujifilm","GF80mmF1.7 R WR",["Fujifilm G"],"定焦"],["富士 Fujifilm","XF 80mm F2.8 Macro",["Fujifilm X"],"微距"],["富士 Fujifilm","XF90mmF2 R LM WR",["Fujifilm X"],"定焦"],["富士 Fujifilm","XF100-400mmF4.5-5.6 R LM OIS WR",["Fujifilm X"],"变焦"],["富士 Fujifilm","GF 100-200mm F5.6",["Fujifilm G"],"变焦"],["富士 Fujifilm","GF110mmF2 R LM WR",["Fujifilm G"],"定焦"],["富士 Fujifilm","GF 120mm F4 Macro",["Fujifilm G"],"微距"],["富士 Fujifilm","GF 250mm F4",["Fujifilm G"],"定焦"],["富士 Fujifilm","GF 500mm F5.6",["Fujifilm G"],"定焦"],["徕卡 Leica","Summicron-TL 1:2/23 Asph.",["Leica L"],"定焦"],["徕卡 Leica","Summilux-TL 1:1.4/35 Asph.",["Leica L"],"定焦"],["徕卡 Leica","Elmarit-TL 1:2.8/18 Asph.",["Leica L"],"定焦"],["徕卡 Leica","Vario-Elmarit-SL 1:2.8/24-70 Asph.",["Leica L"],"定焦"],["徕卡 Leica","APO-Summicron-SL 1:2/50 Asph.",["Leica L"],"定焦"],["徕卡 Leica","APO-Summicron-SL 1:2/35 Asph.",["Leica L"],"定焦"],["徕卡 Leica","Vario-Elmarit-SL 1:2.8-4/24-90 ASPH.",["Leica L"],"定焦"],["徕卡 Leica","Elmarit-M 1:2.8/28 Asph.",["Leica M"],"定焦"],["徕卡 Leica","Elmarit-M 1:2.8/90",["Leica M"],"定焦"],["徕卡 Leica","Summicron-M 1:2/50",["Leica M"],"定焦"],["徕卡 Leica","Summicron-M 1:2/28 Asph.",["Leica M"],"定焦"],["徕卡 Leica","Summicron-M 1:2/35 Asph.",["Leica M"],"定焦"],["徕卡 Leica","APO-Summicron-M 1:2/75 Asph.",["Leica M"],"定焦"],["徕卡 Leica","Vario-Elmarit-SL 24-70mm F2.8",["Leica L"],"变焦"],["徕卡 Leica","Vario-Elmarit-SL 24-90mm F2.8-4",["Leica L"],"变焦"],["徕卡 Leica","Summicron-M 28mm F2",["Leica M"],"定焦"],["徕卡 Leica","Summicron-M 35mm F2",["Leica M"],"定焦"],["徕卡 Leica","Summilux-M 35mm F1.4",["Leica M"],"定焦"],["徕卡 Leica","APO-Summicron-SL 35mm F2",["Leica L"],"定焦"],["徕卡 Leica","Summicron-R 35mm F2",["Leica R"],"定焦"],["徕卡 Leica","Summicron-M 50mm F2",["Leica M"],"定焦"],["徕卡 Leica","Summilux-M 50mm F1.4",["Leica M"],"定焦"],["徕卡 Leica","Noctilux-M 50mm F0.95",["Leica M"],"定焦"],["徕卡 Leica","APO-Summicron-SL 50mm F2",["Leica L"],"定焦"],["徕卡 Leica","Summicron-R 50mm F2",["Leica R"],"定焦"],["徕卡 Leica","Summarit-M 75mm F2.4",["Leica M"],"定焦"],["徕卡 Leica","APO-Summicron-SL 75mm F2",["Leica L"],"定焦"],["徕卡 Leica","APO-Summicron-M 90mm F2",["Leica M"],"定焦"],["徕卡 Leica","Elmarit-R 90mm F2.8",["Leica R"],"定焦"],["哈苏 Hasselblad","XCD 20-35mm F3.2-4.5 E",["Hasselblad X"],"变焦"],["哈苏 Hasselblad","XCD 21mm F4",["Hasselblad X"],"定焦"],["哈苏 Hasselblad","HCD 24mm F4.8",["Hasselblad H"],"定焦"],["哈苏 Hasselblad","XCD 25mm F2.5 V",["Hasselblad X"],"定焦"],["哈苏 Hasselblad","XCD 28mm F4 P",["Hasselblad X"],"定焦"],["哈苏 Hasselblad","HCD 28mm F4",["Hasselblad H"],"定焦"],["哈苏 Hasselblad","CF F-Distagon 30mm F3.5",["Hasselblad V"],"定焦"],["哈苏 Hasselblad","XCD 30mm F3.5",["Hasselblad X"],"定焦"],["哈苏 Hasselblad","XPan 30mm F5.6",["XPan"],"定焦"],["哈苏 Hasselblad","XCD 35-75mm F3.5-4.5",["Hasselblad X"],"变焦"],["哈苏 Hasselblad","XCD 35-100mm F2.8-4 E",["Hasselblad X"],"变焦"],["哈苏 Hasselblad","HC 35mm F3.5",["Hasselblad H"],"定焦"],["哈苏 Hasselblad","HCD 35-90mm F4-5.6",["Hasselblad H"],"变焦"],["哈苏 Hasselblad","XCD 38mm F2.5 V",["Hasselblad X"],"定焦"],["哈苏 Hasselblad","CF Distagon 40mm F4 FLE",["Hasselblad V"],"定焦"],["哈苏 Hasselblad","XCD 45mm F3.5",["Hasselblad X"],"定焦"],["哈苏 Hasselblad","XCD 45mm F4 P",["Hasselblad X"],"定焦"],["哈苏 Hasselblad","XPan 45mm F4",["XPan"],"定焦"],["哈苏 Hasselblad","CF Distagon 50mm F4",["Hasselblad V"],"定焦"],["哈苏 Hasselblad","CF Distagon 50mm F4 FLE",["Hasselblad V"],"定焦"],["哈苏 Hasselblad","C Distagon 50mm F4",["Hasselblad V"],"定焦"],["哈苏 Hasselblad","HC 50mm F3.5 II",["Hasselblad H"],"定焦"],["哈苏 Hasselblad","HC 50-110mm F3.5-4.5",["Hasselblad H"],"变焦"],["哈苏 Hasselblad","XCD 55mm F2.5 V",["Hasselblad X"],"定焦"],["哈苏 Hasselblad","CF Distagon 60mm F3.5",["Hasselblad V"],"定焦"],["哈苏 Hasselblad","CB Distagon 60mm F3.5",["Hasselblad V"],"定焦"],["哈苏 Hasselblad","XCD 65mm F2.8",["Hasselblad X"],"定焦"],["哈苏 Hasselblad","XCD 75mm F3.4 P",["Hasselblad X"],"定焦"],["哈苏 Hasselblad","CF Planar 80mm F2.8",["Hasselblad V"],"定焦"],["哈苏 Hasselblad","CB Planar 80mm F2.8",["Hasselblad V"],"定焦"],["哈苏 Hasselblad","CFE Planar 80mm F2.8",["Hasselblad V"],"定焦"],["哈苏 Hasselblad","C Planar 80mm F2.8",["Hasselblad V"],"定焦"],["哈苏 Hasselblad","XCD 80mm F1.9",["Hasselblad X"],"定焦"],["哈苏 Hasselblad","HC 80mm F2.8",["Hasselblad H"],"定焦"],["哈苏 Hasselblad","XCD 90mm F3.2",["Hasselblad X"],"定焦"],["哈苏 Hasselblad","XCD 90mm F2.5 V",["Hasselblad X"],"定焦"],["哈苏 Hasselblad","XPan 90mm F4",["XPan"],"定焦"],["哈苏 Hasselblad","CF Planar 100mm F3.5",["Hasselblad V"],"定焦"],["哈苏 Hasselblad","CFi Planar 100mm F3.5",["Hasselblad V"],"定焦"],["哈苏 Hasselblad","HC 100mm F2.2",["Hasselblad H"],"定焦"],["哈苏 Hasselblad","CF Makro-Planar 120mm F4",["Hasselblad V"],"微距"],["哈苏 Hasselblad","CFi Makro-Planar 120mm F4",["Hasselblad V"],"微距"],["哈苏 Hasselblad","C S-Planar 120mm F5.6",["Hasselblad V"],"微距"],["哈苏 Hasselblad","XCD 120mm F3.5 Macro",["Hasselblad X"],"微距"],["哈苏 Hasselblad","HC Macro 120mm F4 II",["Hasselblad H"],"微距"],["哈苏 Hasselblad","XCD 135mm F2.8",["Hasselblad X"],"定焦"],["哈苏 Hasselblad","Schneider Variogon CF 140-280mm F5.6",["Hasselblad V"],"变焦"],["哈苏 Hasselblad","CF Sonnar 150mm F4",["Hasselblad V"],"定焦"],["哈苏 Hasselblad","CFi Sonnar 150mm F4",["Hasselblad V"],"定焦"],["哈苏 Hasselblad","C Sonnar 150mm F4",["Hasselblad V"],"定焦"],["哈苏 Hasselblad","HC 150mm F3.2 N",["Hasselblad H"],"定焦"],["哈苏 Hasselblad","CB Tessar 160mm F4.8",["Hasselblad V"],"定焦"],["哈苏 Hasselblad","CF Sonnar 180mm F4",["Hasselblad V"],"定焦"],["哈苏 Hasselblad","CFi Sonnar 180mm F4",["Hasselblad V"],"定焦"],["哈苏 Hasselblad","HC 210mm F4",["Hasselblad H"],"定焦"],["哈苏 Hasselblad","CF Sonnar 250mm F5.6",["Hasselblad V"],"定焦"],["哈苏 Hasselblad","CF Superachromat 250mm F5.6",["Hasselblad V"],"定焦"],["哈苏 Hasselblad","C Sonnar 250mm F5.6",["Hasselblad V"],"定焦"],["哈苏 Hasselblad","HC 300mm F4.5",["Hasselblad H"],"定焦"],["哈苏 Hasselblad","CF Tele-Tessar 350mm F5.6",["Hasselblad V"],"定焦"],["哈苏 Hasselblad","CF Tele-Apotessar 500mm F8",["Hasselblad V"],"定焦"],["蔡司 Zeiss","Carl Zeiss Jena 1Q Biotar 1:2 f=58mm T",["M42"],"定焦"],["蔡司 Zeiss","Carl Zeiss Planar T* 1.4/50 ZF.2",["Canon EF","Nikon F","Pentax K"],"定焦"],["蔡司 Zeiss","Carl Zeiss Distagon T* 2/35 ZF.2",["Canon EF","Nikon F","Pentax K"],"定焦"],["蔡司 Zeiss","Makro-Planar T* 2/100 ZF.2",["Canon EF","Nikon F","Pentax K"],"微距"],["蔡司 Zeiss","Carl Zeiss Jena Triotar-v2 135mm F4",["M42"],"定焦"],["蔡司 Zeiss","Carl Zeiss Distagon T* 2.8/21 ZF.2",["Canon EF","Nikon F","Pentax K"],"定焦"],["蔡司 Zeiss","Carl Zeiss Distagon T* 3.5/18 ZF.2",["Canon EF","Nikon F","Pentax K"],"定焦"],["蔡司 Zeiss","Touit 12mm F2.8",["Fujifilm X","Sony E"],"定焦"],["蔡司 Zeiss","Batis 18mm F2.8",["Sony E"],"定焦"],["蔡司 Zeiss","Distagon 18mm F4",["Sony E"],"定焦"],["蔡司 Zeiss","Carl Zeiss Jena Flektogon 20mm F4",["M42"],"定焦"],["蔡司 Zeiss","E 21mm F2.8",["Sony E"],"定焦"],["蔡司 Zeiss","E 25mm F2",["Sony E"],"定焦"],["蔡司 Zeiss","Batis 25mm F2",["Sony E"],"定焦"],["蔡司 Zeiss","Distagon T* 25mm F2.8 ZF.2",["Nikon F","Pentax K"],"定焦"],["蔡司 Zeiss","Distagon 28mm F2.8 MMJ",["Sony E"],"定焦"],["蔡司 Zeiss","Touit 32mm F1.8",["Fujifilm X","Sony E"],"定焦"],["蔡司 Zeiss","Carl Zeiss Jena Flektogon 35mm F2.4",["M42"],"定焦"],["蔡司 Zeiss","E 50mm F2",["Sony E"],"定焦"],["蔡司 Zeiss","Planar 50mm F1.7 AEJ",["Sony E"],"定焦"],["蔡司 Zeiss","Milvus 50mm F1.4",["Canon EF","Nikon F"],"定焦"],["蔡司 Zeiss","Touit 50mm F2.8 Macro",["Fujifilm X"],"微距"],["蔡司 Zeiss","Carl Zeiss Jena Tessar 50mm F2.8",["M42"],"定焦"],["蔡司 Zeiss","Carl Zeiss Jena Pancolar 50mm F1.8",["M42"],"定焦"],["蔡司 Zeiss","Planar T* 50mm F1.4",["Contax/Yashica"],"定焦"],["蔡司 Zeiss","Carl Zeiss Jena Biotar 58mm F2",["M42"],"定焦"],["蔡司 Zeiss","E 85mm F1.8",["Sony E"],"定焦"],["蔡司 Zeiss","Sonnar 85mm F2.8 AEJ",["Sony E"],"定焦"],["蔡司 Zeiss","Otus 85mm F1.4",["Canon EF","Nikon F"],"定焦"],["蔡司 Zeiss","Batis 85mm F1.8",["Sony E"],"定焦"],["蔡司 Zeiss","Sonnar T* 85mm F2.8",["Contax/Yashica"],"定焦"],["蔡司 Zeiss","Makro-Planar 100mm F2",["Canon EF","Nikon F"],"微距"],["蔡司 Zeiss","Carl Zeiss Jena Sonnar 135mm F3.5",["M42"],"定焦"],["蔡司 Zeiss","Carl Zeiss Sonnar T* 180mm F2.8 MMJ",["Contax/Yashica"],"定焦"],["宾得 Pentax","smc Pentax-M Macro 1:4 50mm",["Pentax K"],"微距"],["宾得 Pentax","smc Pentax-M Macro 1:4 100mm",["Pentax K"],"微距"],["宾得 Pentax","smc Pentax-DA Fish-Eye 10-17mm F3.5-4.5 ED IF",["Pentax K"],"变焦"],["宾得 Pentax","HD Pentax-DA* 11-18mm F2.8 ED DC AW",["Pentax K"],"变焦"],["宾得 Pentax","smc Pentax-DA 12-24mm F4 ED AL IF",["Pentax K"],"变焦"],["宾得 Pentax","smc PENTAX-DA 14mm F2.8 ED[IF]",["Pentax K"],"微距"],["宾得 Pentax","HD Pentax-D FA 15-30mm F2.8 ED SDM WR",["Pentax K"],"变焦"],["宾得 Pentax","smc Pentax-DA 15mm F4 ED AL Limited",["Pentax K"],"微距"],["宾得 Pentax","smc Pentax-DA 16-45mm F4 ED AL",["Pentax K"],"变焦"],["宾得 Pentax","HD Pentax-DA 16-85mm F3.5-5.6 ED DC WR",["Pentax K"],"变焦"],["宾得 Pentax","smc Pentax-DA* 16-50mm F2.8 ED AL IF SDM",["Pentax K"],"变焦"],["宾得 Pentax","HD Pentax DA* 16-50mm F2.8 ED PLM AW",["Pentax K"],"变焦"],["宾得 Pentax","smc Pentax-DA 17-70mm F4 AL [IF] SDM",["Pentax K"],"变焦"],["宾得 Pentax","smc Pentax-DA 18-55mm F3.5-5.6 AL",["Pentax K"],"变焦"],["宾得 Pentax","smc Pentax-DA 18-55mm F3.5-5.6 AL II L WR",["Pentax K"],"变焦"],["宾得 Pentax","smc Pentax-DA 18-135mm F3.5-5.6 ED AL IF DC WR",["Pentax K"],"变焦"],["宾得 Pentax","smc Pentax-DA 18-250mm F3.5-6.3 ED AL [IF]",["Pentax K"],"变焦"],["宾得 Pentax","smc Pentax-DA L 18-50mm F4-5.6 DC WR RE",["Pentax K"],"变焦"],["宾得 Pentax","HD Pentax-DA 18-50mm F4-5.6 DC WR RE",["Pentax K"],"变焦"],["宾得 Pentax","HD Pentax-DA 20-40mm F2.8-4 ED Limited DC WR",["Pentax K"],"变焦"],["宾得 Pentax","HD Pentax-DA 21mm F3.2 ED AL Limited",["Pentax K"],"定焦"],["宾得 Pentax","smc Pentax-DA 21mm F3.2 AL Limited",["Pentax K"],"微距"],["宾得 Pentax","HD Pentax-D FA 24-70mm F2.8 ED SDM WR",["Pentax K"],"变焦"],["宾得 Pentax","Pentax-F 28-80mm F3.5-4.5",["Pentax K"],"变焦"],["宾得 Pentax","HD Pentax-D FA 28-105mm F3.5-5.6 ED DC WR",["Pentax K"],"变焦"],["宾得 Pentax","smc Pentax-FA 28mm F2.8 AL",["Pentax K"],"微距"],["宾得 Pentax","smc Pentax-A 28mm 1:2.8",["Pentax K"],"微距"],["宾得 Pentax","smc Pentax-M 28mm 1:3.5",["Pentax K"],"微距"],["宾得 Pentax","smc Pentax-FA 28-70mm F4 AL",["Pentax K"],"变焦"],["宾得 Pentax","smc Pentax-F 28mm F2.8",["Pentax K"],"微距"],["宾得 Pentax","smc Pentax-M 28mm F2.8",["Pentax K"],"微距"],["宾得 Pentax","Super-Multi-Coated Takumar 28mm F3.5",["M42"],"定焦"],["宾得 Pentax","smc Pentax K 30mm F2.8",["Pentax K"],"微距"],["宾得 Pentax","smc Pentax-FA 31mm F1.8 AL Limited",["Pentax K"],"微距"],["宾得 Pentax","smc Pentax-DA 35mm F2.4 AL",["Pentax K"],"微距"],["宾得 Pentax","smc Pentax-M 35mm 1:2",["Pentax K"],"微距"],["宾得 Pentax","smc Pentax-DA 35mm F2.8 Macro Limited",["Pentax K"],"微距"],["宾得 Pentax","smc Pentax-F 35-80mm F4-5.6",["Pentax K"],"变焦"],["宾得 Pentax","smc Pentax-F ZOOM 35-70mm F3.5-4.5",["Pentax K"],"变焦"],["宾得 Pentax","smc Pentax-DA 40mm F2.8 Limited",["Pentax K"],"微距"],["宾得 Pentax","smc Pentax-DA 40mm F2.8 XS",["Pentax K"],"微距"],["宾得 Pentax","smc Pentax-FA 43mm F1.9 Limited",["Pentax K"],"微距"],["宾得 Pentax","FA 45-85mm F4.5",["Pentax 645"],"变焦"],["宾得 Pentax","smc Pentax-DA 50-200mm F4-5.6 DA ED",["Pentax K"],"变焦"],["宾得 Pentax","smc Pentax-M 50mm F1.7",["Pentax K"],"微距"],["宾得 Pentax","smc Pentax-M 50mm F2",["Pentax K"],"微距"],["宾得 Pentax","smc Pentax-DA* 50-135mm F2.8 ED IF SDM",["Pentax K"],"变焦"],["宾得 Pentax","smc Pentax-FA 50mm F1.4",["Pentax K"],"微距"],["宾得 Pentax","smc Pentax-A 50mm F1.7",["Pentax K"],"微距"],["宾得 Pentax","smc Pentax-DA 50mm F1.8",["Pentax K"],"微距"],["宾得 Pentax","smc Pentax-DA L 50-200mm F4-5.6 ED WR",["Pentax K"],"变焦"],["宾得 Pentax","Super-Takumar 50mm F1.4",["M42"],"定焦"],["宾得 Pentax","SMC Takumar 50mm F1.4",["M42","Sony E"],"微距"],["宾得 Pentax","smc Pentax-A 50mm F1.4",["Pentax K"],"微距"],["宾得 Pentax","smc Pentax-M 50mm F1.4",["Pentax K"],"微距"],["宾得 Pentax","smc Pentax-FA 50mm F1.7",["Pentax K"],"微距"],["宾得 Pentax","HD Pentax-DA 55-300mm F4-5.8 ED WR",["Pentax K"],"变焦"],["宾得 Pentax","smc Pentax-DA 55-300mm F4-5.8 ED",["Pentax K"],"变焦"],["宾得 Pentax","smc Pentax-DA L 55-300mm F4-5.8 ED",["Pentax K"],"变焦"],["宾得 Pentax","Super-Takumar 55mm F1.8",["M42"],"定焦"],["宾得 Pentax","HD Pentax-DA 55-300mm F4.5-6.3 ED PLM WR RE",["Pentax K"],"变焦"],["宾得 Pentax","smc Pentax-DA* 55mm F1.4 SDM",["Pentax K"],"微距"],["宾得 Pentax","SMC 55mm F4",["Pentax 67"],"微距"],["宾得 Pentax","D FA 55mm F2.8",["Pentax 645"],"定焦"],["宾得 Pentax","smc Pentax DA* 60-250mm F4 [IF] SDM",["Pentax K"],"变焦"],["宾得 Pentax","HD Pentax-D FA* 70-200mm F2.8 ED DC AW",["Pentax K"],"变焦"],["宾得 Pentax","HD Pentax-DA 70mm F2.4 Limited",["Pentax K"],"定焦"],["宾得 Pentax","smc Pentax-DA 70mm F2.4 Limited",["Pentax K"],"微距"],["宾得 Pentax","smc Pentax-M 75-150mm F4",["Pentax K"],"变焦"],["宾得 Pentax","FA 75mm F2.8",["Pentax 645"],"定焦"],["宾得 Pentax","smc Pentax-FA 77mm F1.8 Limited",["Pentax K"],"微距"],["宾得 Pentax","smc Pentax-M 80-200mm F4.5",["Pentax K"],"变焦"],["宾得 Pentax","FA 80-160mm F4.5",["Pentax 645"],"变焦"],["宾得 Pentax","SMC 90mm F2.8",["Pentax 67"],"微距"],["宾得 Pentax","smc Pentax-D FA Macro 100mm F2.8 WR",["Pentax K"],"微距"],["宾得 Pentax","SMC 105mm F2.4",["Pentax 67"],"微距"],["宾得 Pentax","FA Macro 120mm F4",["Pentax 645"],"微距"],["宾得 Pentax","Takumar 135mm F2.5 Bayonet",["Pentax K"],"定焦"],["宾得 Pentax","smc Pentax Takumar 135mm F2.5 (V2/43812)",["M42"],"微距"],["宾得 Pentax","smc Pentax-M 135mm F3.5",["Pentax K"],"微距"],["宾得 Pentax","smc Pentax-M 150mm F3.5",["Pentax K"],"微距"],["宾得 Pentax","HD Pentax-D FA 150-450mm F4.5-5.6 ED DC AW",["Pentax K"],"变焦"],["宾得 Pentax","SMC 165mm F2.8",["Pentax 67"],"微距"],["宾得 Pentax","smc Pentax-M 200mm F4",["Pentax K"],"微距"],["宾得 Pentax","SMC 200mm F4",["Pentax 67"],"微距"],["宾得 Pentax","Super-Multi-Coated Takumar 400mm F5.6",["M42"],"定焦"],["玛米亚 Mamiya","35mm F3.5",["Mamiya 645"],"定焦"],["玛米亚 Mamiya","N 43mm F4.5",["Mamiya 7"],"定焦"],["玛米亚 Mamiya","Sekor Z 50mm F4.5",["RZ67"],"定焦"],["玛米亚 Mamiya","Sekor C 50mm F4.5",["RB67"],"定焦"],["玛米亚 Mamiya","N 50mm F4.5",["Mamiya 7"],"定焦"],["玛米亚 Mamiya","G 50mm F4",["Mamiya 6"],"定焦"],["玛米亚 Mamiya","55-110mm F4.5",["Mamiya 645"],"变焦"],["玛米亚 Mamiya","Mamiya/Sekor SX 55mm F1.8",["M42"],"定焦"],["玛米亚 Mamiya","Sekor Z 65mm F4",["RZ67"],"定焦"],["玛米亚 Mamiya","N 65mm F4",["Mamiya 7"],"定焦"],["玛米亚 Mamiya","G 75mm F3.5",["Mamiya 6"],"定焦"],["玛米亚 Mamiya","Sekor C 80mm F2.8",["Mamiya 645"],"定焦"],["玛米亚 Mamiya","N 80mm F4",["Mamiya 7"],"定焦"],["玛米亚 Mamiya","Sekor C 80mm F1.9",["Mamiya 645"],"定焦"],["玛米亚 Mamiya","Sekor Z 90mm F3.5",["RZ67"],"定焦"],["玛米亚 Mamiya","Sekor C 90mm F3.8",["RB67"],"定焦"],["玛米亚 Mamiya","Sekor Z 110mm F2.8",["RZ67"],"定焦"],["玛米亚 Mamiya","120mm F32.0-4.0",["Mamiya 645"],"定焦"],["玛米亚 Mamiya","Sekor C 127mm F3.8",["RB67"],"定焦"],["玛米亚 Mamiya","Sekor Z Macro 140mm F4.5",["RZ67"],"微距"],["玛米亚 Mamiya","150mm F32.0-3.5",["Mamiya 645"],"定焦"],["玛米亚 Mamiya","N 150mm F4.5",["Mamiya 7"],"定焦"],["玛米亚 Mamiya","G 150mm F4.5",["Mamiya 6"],"定焦"],["玛米亚 Mamiya","Sekor Z 180mm F4.5",["RZ67"],"定焦"],["玛米亚 Mamiya","Sekor C 180mm F4.5",["RB67"],"定焦"],["玛米亚 Mamiya","N 210mm F8",["Mamiya 7"],"定焦"],["松下 Panasonic","Lumix G Vario 7-14mm F4.0 Asph.",["M4/3"],"变焦"],["松下 Panasonic","LEICA DG 8-18mm F2.8-4.0",["M4/3"],"变焦"],["松下 Panasonic","LEICA DG SUMMILUX 9mm F1.7",["M4/3"],"定焦"],["松下 Panasonic","LEICA DG 10-25mm F1.7",["M4/3"],"变焦"],["松下 Panasonic","Lumix G Vario 12-60mm F3.5-5.6 Asph. Power OIS",["M4/3"],"变焦"],["松下 Panasonic","Lumix G X Vario 12-35mm F2.8 Asph. Power OIS",["M4/3"],"变焦"],["松下 Panasonic","Lumix G X Vario 12-35mm F2.8 II Asph. Power OIS",["M4/3"],"变焦"],["松下 Panasonic","Lumix G Vario 12-32mm F3.5-5.6 Asph. Mega OIS",["M4/3"],"变焦"],["松下 Panasonic","LEICA DG 12-60mm F2.8-4.0",["M4/3"],"变焦"],["松下 Panasonic","Lumix G 14mm F2.5 Asph.",["M4/3"],"定焦"],["松下 Panasonic","Lumix G X Vario PZ 14-42mm F3.5-5.6 Asph. Power OIS",["M4/3"],"变焦"],["松下 Panasonic","Lumix G Vario 14-42mm F3.5-5.6 II Asph. Mega OIS",["M4/3"],"变焦"],["松下 Panasonic","Lumix G Vario 14-45mm F3.5-5.6 Asph. Mega OIS",["M4/3"],"变焦"],["松下 Panasonic","Lumix G Vario HD 14-140mm F4.0-5.8 Asph. Mega OIS",["M4/3"],"变焦"],["松下 Panasonic","Lumix G 14mm F2.5 II",["M4/3"],"定焦"],["松下 Panasonic","Lumix G Vario 14-140mm F3.5-5.6",["M4/3"],"变焦"],["松下 Panasonic","Lumix G Vario 14-140mm F3.5-5.6 II",["M4/3"],"变焦"],["松下 Panasonic","Leica D Vario-Elmar 14-150mm F3.5-5.6 Asph. OIS",["4/3"],"变焦"],["松下 Panasonic","Lumix S 14-28mm F4-5.6",["Leica L"],"变焦"],["松下 Panasonic","Leica DG Summilux 15mm F1.7 Asph.",["M4/3"],"定焦"],["松下 Panasonic","Lumix S 16-35mm F4",["Leica L"],"变焦"],["松下 Panasonic","LUMIX S 18-40mm F4.5-6.3",["Leica L"],"变焦"],["松下 Panasonic","Lumix G 20mm F1.7 Asph.",["M4/3"],"定焦"],["松下 Panasonic","Lumix G 20mm F1.7 II Asph.",["M4/3"],"定焦"],["松下 Panasonic","Lumix S 20-60mm F3.5-5.6",["Leica L"],"变焦"],["松下 Panasonic","Lumix S 24mm F1.8",["Leica L"],"定焦"],["松下 Panasonic","LUMIX S 24-60mm F2.8",["Leica L"],"变焦"],["松下 Panasonic","LUMIX S 24-105mm F4",["Leica L"],"变焦"],["松下 Panasonic","Lumix S Pro 24-70mm F2.8",["Leica L"],"变焦"],["松下 Panasonic","Leica DG Summilux 25mm F1.4 Asph.",["M4/3"],"定焦"],["松下 Panasonic","Leica DG Summilux 25mm F1.4 II",["M4/3"],"定焦"],["松下 Panasonic","Lumix G 25mm F1.7 Asph.",["M4/3"],"定焦"],["松下 Panasonic","Leica D Summilux 25mm F1.4 Asph.",["M4/3"],"定焦"],["松下 Panasonic","LUMIX S 28-200mm F4-7.1",["Leica L"],"变焦"],["松下 Panasonic","Lumix G Macro 30mm F2.8",["M4/3"],"微距"],["松下 Panasonic","LUMIX G VARIO 35-100mm F2.8",["M4/3"],"变焦"],["松下 Panasonic","LUMIX G VARIO 35-100mm F2.8II",["M4/3"],"变焦"],["松下 Panasonic","Lumix G Vario 35-100mm F4.0-5.6 Asph. Mega OIS",["M4/3"],"变焦"],["松下 Panasonic","Lumix S 35mm F1.8",["Leica L"],"定焦"],["松下 Panasonic","Lumix S 40mm F2",["Leica L"],"定焦"],["松下 Panasonic","LEICA DG NOCTICRON 42.5mm F1.2",["M4/3"],"定焦"],["松下 Panasonic","Lumix G 42.5mm F1.7",["M4/3"],"定焦"],["松下 Panasonic","Lumix G Vario 45-200mm F4.0-5.6 Mega OIS",["M4/3"],"变焦"],["松下 Panasonic","Lumix G Vario 45-200mm F4.0-5.6 II",["M4/3"],"变焦"],["松下 Panasonic","Lumix G Vario 45-150mm F4.0-5.6 Asph. Mega OIS",["M4/3"],"变焦"],["松下 Panasonic","Leica DG Macro-Elmarit 45mm F2.8",["M4/3"],"微距"],["松下 Panasonic","Lumix G X Vario PZ 45-175mm F4.0-5.6 Asph. Power OIS",["M4/3"],"变焦"],["松下 Panasonic","LUMIX S 50mm F1.8",["Leica L"],"定焦"],["松下 Panasonic","LEICA DG 50-200mm F2.8-4.0",["M4/3"],"变焦"],["松下 Panasonic","Lumix S 50mm F1.4",["Leica L"],"定焦"],["松下 Panasonic","Lumix S 70-300mm F4.5-5.6",["Leica L"],"变焦"],["松下 Panasonic","Lumix S 85mm F1.8",["Leica L"],"定焦"],["松下 Panasonic","Lumix G Vario 100-300mm F4.0-5.6 Mega OIS",["M4/3"],"变焦"],["松下 Panasonic","LUMIX G VARIO 100-300mm F4.0-5.6II",["M4/3"],"变焦"],["松下 Panasonic","LEICA DG 100-400mm F4.0-6.3",["M4/3"],"变焦"],["松下 Panasonic","LUMIX S 100mm F2.8 MACRO",["Leica L"],"微距"],["奥林巴斯 Olympus","M.Zuiko Digital ED 7-14mm F2.8 Pro",["M4/3"],"变焦"],["奥林巴斯 Olympus","Zuiko Digital ED 7-14mm F4.0",["4/3"],"变焦"],["奥林巴斯 Olympus","M.Zuiko Digital ED 8mm F1.8 Fisheye Pro",["M4/3"],"定焦"],["奥林巴斯 Olympus","M.8-25mm F4.0",["M4/3"],"变焦"],["奥林巴斯 Olympus","M.Zuiko Digital ED 9-18mm F4.0-5.6",["M4/3"],"变焦"],["奥林巴斯 Olympus","9mm Body Cap Lens Fisheye",["M4/3"],"定焦"],["奥林巴斯 Olympus","Zuiko Digital ED 9-18mm F4.0-5.6",["4/3"],"变焦"],["奥林巴斯 Olympus","Zuiko Digital 11-22mm F2.8-3.5",["4/3"],"变焦"],["奥林巴斯 Olympus","M.Zuiko Digital ED 12mm F2.0",["M4/3"],"定焦"],["奥林巴斯 Olympus","M.Zuiko Digital ED 12-50mm F3.5-6.3 EZ",["M4/3"],"变焦"],["奥林巴斯 Olympus","M.Zuiko Digital ED 12-40mm F2.8 Pro",["M4/3"],"变焦"],["奥林巴斯 Olympus","M.Zuiko Digital ED 12-100mm F4.0 IS Pro",["M4/3"],"变焦"],["奥林巴斯 Olympus","M.12-200mm F3.5-6.3",["M4/3"],"变焦"],["奥林巴斯 Olympus","OM 12-45mm F4.0",["M4/3"],"变焦"],["奥林巴斯 Olympus","Zuiko Digital ED 12-60mm F2.8-4.0 SWD",["4/3"],"变焦"],["奥林巴斯 Olympus","M.Zuiko Digital ED 14-42mm F3.5-5.6",["M4/3"],"变焦"],["奥林巴斯 Olympus","M.Zuiko Digital ED 14-42mm F3.5-5.6 L",["M4/3"],"变焦"],["奥林巴斯 Olympus","M.Zuiko Digital 14-42mm F3.5-5.6 II",["M4/3"],"变焦"],["奥林巴斯 Olympus","M.Zuiko Digital ED 14-42mm F3.5-5.6 II R",["M4/3"],"变焦"],["奥林巴斯 Olympus","M.Zuiko Digital ED 14-150mm F4.0-5.6",["M4/3"],"变焦"],["奥林巴斯 Olympus","M.Zuiko Digital ED 14-150mm F4.0-5.6 II",["M4/3"],"变焦"],["奥林巴斯 Olympus","M.Zuiko Digital ED 14-42mm F3.5-5.6 EZ",["M4/3"],"变焦"],["奥林巴斯 Olympus","Zuiko Digital ED 14-42mm F3.5-5.6",["4/3"],"变焦"],["奥林巴斯 Olympus","Zuiko Digital 14-45mm F3.5-5.6",["4/3"],"变焦"],["奥林巴斯 Olympus","Zuiko Digital 14-54mm F2.8-3.5",["4/3"],"变焦"],["奥林巴斯 Olympus","Zuiko Digital ED 14-35mm F2.0 SWD",["4/3"],"变焦"],["奥林巴斯 Olympus","M.Zuiko Digital 17mm F2.8 Pancake",["M4/3"],"定焦"],["奥林巴斯 Olympus","M.Zuiko Digital ED 17mm F1.2 Pro",["M4/3"],"定焦"],["奥林巴斯 Olympus","M.Zuiko Digital 17mm F1.8",["M4/3"],"定焦"],["奥林巴斯 Olympus","OM 17mm F1.8 II",["M4/3"],"定焦"],["奥林巴斯 Olympus","M.Zuiko Digital ED 25mm F1.2 Pro",["M4/3"],"定焦"],["奥林巴斯 Olympus","M.Zuiko Digital 25mm F1.8",["M4/3"],"定焦"],["奥林巴斯 Olympus","Zuiko Digital 25mm F2.8",["4/3"],"定焦"],["奥林巴斯 Olympus","Zuiko 28mm F2.8",["Olympus OM"],"定焦"],["奥林巴斯 Olympus","M.30mm F3.5 Macro",["M4/3"],"微距"],["奥林巴斯 Olympus","Zuiko Digital 35mm F3.5 Macro",["4/3"],"微距"],["奥林巴斯 Olympus","Zuiko Digital Pro ED 35-100mm F2.0",["4/3"],"变焦"],["奥林巴斯 Olympus","M.Zuiko Digital ED 40-150mm F4.0-5.6 R",["M4/3"],"变焦"],["奥林巴斯 Olympus","M.40-150mm F2.8",["M4/3"],"变焦"],["奥林巴斯 Olympus","Zuiko Digital 40-150mm F3.5-4.5",["4/3"],"变焦"],["奥林巴斯 Olympus","Zuiko Digital ED 40-150mm F4.0-5.6",["4/3"],"变焦"],["奥林巴斯 Olympus","M.Zuiko Digital ED 45mm F1.2 Pro",["M4/3"],"定焦"],["奥林巴斯 Olympus","M.Zuiko Digital 45mm F1.8",["M4/3"],"定焦"],["奥林巴斯 Olympus","Zuiko Digital ED 50-200mm F2.8-3.5",["4/3"],"变焦"],["奥林巴斯 Olympus","Zuiko Digital ED 50-200mm F2.8-3.5 SWD",["4/3"],"变焦"],["奥林巴斯 Olympus","Zuiko Digital ED 50mm F2.0 Macro",["4/3"],"微距"],["奥林巴斯 Olympus","Zuiko 50mm F1.8",["Olympus OM"],"定焦"],["奥林巴斯 Olympus","OM-System Zuiko Auto-S 50 mm F1.8 (Vers. S/N 5хххххх)",["Olympus OM"],"定焦"],["奥林巴斯 Olympus","Zuiko 50mm F1.4",["Olympus OM"],"定焦"],["奥林巴斯 Olympus","M.Zuiko Digital ED 60mm F2.8 Macro",["M4/3"],"微距"],["奥林巴斯 Olympus","Zuiko Digital 70-300mm F4.0-5.6",["4/3"],"变焦"],["奥林巴斯 Olympus","M.Zuiko Digital ED 75mm F1.8",["M4/3"],"定焦"],["奥林巴斯 Olympus","M.Zuiko Digital ED 75-300mm F4.8-6.7 II",["M4/3"],"变焦"],["唯卓仕 Viltrox","AF 9mm F2.8",["Fujifilm X","Nikon Z","Sony E"],"定焦"],["唯卓仕 Viltrox","AF 13mm F1.4",["Fujifilm X","Nikon Z","Sony E"],"定焦"],["唯卓仕 Viltrox","AF 14mm F4.0",["Nikon Z","Sony E"],"定焦"],["唯卓仕 Viltrox","15mm F1.7",["Fujifilm X","Nikon Z","Sony E"],"定焦"],["唯卓仕 Viltrox","16mm F1.8",["Leica L","Nikon Z","Sony E"],"定焦"],["唯卓仕 Viltrox","PFU RBMH 20mm F1.8 ASPH",["Nikon Z","Sony E"],"定焦"],["唯卓仕 Viltrox","AF 20mm F2.8",["Nikon Z","Sony E"],"定焦"],["唯卓仕 Viltrox","23mmF1.4XM",["Fujifilm X","Leica L","Nikon Z"],"定焦"],["唯卓仕 Viltrox","23mm F1.4",["Sony E"],"定焦"],["唯卓仕 Viltrox","AF 24mm F1.8",["Nikon Z","Sony E"],"定焦"],["唯卓仕 Viltrox","25mm F1.7",["Fujifilm X","Nikon Z","Sony E"],"定焦"],["唯卓仕 Viltrox","AF 27mm F1.2",["Fujifilm X","Nikon Z","Sony E"],"定焦"],["唯卓仕 Viltrox","AF 33mm F1.4",["Canon EF","Fujifilm X","Nikon Z","Sony E"],"定焦"],["唯卓仕 Viltrox","AF 35mm F1.8",["Nikon Z","Sony E"],"定焦"],["唯卓仕 Viltrox","35mm F1.7",["Fujifilm X","Nikon Z","Sony E"],"定焦"],["唯卓仕 Viltrox","AF 50mm F1.8",["Nikon Z","Sony E"],"定焦"],["唯卓仕 Viltrox","AF 56/1.4",["Canon EF","Fujifilm X","Nikon Z","Sony E"],"定焦"],["唯卓仕 Viltrox","AF 56mm F1.2",["Fujifilm X","Nikon Z","Sony E"],"定焦"],["唯卓仕 Viltrox","AF 56mm F1.7",["Fujifilm X","Nikon Z","Sony E"],"定焦"],["唯卓仕 Viltrox","AF 75mm F1.2 Pro",["Fujifilm X","Nikon Z","Sony E"],"定焦"],["唯卓仕 Viltrox","AF 85mm F1.8",["Nikon Z"],"定焦"],["唯卓仕 Viltrox","AF 85mm F1.8 II",["Fujifilm X","Sony E"],"定焦"],["福伦达 Voigtlander","Heliar-Hyper Wide 10mm F5.6",["Sony E"],"定焦"],["福伦达 Voigtlander","Super Wide-Heliar 15mm F4.5 III",["Sony E"],"定焦"],["福伦达 Voigtlander","Color Skopar 20mm F3.5 SLII Aspherical",["Canon EF","Nikon F","Pentax K"],"定焦"],["福伦达 Voigtlander","Nokton 25mm F0.95 II",["M4/3"],"定焦"],["福伦达 Voigtlander","Nokton 28mm F1.5 Aspherical",["Leica M","Nikon Z","Sony E"],"定焦"],["福伦达 Voigtlander","35mm F2",["Nikon Z"],"定焦"],["福伦达 Voigtlander","Nokton 35mm F1.4",["Leica M"],"定焦"],["福伦达 Voigtlander","Ultron 40mm F2 SLII Aspherical",["Nikon F"],"定焦"],["福伦达 Voigtlander","Nokton 40mm F1.2",["Leica M"],"定焦"],["福伦达 Voigtlander","APO-Lanthar 50mm F2 Aspherical",["Nikon Z","Sony E"],"定焦"],["福伦达 Voigtlander","Color-Ultron 50mm F1.8",["M42"],"定焦"],["福伦达 Voigtlander","Nokton 50mm F1.2",["Leica M"],"定焦"],["福伦达 Voigtlander","Nokton 58mm F1.4 SLII",["Nikon F","Pentax K"],"定焦"],["三阳 Samyang","7.5mm F3.5 UMC Fish-eye MFT",["M4/3"],"微距"],["三阳 Samyang","8mm F2.8 UMC Fish-eye",["Fujifilm X","Samsung NX","Sony E"],"微距"],["三阳 Samyang","8mm F3.5 Fish-Eye CS",["4/3","Canon EF","Fujifilm X","M4/3","Nikon F","Pentax K","Samsung NX","Sony A","Sony E"],"定焦"],["三阳 Samyang","XP 10mm F3.5",["Canon EF"],"定焦"],["三阳 Samyang","10mm F2.8 ED AS NCS CS",["Canon EF","Canon EF-M","Fujifilm X","M4/3","Nikon F","Pentax K","Samsung NX","Sony A","Sony E"],"定焦"],["三阳 Samyang","12mm F2.0 NCS CS",["Canon EF-M","Fujifilm X","M4/3","Samsung NX","Sony E"],"定焦"],["三阳 Samyang","AF 12mm F2.0",["Fujifilm X","Sony E"],"定焦"],["三阳 Samyang","12mm F3.1 VDSLR ED AS NCS Fish-eye",["Nikon F"],"定焦"],["三阳 Samyang","12mm F2.8 Fish-Eye ED AS NCS",["Canon EF","Nikon F","Sony E"],"定焦"],["三阳 Samyang","AF 14mm F2.8",["Canon EF","Nikon F","Sony E"],"定焦"],["三阳 Samyang","14mm F2.8 AE ED AS IF UMC",["4/3","Canon EF","Canon EF-M","Fujifilm X","M4/3","Nikon F","Pentax K","Samsung NX","Sony A","Sony E"],"定焦"],["三阳 Samyang","16mm F2.0 ED AS UMC CS",["Canon EF","Canon EF-M","Fujifilm X","M4/3","Nikon F","Pentax K","Samsung NX","Sony A"],"微距"],["三阳 Samyang","AF 18mm F2.8",["Sony E"],"定焦"],["三阳 Samyang","20mm F1.8 ED AS UMC",["Canon EF","Canon EF-M","Fujifilm X","M4/3","Nikon F","Pentax K","Samsung NX","Sony A","Sony E"],"定焦"],["三阳 Samyang","AF 24mm F2.8",["Sony E"],"定焦"],["三阳 Samyang","AF 24mm F1.8",["Sony E"],"定焦"],["三阳 Samyang","24mm F1.4 ED AS IF UMC",["Canon EF","Fujifilm X","M4/3","Nikon F","Pentax K","Samsung NX","Sony A","Sony E"],"定焦"],["三阳 Samyang","T-S 24mm F3.5 ED AS UMC",["Canon EF","Nikon F","Pentax K","Sony A","Sony E"],"定焦"],["三阳 Samyang","AF 35mm F2.8",["Sony E"],"定焦"],["三阳 Samyang","AF 35mm F1.8",["Sony E"],"定焦"],["三阳 Samyang","35mm F1.4 AS UMC",["Canon EF","Nikon F"],"定焦"],["三阳 Samyang","35mm T1.5 Cine Lens",["Canon EF"],"定焦"],["三阳 Samyang","AF 45mm F1.8",["Sony E"],"定焦"],["三阳 Samyang","50mm F1.4 AS UMC",["Sony E"],"定焦"],["三阳 Samyang","AF 75mm F1.8",["Sony E"],"定焦"],["三阳 Samyang","AF 85mm F1.4",["Sony E"],"定焦"],["三阳 Samyang","85mm F1.4 IF UMC Aspherical",["4/3","Canon EF","Canon EF-M","Fujifilm X","M4/3","Nikon F","Pentax K","Samsung NX","Sony A","Sony E"],"微距"],["三阳 Samyang","135mm F2 ED UMC",["Canon EF","Fujifilm X","M4/3","Nikon F","Pentax K","Samsung NX","Sony A","Sony E"],"定焦"],["图丽 Tokina","11-16mm F2.8 AT-X 116 AF Pro DX",["Canon EF","Nikon F","Sony A"],"变焦"],["图丽 Tokina","ATX-i 11-20mm F2.8 CF",["Canon EF","Nikon F"],"变焦"],["图丽 Tokina","AF 11-20mm F2.8 AT-X Pro DX",["Canon EF","Nikon F"],"变焦"],["图丽 Tokina","AT-X 11-20 F2.8 PRO DX Aspherical 11-20mm F2.8",["Canon EF","Nikon F"],"变焦"],["图丽 Tokina","atx-i 11-16mm F2.8 CF",["Canon EF","Nikon F"],"变焦"],["图丽 Tokina","12-24mm F4 AT-X 124 AF Pro DX",["Canon EF","Nikon F"],"变焦"],["图丽 Tokina","AF 12-28mm F4 AT-X Pro DX",["Canon EF","Nikon F"],"变焦"],["图丽 Tokina","AT-X 14-20 F2 PRO DX",["Canon EF","Nikon F"],"定焦"],["图丽 Tokina","AF 16-28mm F2.8 AT-X Pro SD FX",["Canon EF","Nikon F"],"变焦"],["图丽 Tokina","17mm F3.5 AT-X 17 AF Pro",["Canon EF","Nikon F"],"定焦"],["图丽 Tokina","17mm F3.5 RMC II",["Nikon F"],"微距"],["图丽 Tokina","19-35mm F3.5-4.5 AF 193",["Canon EF","Nikon F"],"变焦"],["图丽 Tokina","E 20mm F2",["Sony E"],"定焦"],["图丽 Tokina","20-35mm F3.5-4.5 AF-235 II",["Canon EF","Nikon F","Pentax K","Sony A"],"变焦"],["图丽 Tokina","AT-X 24-70mm F2.8 PRO FX",["Canon EF","Nikon F"],"变焦"],["图丽 Tokina","28-70mm F2.8 AT-X 287 Pro SV",["Canon EF","Nikon F","Pentax K"],"变焦"],["图丽 Tokina","AF 28-80mm F2.8 AT-X 280 Pro",["Canon EF","Nikon F","Pentax K","Sony A"],"变焦"],["图丽 Tokina","RMC Tokina 28mm F2.8",["4/3","M42"],"微距"],["图丽 Tokina","AT-X M35 PRO DX (AF 35mm F2.8 Macro)",["Canon EF","Nikon F"],"微距"],["图丽 Tokina","80-200mm F4.5-5.6 SZ-X",["Canon EF","Nikon F","Pentax K"],"变焦"],["图丽 Tokina","AF 80-200mm F2.8 AT-X 828 Pro",["Canon EF","Nikon F","Pentax K","Sony A"],"变焦"],["图丽 Tokina","AT-X AF SD 80-400mm F4.5-5.6",["Canon EF","Nikon F","Pentax K","Sony A"],"变焦"],["图丽 Tokina","AT-X M100 100mm F2.8 Pro D Macro AF",["Nikon F"],"微距"],["图丽 Tokina","AF 100mm F2.8 AT-X Pro D M100 Macro",["Canon EF","Nikon F"],"微距"],["图丽 Tokina","AT-X 116 PRO DX II (AF 11-16mm F2.8)",["Canon EF","Nikon F","Sony A"],"变焦"],["图丽 Tokina","TELE-AUTO 135mm F2.8",["4/3","M42","Minolta MD"],"定焦"],["图丽 Tokina","500mm F8 RMC Mirror Lens",["Canon FD","Nikon F","Olympus OM","Pentax K"],"微距"],["美能达 Minolta","AF 17-35mm F2.8-4 (D)",["Sony A"],"变焦"],["美能达 Minolta","KM 20mm F2.8",["Sony A"],"定焦"],["美能达 Minolta","KM 24-105mm F3.5-4.5 AF D",["Sony A"],"变焦"],["美能达 Minolta","Minolta/Sony AF 24-105mm F3.5-4.5 (D)",["Sony A"],"变焦"],["美能达 Minolta","MD 24mm F2.8",["Minolta MD"],"定焦"],["美能达 Minolta","KM 28-100mm F3.5-5.6 AF D",["Sony A"],"变焦"],["美能达 Minolta","AF 28-75mm F2.8 (D)",["Sony A"],"变焦"],["美能达 Minolta","MD 28mm F2.8",["Minolta MD"],"定焦"],["美能达 Minolta","AF 35-105mm F3.5-4.5",["Sony A"],"变焦"],["美能达 Minolta","MD 35mm 1/2.8",["Minolta MD"],"定焦"],["美能达 Minolta","AF 35-70mm F4",["Sony A"],"变焦"],["美能达 Minolta","MD 45mm F2",["Minolta MD"],"定焦"],["美能达 Minolta","MD Rokkor 50mm 1:1.4",["Minolta MD"],"定焦"],["美能达 Minolta","AF 50mm F2.8 Macro",["Sony A"],"微距"],["美能达 Minolta","AF 50mm F1.4",["Sony A"],"定焦"],["美能达 Minolta","AF 50mm F1.4 [New]",["Sony A"],"定焦"],["美能达 Minolta","AF 50mm F1.7",["Sony A"],"定焦"],["美能达 Minolta","MD 50mm F1.4",["Minolta MD"],"定焦"],["美能达 Minolta","AF 70-210mm F4 Macro",["Sony A"],"变焦"],["美能达 Minolta","KM 80-200mm F2.8",["Sony A"],"变焦"],["美能达 Minolta","AF 85mm F1.4G (D)",["Sony A"],"定焦"],["美能达 Minolta","AF 100-300mm F4.5-5.6 APO (D)",["Sony A"],"变焦"],["美能达 Minolta","AF 135mm F2.8",["Sony A"],"定焦"],["美能达 Minolta","MD 135mm F2.8",["Minolta MD"],"定焦"],["三星 Samsung","NX 10mm F3.5 Fisheye",["Samsung NX"],"定焦"],["三星 Samsung","NX 16mm F2.4 Pancake",["Samsung NX"],"定焦"],["三星 Samsung","NX 16-50mm F3.5-5.6 PZ ED OIS",["Samsung NX"],"变焦"],["三星 Samsung","NX 16-50mm F2-2.8 S",["Samsung NX"],"变焦"],["三星 Samsung","NX 18-55mm F3.5-5.6 OIS",["Samsung NX"],"变焦"],["三星 Samsung","NX 20-50mm F3.5-5.6 ED",["Samsung NX"],"变焦"],["三星 Samsung","NX 20mm F2.8 Pancake",["Samsung NX"],"定焦"],["三星 Samsung","NX 30mm F2 Pancake",["Samsung NX"],"定焦"],["三星 Samsung","NX 45mm F1.8 2D/3D",["Samsung NX"],"定焦"],["三星 Samsung","NX 50-200mm F4-5.6",["Samsung NX"],"变焦"],["三星 Samsung","NX 50-150mm F2.8 S",["Samsung NX"],"变焦"],["老蛙 Laowa","7.5mm F2.0",["M4/3"],"定焦"],["老蛙 Laowa","9mm F2.8 Zero-D",["Canon EF-M","Fujifilm X","Leica L","M4/3","Nikon Z","Sony E"],"定焦"],["老蛙 Laowa","9mm F5.6 FF RL",["Leica L","Nikon Z","Sony E"],"定焦"],["老蛙 Laowa","C&D-Dreamer MFT 10mm F2.0",["M4/3"],"定焦"],["老蛙 Laowa","FF 10mm F2.8 C&D Dreamer",["Canon RF","Leica L","Nikon Z","Sony E"],"定焦"],["老蛙 Laowa","12mm F2.8 Zero-D",["Canon EF","Nikon F","Nikon Z","Pentax K","Sony A","Sony E"],"定焦"],["老蛙 Laowa","15mm F2.0 Zero-D",["Canon RF","Leica L","Nikon Z","Sony E"],"定焦"],["老蛙 Laowa","15mm F4 Wide Angle Macro",["Canon EF","Fujifilm X","M42","Nikon F","Pentax K","Sony A","Sony E"],"微距"],["老蛙 Laowa","17mm F1.8 C-Dreamer",["M4/3"],"定焦"],["老蛙 Laowa","60mm F2.8 2X Ultra-Macro",["Canon EF","Nikon F","Pentax K","Sony A","Sony E"],"微距"],["老蛙 Laowa","85mm F5.6 2X Ultra Macro APO",["Canon RF","Leica L","Leica M","Nikon Z","Sony E"],"微距"],["铭匠 TTArtisan","7.5mm F2 Fisheye",["M4/3"],"定焦"],["铭匠 TTArtisan","APS-C 23mm F1.4",["Canon EF-M","Canon RF","Fujifilm X","Leica L","M4/3","Nikon Z","Sony E"],"定焦"],["铭匠 TTArtisan","E 23mm F1.8",["Fujifilm X","Nikon Z","Sony E"],"定焦"],["铭匠 TTArtisan","APS-C 25mm F2.0",["Canon EF-M","Canon RF","Fujifilm X","Leica L","M4/3","Nikon Z","Sony E"],"定焦"],["铭匠 TTArtisan","AF 27mm F2.8",["Fujifilm X","Nikon Z","Sony E"],"定焦"],["铭匠 TTArtisan","35mm F1.8",["Fujifilm X","Nikon Z","Sony E"],"定焦"],["铭匠 TTArtisan","APS-C 35mm F1.4",["Canon EF-M","Canon RF","Fujifilm X","Leica L","M4/3","Nikon Z","Sony E"],"定焦"],["铭匠 TTArtisan","40mmF2.0Z",["Nikon Z","Sony E"],"定焦"],["铭匠 TTArtisan","50mm F1.4 Tilt",["Canon RF","Fujifilm X","Leica L","M4/3","Nikon Z","Sony E"],"定焦"],["铭匠 TTArtisan","50mm F2",["Canon RF","Fujifilm X","Leica L","M4/3","Nikon Z","Sony E"],"定焦"],["施耐德 Schneider","D-Xenon 1:3.5-5.6 18-55mm AL",["Pentax K"],"变焦"],["施耐德 Schneider","D-Xenon 1:4-5.6 50-200mm AL",["Pentax K"],"变焦"],["施耐德 Schneider","28mm Digitar F2.8",["Mamiya 645"],"定焦"],["施耐德 Schneider","PC-Super-Angulon 28mm F2.8",["Canon EF","Nikon F","Pentax K","Sony A"],"定焦"],["施耐德 Schneider","Curtagon 35mm F4",["M42"],"定焦"],["施耐德 Schneider","LS 55mm F2.8",["Mamiya 645"],"定焦"],["施耐德 Schneider","LS 80mm F2.8",["Mamiya 645"],"定焦"],["施耐德 Schneider","Tele-Xenar 90mm F3.5",["M42"],"定焦"],["施耐德 Schneider","LS 110mm F2.8",["Mamiya 645"],"定焦"],["美科 Meike","25mm F1.8",["Canon EF-M","Fujifilm X","M4/3","Sony E"],"定焦"],["美科 Meike","28mm F2.8",["Canon EF-M","Fujifilm X","M4/3","Sony E"],"定焦"],["美科 Meike","E 33mm F1.4 STM NEO",["Fujifilm X","Nikon Z","Sony E"],"定焦"],["美科 Meike","35mm F1.7",["Fujifilm X","Sony E"],"定焦"],["美科 Meike","Meke FF 35mm F2.0",["Leica L","Nikon Z","Sony E"],"定焦"],["美科 Meike","MEKE SL 35mm F1.8 STM PRO",["Leica L","Nikon Z","Sony E"],"定焦"],["美科 Meike","50mm F1.2",["Nikon Z"],"定焦"],["美科 Meike","50mm F2.0",["Canon EF-M","Fujifilm X","M4/3","Sony E"],"定焦"],["美科 Meike","85mm F1.8",["Canon EF","Fujifilm X","Nikon F","Nikon Z","Sony E"],"定焦"],["美科 Meike","MEKE SL 85mm F1.8 STM PRO",["Leica L","Nikon Z","Sony E"],"定焦"],["奥之心 OM-System","OM 12-100mm F4.0",["M4/3"],"变焦"],["奥之心 OM-System","OM 12-45mm F4.0",["M4/3"],"变焦"],["奥之心 OM-System","OM 14-42mm F3.5-5.6 EZ",["M4/3"],"变焦"],["奥之心 OM-System","OM 20mm F1.4",["M4/3"],"定焦"],["奥之心 OM-System","OM 40-150mm F4.0",["M4/3"],"变焦"],["奥之心 OM-System","OM 40-150mm F4.0-5.6 R",["M4/3"],"变焦"],["奥之心 OM-System","OM 75-300mm F4.8-6.7 II",["M4/3"],"变焦"],["永诺 Yongnuo","YN11mm F1.8S DA DSM WL",["Sony E"],"定焦"],["永诺 Yongnuo","YN 33mm F1.4S DA DSM WL Pro",["Fujifilm X","Nikon Z","Sony E"],"定焦"],["永诺 Yongnuo","YN 35mm F2",["Canon EF","Nikon F"],"定焦"],["永诺 Yongnuo","YN 50mm F1.8",["Canon EF"],"定焦"],["永诺 Yongnuo","YN 50mm F1.8 II",["Canon EF"],"定焦"],["确善能 Cosina","19-35mm F3.5-4.5 MC",["Canon EF","Nikon F","Pentax K","Sony A"],"变焦"],["确善能 Cosina","24mm 1:2.0 Macro",["Pentax K"],"微距"],["确善能 Cosina","Cosinon-W 28mm 1:2.8",["Pentax K"],"定焦"],["确善能 Cosina","Cosinon-W 35mm 1:2.8",["Pentax K"],"定焦"],["确善能 Cosina","Cosinon-S 50mm 1:2",["Pentax K"],"定焦"],["确善能 Cosina","Cosinon-T 135mm 1:3.5",["Pentax K"],"定焦"],["七工匠 7Artisans","18mm F5.6 Full Frame",["Leica L","Nikon Z","Sony E"],"定焦"],["七工匠 7Artisans","18mm F6.3 II",["Fujifilm X","Leica L","M4/3","Nikon Z","Sony E"],"定焦"],["七工匠 7Artisans","35mm F1.4 APS-C (manual)",["Canon EF-M","Canon RF","Fujifilm X","Leica L","M4/3","Nikon Z","Sony E"],"定焦"],["七工匠 7Artisans","35mm F2.0 II Wen",["Leica M"],"定焦"],["七工匠 7Artisans","35mm F0.95",["Canon EF-M","Fujifilm X","M4/3","Nikon Z","Sony E"],"定焦"],["七工匠 7Artisans","60mm F2.8 II APS-C",["Canon EF-M","Canon RF","Fujifilm X","Leica L","M4/3","Nikon Z","Sony E"],"定焦"],["雅西卡 Yashica","ML 50mm F1.7",["Contax/Yashica"],"定焦"],["雅西卡 Yashica","ML 50mm F2",["Contax/Yashica"],"定焦"],["雅西卡 Yashica","DSB 55mm F2",["Contax/Yashica"],"定焦"],["雅西卡 Yashica","ML 55mm F4 Macro",["Contax/Yashica"],"微距"],["理光 Ricoh","XR Rikenon 1:1.4 50mm",["Pentax K"],"定焦"],["理光 Ricoh","HD PENTAX-D FA 21mm F2.4 ED Limited DC WR",["Pentax K"],"定焦"],["理光 Ricoh","50mm 1:2.0",["Pentax K"],"定焦"],["理光 Ricoh","Rikenon P 50mm F2",["Pentax K"],"定焦"],["康泰时 Contax","Zeiss 21mm F2.8 Distagon",["Contax/Yashica"],"定焦"],["康泰时 Contax","Biogon 21mm F2.8",["Contax G"],"定焦"],["康泰时 Contax","Zeiss 28mm F2.8 Distagon",["Contax/Yashica"],"定焦"],["康泰时 Contax","Biogon 28mm F2.8",["Contax G"],"定焦"],["康泰时 Contax","Planar 35mm F2",["Contax G"],"定焦"],["康泰时 Contax","Distagon 35mm F3.5",["Contax 645"],"定焦"],["康泰时 Contax","Planar 45mm F2",["Contax G"],"定焦"],["康泰时 Contax","Distagon 45mm F2.8",["Contax 645"],"定焦"],["康泰时 Contax","Planar 80mm F2",["Contax 645"],"定焦"],["康泰时 Contax","Sonnar 90mm F2.8",["Contax G"],"定焦"],["康泰时 Contax","Makro-Planar 120mm F4",["Contax 645"],"微距"],["康泰时 Contax","Sonnar 140mm F2.8",["Contax 645"],"定焦"],["威达 Vivitar","Series One 70-210mm 1:3.5 SN 22...",["Canon FD","Canon FL","M42","Nikon F","Olympus OM","Pentax K"],"变焦"],["威达 Vivitar","100mm F3.5 AF Macro",["Canon EF","Nikon F","Sony A"],"微距"],["中一 Mitakon","wide MC f=24mm 1:2.8",["Pentax K"],"微距"],["中一 Mitakon","Speedmaster 50mm F0.95 III",["Sony E"],"定焦"],["禄来 Rollei","Rolleinar MC F2.8 28mm",["Sony E"],"微距"],["禄来 Rollei","Rolleinar MC F4 21mm",["Sony E"],"微距"],["潘太康 Pentacon","electric 2.8/29mm",["M42"],"定焦"],["潘太康 Pentacon","50mm F1.8 auto multi coating",["M42"],"定焦"],["潘太康 Pentacon","50mm F1.8",["M42"],"定焦"],["泽尼特 Zenit","Zenitar MC 16mm F2.8",["Canon EF","M42","Nikon F","Pentax K"],"微距"]].map(([make,model,mounts,type])=>({make,model,mounts,type,title:make.split(' ')[1]+' '+model,keys:[make,model,type,...mounts.flatMap(m=>[m,m.replace(/^.* /,'')+'卡口',make.split(' ')[0]+m.split(' ').pop()])].join(' ')}));
+function system407(b){
+ if(!b)return '';
+ const a=b.make.toUpperCase(),n=(b.model||'').toUpperCase().replace(/^(NIKON|CANON|HASSELBLAD|SONY)\s*/,'');
+ if(!n)return '';
+ if(a==='NIKON')return /^Z/.test(n)?'Nikon Z':/^(D\d|F|N\d|EM|FA|EL)/.test(n)?'Nikon F':'';
+ if(a==='HASSELBLAD')return /^XPAN/.test(n)?'XPan':/^(X[12]D|907X)/.test(n)?'Hasselblad X':/^H\d/.test(n)?'Hasselblad H':/^(50|20)/.test(n)?'Hasselblad V':'';
+ if(a==='CANON')return /^EOS[ -]?R/.test(n)?'Canon RF':/^EOS[ -]?M/.test(n)?'Canon EF-M':/^EOS/.test(n)?'Canon EF':/^(AE|A-|F-|NEW F|FT|AV|T\d)/.test(n)?'Canon FD':'';
+ if(a==='SONY')return /^(ILCE|NEX|Α|A\d|ZV-E)/.test(n)?'Sony E':/^(SLT|DSLR)/.test(n)?'Sony A':'';
+ if(a==='FUJIFILM')return /^GFX/.test(n)?'Fujifilm G':/^TX-/.test(n)?'XPan':/^X-(T|H|PRO|S|E|A|M)/.test(n)?'Fujifilm X':'';
+ if(a==='MAMIYA')return /^RZ/.test(n)?'RZ67':/^RB/.test(n)?'RB67':/645/.test(n)?'Mamiya 645':/^[67]( |$)/.test(n)?'Mamiya '+n[0]:'';
+ if(a==='LEICA')return /^M/.test(n)?'Leica M':/^R/.test(n)?'Leica R':/^SL/.test(n)?'Leica L':'';
+ if(a==='PENTAX')return /645/.test(n)?'Pentax 645':/^(67|6×7)/.test(n)?'Pentax 67':/^(K|M[XE]|LX|SUPER)/.test(n)?'Pentax K':'';
+ if(/OLYMPUS|OM SYSTEM/.test(a))return /^(E-M|E-P|OM-)/.test(n)?b.type==='胶片机'?'Olympus OM':'M4/3':'';
+ if(a==='LUMIX'||a==='PANASONIC')return /^(DC-)?S/.test(n)?'Leica L':/^(DC-)?G/.test(n)?'M4/3':'';
+ if(a==='CONTAX')return /^G[12]/.test(n)?'Contax G':n==='645'?'Contax 645':'';
+ return ''
+}
+function lensMatch407(x,q){
+ const m=q.trim().match(/^(尼康|nikon|佳能|canon|索尼|sony|哈苏|hasselblad|富士|fujifilm) *(xpan|ef-m|ef|rf|fd|[fzeavxhg])(?:卡口)?(?: +(.+))?$/i);if(m){const target=({尼康:"nikon",佳能:"canon",索尼:"sony",哈苏:"hasselblad",富士:"fujifilm"})[m[1]]||m[1].toLowerCase();return x.mounts.some(v=>v.toLowerCase()===(m[2].toLowerCase()==="xpan"?"xpan":target+" "+m[2].toLowerCase()))&&(!m[3]||match4(x.keys,m[3]))}
+ return match4(x.keys,q)||match4(x.make+' '+x.model+' '+x.type+' '+x.mounts.join(' '),q)
+}
+function lenses405(d,q){
+ const body=kit.batch!=='逐张 EXIF'&&kit.body||current401(),native=system407(body);
+ let [make,mount,type,previous]=JSON.parse(localStorage.getItem('lens407')||'[]');
+ if(!make||previous!==native||!glass405.some(x=>x.make===make&&(!mount||x.mounts.includes(mount))))make=mount=type='';
+ const save=()=>localStorage.setItem('lens407',JSON.stringify([make,mount,type,native]));
+ const apply=(mode,value='',system='')=>{
+ if(mode==='manual'&&kit.batch==='逐张 EXIF'&&!confirm('使用统一器材设置并应用这支镜头？'))return;
+ if(mode==='manual')kit.batch='统一器材';
+ kit.lensMode=mode;kit.lens=value;kit.lensSystem=system;persist4();d.close()
+ };
+ const actions=row4(d);
+ btn4(actions,'自动识别',()=>apply('auto'),kit.lensMode==='auto');
+ btn4(actions,'隐藏',()=>apply('off'),kit.lensMode==='off');
+ btn4(actions,'自定义',()=>{const field=input4(list,'输入镜头型号',kit.lens||'',()=>{});list.replaceChildren(field);btn4(list,'应用',()=>{if(field.value.trim())apply('manual',field.value.trim())});field.focus()});
+ const box=input4(d,'搜索品牌、卡口、焦段或型号',q,draw);box.type='search';
+ const list=node4(d,'div',null,'results4');list.style.maxHeight='48vh';
+ const mounts=m=>[...new Set(glass405.filter(x=>x.make===m).flatMap(x=>x.mounts))].sort((a,b)=>Number(b===native)-Number(a===native)||a.localeCompare(b));
+ function go(m='',s='',t=''){make=m;mount=s;type=t;save();box.value='';draw()}
+ function draw(){
+ list.replaceChildren();list.scrollTop=0;
+ const query=box.value.trim();
+ if(!query&&!make){
+ if(native)node4(list,'small','当前机身 · '+native+'　同卡口优先');
+ const all=[...new Set(glass405.map(x=>x.make))];
+ const rank=m=>mounts(m).includes(native)?native.startsWith(m.split(' ')[1])?2:1:0;
+ for(const m of all.sort((a,b)=>rank(b)-rank(a))){
+ const ms=mounts(m);
+ const b=btn4(list,m,()=>go(m,ms.includes(native)?native:ms.length===1?ms[0]:''));
+ node4(b,'small',(ms.includes(native)?native+' · ':'')+glass405.filter(x=>x.make===m).length+' 款 ›')
+ }return
+ }
+ if(!query){
+ const ms=mounts(make),bar=row4(list);
+ btn4(bar,'‹ '+make,()=>go());
+ if(mount&&ms.length>1)btn4(bar,mount+' ▾',()=>go(make),true);
+ if(!mount){for(const m of ms){
+ const b=btn4(list,m,()=>go(make,m),m===native);node4(b,'small',(m===native?'当前机身 · ':'')+glass405.filter(x=>x.make===make&&x.mounts.includes(m)).length+' 款 ›')
+ }return}
+ if(ms.length===1)node4(bar,'small',mount);
+ const types=row4(list);
+ for(const t of ['变焦','定焦','微距'])if(glass405.some(x=>x.make===make&&x.mounts.includes(mount)&&x.type===t))btn4(types,t,()=>go(make,mount,t),type===t);
+ }
+ const rows=glass405.filter(x=>query?lensMatch407(x,query):x.make===make&&x.mounts.includes(mount)&&(!type||x.type===type));
+ const score=x=>Number(x.mounts.includes(native))*2+Number(kit.lens===x.title);
+ rows.sort((a,b)=>score(b)-score(a));
+ for(const x of rows){
+ const b=btn4(list,query?x.title:x.model,()=>{
+ if(query&&x.mounts.length>1&&!x.mounts.includes(native)){
+ list.replaceChildren();btn4(list,'‹ '+x.title,draw,true);
+ for(const m of x.mounts)btn4(list,m,()=>select(m));return
+ }
+ select(query?(x.mounts.includes(native)?native:x.mounts[0]):mount);
+ function select(m){
+ if(native&&m!==native&&!confirm('机身为 '+native+'，镜头为 '+m+'。仍使用这条水印？'))return;
+ make=x.make;mount=m;type=x.type;save();apply('manual',x.title,m)
+ }
+ },kit.lens===x.title);
+ if(query){b.style.flexWrap='wrap';const sub=node4(b,'small',x.mounts.join(' / '));sub.style.whiteSpace='normal'}
+ }
+ if(!rows.length)node4(list,'p','没有匹配型号，可点「自定义」填写')
+ }
+ draw()
+}
 function open4(tab='相机',q=''){
  if(gearTab!==tab||q){search4=q;type4=make4=''}gearTab=tab;
  const d=dialog4('选择器材'),tabs=row4(d);
  for(const t of ['相机','胶卷','镜头'])btn4(tabs,t,()=>open4(t),tab===t);
- if(tab==='镜头'){
-  select4(d,'镜头来源',['自动','手动','隐藏'],({auto:'自动',manual:'手动',off:'隐藏'})[kit.lensMode],v=>{kit.lensMode=({自动:'auto',手动:'manual',隐藏:'off'})[v];persist4();open4(tab)});
-  if(kit.lensMode==='manual')input4(d,'输入镜头型号',kit.lens,v=>{kit.lens=v;persist4()});
-  else node4(d,'p',kit.lensMode==='auto'?(kit.body||kit.roll?'手动指定机身或胶卷后，不沿用原图镜头':state.current.lens||'照片中没有镜头信息'):'不显示镜头');return
- }
- if(prefs.simple){const r=row4(d);btn4(r,'自动识别',()=>{Object.assign(kit,emptyKit);quick.style='smart';persist4();d.close()});if(kit.body)btn4(r,'移除机身',()=>choose4(null,stock4(),()=>d.close()));if(kit.roll)btn4(r,'移除胶卷',()=>choose4(kit.body,null,()=>d.close()))}
- const film=tab==='胶卷',types=film?['彩色负片','黑白负片','反转片','电影卷','特殊实验','即时成像']:['胶片机','数码','手机','自定义'];
- const box=input4(d,'搜品牌或型号 · 中英文',search4,v=>{search4=v;make4=type4='';filter()});
- const filters=row4(d),list=node4(d,'div',null,'results4');
+ if(tab==='镜头')return lenses405(d,q);
+ function tone404(x){return ({'反转片':'反转','彩色负片':'彩色','黑白负片':'黑白','电影卷':'电影卷'})[kind4(x)]||'其他'}
+ const film=tab==='胶卷',key='browse404'+tab;
+ let memory={};try{memory=JSON.parse(localStorage.getItem(key))||{}}catch{}
+ const remember=()=>localStorage.setItem(key,JSON.stringify({type:type4,make:make4}));
+ search4=q;type4=memory.type||(film?'':kit.body?.type||(stock4()?'胶片机':'数码'));make4=memory.make||'';
+ if(!film){
+ const auto=btn4(d,'自动识别 · '+(state.current.model||(state.current.brand!=='CUSTOM'&&state.current.brand)||'未读到机型'),()=>{
+ if((kit.roll||labMap.has(getModeStyle()))&&!confirm('恢复原图相机识别并移除胶卷？'))return;
+ for(const o of [state,quick])if(labMap.has(o.style))o.style='brand_dual';
+ kit.batch='统一器材';choose4(null,null,()=>d.close());renderStyleGrid()
+ },!kit.body&&!kit.roll);auto.id='autoCam404';auto.style.width='100%';
+ if(kit.body&&kit.roll)btn4(d,'仅保留胶卷',()=>choose4(null,stock4(),()=>d.close()))
+ }else if(kit.roll)btn4(d,'移除胶卷',()=>choose4(kit.body,null,()=>d.close()));
+ const box=input4(d,'搜索所有品牌或型号 · 中英文',search4,v=>{search4=v.trim();filter()});
+ box.type='search';const filters=row4(d),list=node4(d,'div',null,'results4');
  function filter(){
-  filters.replaceChildren();list.replaceChildren();
-  const items=(film?rolls:bodies4).filter(x=>match4(film?x.tag+' '+x.name:x.make+' '+localName(x.make)+' '+x.model+' '+x.type,search4));
-  const filtered=items.filter(x=>!type4||type4===(film?kind4(x):x.type));
-  select4(filters,'类型',['全部',...types],type4||'全部',v=>{type4=v==='全部'?'':v;make4='';filter()});
-  if(type4==='自定义'){
+  filters.replaceChildren();list.replaceChildren();list.scrollTop=0;
+  const items=film?rolls:bodies4;
+  const name=m=>{const cn=film?rollNames[m]:localName(m);return cn&&cn!==m?cn+' · '+m:m};
+  const goto=(t,m)=>{type4=t;make4=m;remember();filter()};
+  if(!search4){
+   if(film&&make4){
+    const back=btn4(filters,'‹  品牌列表   /   '+name(make4),()=>goto('',''),true);back.id='back404';back.style.flexBasis='100%';
+    const group=items.filter(x=>x.make===make4);
+    const kinds=['反转','彩色','黑白','电影卷','其他'].filter(k=>group.some(x=>tone404(x)===k));
+    if(!kinds.includes(type4))type4='';
+    for(const k of kinds){
+     const count=group.filter(x=>tone404(x)===k).length;
+     const chip=btn4(type4?filters:list,type4?k:k+' · '+count,()=>goto(k,make4),type4===k);chip.style.paddingInline='3px'
+    }
+    if(!type4)return
+   }
+   if(!film) for(const t of ['数码','胶片机','手机','自定义'])btn4(filters,t==='胶片机'?'胶片':t,()=>goto(t,''),type4===t)
+  }
+  if(!search4&&type4==='自定义'){
    const brand=input4(list,'品牌','',()=>{}),model=input4(list,'机型','',()=>{}),kind=select4(list,'机身类型',['数码','手机','胶片机'],'数码',()=>{}),size=select4(list,'胶片规格',['135','120','大画幅','Mini','Wide','Square','600','SX-70','i-Type'],'135',()=>{});
    btn4(list,'应用自定义机型',()=>{if(model.value.trim())choose4({make:brand.value.trim(),model:model.value.trim(),type:kind.value,size:size.value},stock4(),()=>d.close())});return
   }
-  const brands=[...new Set(filtered.map(x=>x.make))];
-  const sel=select4(filters,'品牌',['全部',...brands],make4||'全部',v=>{make4=v==='全部'?'':v;filter()});
-  for(const opt of [...sel.options].slice(1)){const cn=film?rollNames[opt.value]:localName(opt.value);if(cn&&cn!==opt.value)opt.textContent=cn+' · '+opt.value}
-  const chosen=filtered.filter(x=>!make4||x.make===make4);
+  const filtered=items.filter(x=>search4?match4(name(x.make)+' '+(film?x.tag+' '+x.name+' '+x.title:x.model+' '+x.type),search4):!type4||type4===(film?tone404(x):x.type));
+  if(!search4){
+   const brands=[...new Set(filtered.map(x=>x.make))];
+   if(!brands.includes(make4)){
+    for(const m of brands){const b=btn4(list,name(m),()=>goto(film?"":type4,m));b.dataset.brand404=m;node4(b,'small',filtered.filter(x=>x.make===m).length+' 款  ›')}
+    return
+   }
+   if(!film){const back=btn4(list,'‹  品牌列表     /     '+name(make4),()=>goto(type4,''),true);back.id='back404';back.style.cssText='position:sticky;top:0;z-index:1';}
+  }
+  const chosen=filtered.filter(x=>search4||x.make===make4);
+  const selected=x=>film?kit.roll===x.id:kit.body?.make===x.make&&kit.body?.model===x.model&&kit.body.type===x.type;
+  chosen.sort((x,y)=>Number(selected(y))-Number(selected(x))||Number(film?fits4(kit.body,y):fits4(y,stock4()))-Number(film?fits4(kit.body,x):fits4(x,stock4())));
   let count=0;
   for(const x of chosen){
    const ok=film?fits4(kit.body,x):fits4(x,stock4());
-   if(!ok&&!search4&&((film&&kit.body?.type==='胶片机')||(!film&&x.type==='胶片机')))continue;
+   
    const label=film?x.title:x.make+' '+x.model;
-   const b=btn4(list,label,()=>film?choose4(kit.body,x,()=>d.close()):choose4(x,stock4(),()=>d.close()),film?kit.roll===x.id:kit.body?.make===x.make&&kit.body?.model===x.model&&kit.body.type===x.type);
-   node4(b,'small',(ok?'':'需切换 · ')+(film?sizes4(x).join(' / ')||'规格待核实':x.type+(x.size?' · '+x.size:'')));
-   if(film)b.style.borderLeft='4px solid '+x.color;count++
+   const b=btn4(list,label,()=>{make4=x.make;type4=film?tone404(x):x.type;remember();return film?choose4(kit.body,x,()=>d.close()):choose4(x,stock4(),()=>d.close())},film?kit.roll===x.id:kit.body?.make===x.make&&kit.body?.model===x.model&&kit.body.type===x.type);
+   node4(b,'small',(ok?'':'需切换 · ')+(film?(['电影卷','即时成像','特殊实验'].includes(kind4(x))?kind4(x)+' · ':'')+(sizes4(x).join(' / ')||'规格待核实'):x.type+(x.size?' · '+x.size:'')));
+   if(film){const [,kind,iso,proc]=film407[x.title];b.style.flexWrap='wrap';const info=node4(b,'small',[iso?'ISO '+iso:'',proc,ok&&kit.body&&sizes4(x).includes(kit.body.size)?'匹配 '+kit.body.size:''].filter(Boolean).join(' · '));info.style.cssText='width:100%;text-align:left;opacity:.75'}
+   b.setAttribute('aria-pressed',String(selected(x)));if(film)b.style.borderLeft='4px solid '+x.color;count++
   }
   if(!count)node4(list,'p','没有匹配项，请调整筛选或搜索型号。');
   list.scrollTop=0
@@ -4996,24 +5215,26 @@ function open4(tab='相机',q=''){
  filter()
 }
 function panel4(){
- const p=$('gearPane');p.replaceChildren();
+ const p=$('gearPane'),expanded=p.querySelector('details')?.open;p.replaceChildren();
  document.querySelectorAll('.style-card').forEach(c=>c.classList.toggle('active',c.dataset.style===getModeStyle()));
  node4(p,'strong','拍摄器材');
- const b=kit.body,s=stock4();
- for(const [title,txt] of [['相机',b?[b.make,b.model,b.type==='胶片机'?b.size:''].join(' '):s?'不显示机身':'自动识别 EXIF'],['胶卷',s?.title||'未选择'],['镜头',kit.lensMode==='auto'?b||s?'不沿用原图镜头':state.current.lens||'自动识别':kit.lensMode==='off'?'隐藏':kit.lens||'输入型号']]){
+ const per=kit.batch==='逐张 EXIF',b=per?null:kit.body,s=per?null:stock4();
+ for(const [title,txt] of [['相机',b?[b.make,b.model,b.type==='胶片机'?b.size:''].join(' '):s?'不显示机身':state.current.detectedCount===-1?'示例 · '+camera403(state.current):camera403(state.current)||'未读到机型 · 点选'],['胶卷',s?.title||'未选择'],['镜头',kit.lensMode==='auto'?b||s?'不沿用原图镜头':state.current.lens||'未读到镜头':kit.lensMode==='off'?'隐藏':kit.lens||'输入型号']]){
   const r=row4(p);const pick=btn4(r,title+'　'+txt+'  ›',()=>open4(title));pick.style.flex='1';pick.style.textAlign='left';
   if(title==='相机'&&b||title==='胶卷'&&s)btn4(r,'移除',()=>title==='相机'?choose4(null,s):choose4(b,null))
  }
- select4(p,'胶卷规格',['匹配机身','自由搭配'],kit.limit?'匹配机身':'自由搭配',v=>{
+ const extras=node4(p,'details');extras.open=!!expanded;node4(extras,'summary','规格与批量设置');
+ node4(extras,'p','镜头资料含 Lensfun contributors 数据，经整理、增补与卡口归并。镜头库按 CC BY-SA 3.0 共享。github.com/lensfun/lensfun · creativecommons.org/licenses/by-sa/3.0/');
+ select4(extras,'胶卷规格',['匹配机身','自由搭配'],kit.limit?'匹配机身':'自由搭配',v=>{
   kit.limit=v==='匹配机身';if(!fits4(b,s)){kit.limit=false;showToast('请先移除不匹配的机身或胶卷')}persist4()
  });
- node4(p,'small',kit.limit?'按常见规格筛选，待核实的胶卷可搜索查看。':'已解除规格限制，胶卷仍只搭配胶片机。');
- select4(p,'批量处理',['统一器材','逐张 EXIF'],kit.batch,v=>{kit.batch=v;persist4()});
+ node4(extras,'small',kit.limit?'按常见规格筛选，待核实的胶卷可搜索查看。':'已解除规格限制，胶卷仍只搭配胶片机。');
+ select4(extras,'批量处理',['统一器材','逐张 EXIF'],kit.batch,v=>{kit.batch=v;persist4()});
  if(s){
-  select4(p,'配色',['跟随胶卷','跟随边框'],kit.tint?'跟随胶卷':'跟随边框',v=>{kit.tint=v==='跟随胶卷';persist4()});
+  select4(extras,'配色',['跟随胶卷','跟随边框'],kit.tint?'跟随胶卷':'跟随边框',v=>{kit.tint=v==='跟随胶卷';persist4()});
   if(labMap.get(cfg().style)?.title){
-   select4(p,'专属边框',['原厂片边','白色相纸'],kit.stockPaper?'白色相纸':'原厂片边',v=>{kit.stockPaper=v==='白色相纸';persist4()});
-   select4(p,'漏光',['关闭','开启'],kit.leak?'开启':'关闭',v=>{kit.leak=v==='开启';persist4()})
+   select4(extras,'专属边框',['原厂片边','白色相纸'],kit.stockPaper?'白色相纸':'原厂片边',v=>{kit.stockPaper=v==='白色相纸';persist4()});
+   select4(extras,'漏光',['关闭','开启'],kit.leak?'开启':'关闭',v=>{kit.leak=v==='开启';persist4()})
   }
  }
  const actions=row4(p);
@@ -5025,6 +5246,8 @@ function panel4(){
 }
 function marks4(){
  const p=$('marks4');p.replaceChildren();node4(p,'strong','器材水印');
+ const r=row4(p);const pick=btn4(r,'选择机身',()=>open4('相机'));pick.id='source401';pick.style.flex='1';
+ btn4(r,'恢复 EXIF',()=>{Object.assign(kit,{body:null,roll:'',lens:'',lensMode:'auto',batch:'统一器材',display:'自动'});for(const o of [state,quick])if(labMap.get(o.style))o.style='brand_dual';state.autoBadge=true;state.showBadge=true;persist4()});sync401();
  for(const [key,title,items] of [['display','显示内容',['自动','仅品牌','仅机型','仅胶卷','相机与胶卷','相机与镜头','相机、镜头与胶卷','完整参数','无水印']],['badge','品牌样式',['原厂风格','纯文字','极简图标']],['layout','排版',['跟随边框','居中','左右分栏','照片内侧']]]){
  select4(p,title,items,kit[key],v=>{kit[key]=v;persist4()})
  }
@@ -5046,23 +5269,100 @@ function menu4(){
  const available=new Set(STYLES.filter(s=>!s.make||s.title).map(family4));
  const sections={...families4},rest=[...available].filter(k=>!Object.values(sections).flat().includes(k));
  if(rest.length)sections['更多设计']=rest;
- for(const [g,sub] of Object.entries(sections)){
-  const det=node4(d,'details');det.open=g===group4;node4(det,'summary',g);
-  det.ontoggle=()=>{if(det.open){group4=localStorage.group4=g;for(const other of d.querySelectorAll('details'))if(det!==other)other.open=false}};
-  const buttons=row4(det);
-  for(const f of sub.filter(k=>available.has(k)))btn4(buttons,f,()=>go('f:'+f,f),state.cat==='f:'+f);
-  if(g==='胶片摄影'){
-   const brands=row4(det);
-   for(const m of Object.keys(rollNames))btn4(brands,rollNames[m]+' · '+m,()=>go('roll:'+m,m),state.cat==='roll:'+m)
+ const images=new IntersectionObserver(entries=>{
+  for(const e of entries)if(e.isIntersecting&&d.open&&e.target.isConnected){
+   const c=e.target;
+   if(!state.current.img)continue;
+   const img=state.current.img;
+   if(!source){
+    const k=Math.min(1,240/Math.max(img.width,img.height));
+    source=surface(Math.max(1,Math.round(img.width*k)),Math.max(1,Math.round(img.height*k)));
+    source.getContext('2d').drawImage(img,0,0,source.width,source.height);
+    if(edits.has(img))edits.set(source,edits.get(img))
+   }
+   const o=cfg(),prev=o.style;
+   try{o.style=c.dataset.frame409;renderToCanvas(c,{...state.current,originalItem:state.current,img:source},240);images.unobserve(c)}
+   finally{o.style=prev}
+  }
+ },{root:d,rootMargin:'90px'});
+ let source=null;
+ d.classList.add('browse409');
+ d.addEventListener('close',()=>{images.disconnect();d.classList.remove('browse409');if(source)source.width=0},{once:true});
+ const opened=new Set(JSON.parse(localStorage.getItem('frame.open410')||'[]'));
+ const remember=()=>localStorage.setItem('frame.open410',JSON.stringify([...opened]));
+ function collapse(det){
+  for(const c of det.querySelectorAll('canvas'))images.unobserve(c);
+  for(const child of [...det.children])if(child.tagName!=='SUMMARY')child.remove();
+  delete det.dataset.ready;
+  opened.clear();remember();
+  if(group4===det.firstElementChild.textContent)group4=localStorage.group4='';
+ }
+ function populate(det,sub,g){
+  if(det.dataset.ready)return;det.dataset.ready='1';
+  const line=(key,title,styles)=>{
+   if(!styles.length)return;
+   const part=node4(det,'section',null,'part409');
+   const heading=btn4(part,title+'  ·  '+styles.length,()=>{
+    if(opened.has(key)){
+     opened.delete(key);heading.setAttribute('aria-expanded','false');
+     for(const c of part.querySelectorAll('canvas'))images.unobserve(c);
+     part.querySelector('.rail409')?.remove()
+    }else{opened.add(key);expand();requestAnimationFrame(()=>{if(part.isConnected&&d.open){const delta=part.getBoundingClientRect().bottom-d.getBoundingClientRect().bottom+12;if(delta>0)d.scrollTop+=delta}})}
+    remember()
+   },state.cat===key);
+   heading.classList.add('heading409');
+   heading.setAttribute('aria-expanded','false');
+   if(opened.has(key))expand();
+   function expand(){
+   heading.setAttribute('aria-expanded','true');
+   const rail=node4(part,'div',null,'rail409');
+   for(const style of styles){
+    const b=btn4(rail,'',()=>{
+     if(!selectFrame4(style.id))return;
+     go(key,title);updateBrandPanelVisibility();updatePreview();
+     const card=[...$('styleGrid').children].find(x=>x.dataset.style===style.id);
+     if(card){card.scrollIntoView({block:'nearest'})}
+    },getModeStyle()===style.id);
+    b.dataset.pick409=style.id;
+    const c=surface(1,1);c.dataset.frame409=style.id;b.append(c);
+    node4(b,'span',style.title?style.model:style.name);
+    images.observe(c);
+   }
+   const picked=rail.querySelector('.chosen');
+   if(picked)requestAnimationFrame(()=>{rail.scrollLeft=Math.max(0,picked.offsetLeft-rail.clientWidth/3)})
+   }
+  };
+  for(const f of sub.filter(k=>available.has(k))){
+   if(f==='专属胶卷'){
+    const stock=btn4(det,'按品牌选胶卷 ›',()=>{d.close();open4('胶卷')});stock.className='heading409';
+    for(const m of Object.keys(rollNames))line('roll:'+m,rollNames[m]+' · '+m,rolls.filter(x=>x.make===m))
+   }else line('f:'+f,f,STYLES.filter(s=>inGroup(s,'f:'+f)))
   }
  }
+ for(const [g,sub] of Object.entries(sections)){
+  const det=node4(d,'details');node4(det,'summary',g);
+  det.ontoggle=()=>{
+   if(!det.isConnected||!d.open)return;
+   if(!det.open){if(det.dataset.ready)collapse(det);return}
+   group4=localStorage.group4=g;
+   for(const other of d.querySelectorAll('details'))if(det!==other&&other.open){collapse(other);other.open=false;}
+   populate(det,sub,g);
+   requestAnimationFrame(()=>{
+    if(!det.open||!d.open)return;
+    const target=det.querySelector('.heading409.chosen[aria-expanded=true]')||det.querySelector('.heading409[aria-expanded=true]')||det.querySelector('summary');
+    d.scrollTop+=target.getBoundingClientRect().top-d.getBoundingClientRect().top-d.firstElementChild.offsetHeight-16
+   })
+  };
+  det.open=g===group4
+ }
+
 }
 function matches4(q){
  const p=$('hits4');p.replaceChildren();p.hidden=!q;if(!q)return;
  const bodies=bodies4.filter(b=>match4(b.make+' '+localName(b.make)+' '+b.model,q)),stocks=rolls.filter(s=>match4(s.tag+' '+s.name,q));
  if(bodies.length)btn4(p,'相机 '+bodies.length,()=>open4('相机',q));
  if(stocks.length)btn4(p,'胶卷 '+stocks.length,()=>open4('胶卷',q));
- if([kit.lens,state.current.lens].some(v=>v&&match4(v,q)))btn4(p,'镜头',()=>open4('镜头'));
+ const nl=glass405.filter(x=>lensMatch407(x,q)).length;if(nl)btn4(p,'镜头 '+nl,()=>open4('镜头',q));
  if(!p.childElementCount)p.hidden=true
 }
 function setup4(){
@@ -5073,6 +5373,100 @@ function setup4(){
  const h=document.createElement('div');h.className='row4 kit4';h.id='hits4';h.hidden=true;$('styleGrid').before(h);
  panel4();refreshSelection()
 }
+function current401(it=state.current){
+ const unified=kit.batch!=='逐张 EXIF';
+ const b=unified?kit.body:null;
+ const stock=labMap.get(cfg().style)?.title||unified&&kit.roll;
+ const make=b?b.make:stock?'':actualBrand(it)==='CUSTOM'?'':actualBrand(it);
+ return {make,model:b?b.model:stock?'':it.model,lens:kit.lensMode==='off'?'':kit.lensMode==='manual'&&unified?kit.lens:b||stock?'':it.lens}
+}
+function badge401(make){
+ if(!state.showBadge||!make||kit.badge!=='原厂风格'||['仅机型','仅胶卷','无水印'].includes(kit.display))return 'none';
+ const variants=BRAND_MAP[make]?.variants||[];
+ if(!state.autoBadge){
+  const requested=kit.badges?.[make]||state.manualBadge;
+  if(variants.some(x=>x.id===requested))return requested
+ }
+ return ({SONY:'sony_word',HASSELBLAD:'hassel_word',vivo:'vivo_word',OPPO:'oppo_word'})[make]||getDefaultVariant(make)
+}
+function sync401(){
+ feedback408();
+ status403();refresh404();
+ refresh402();
+ for(const b of document.querySelectorAll('[data-place402]'))b.setAttribute('aria-pressed',String(kit.layout===b.dataset.place402));
+ if(!$('badgeSelectOpen'))return;
+ const {make,model,lens}=current401(),vs=BRAND_MAP[make]?.variants?.filter(v=>v.id!=='none')||[];
+ const manual=kit.badges?.[make]||state.manualBadge;
+ state.manualBadge=vs.some(v=>v.id===manual)?manual:make==='HASSELBLAD'?'hassel_word':vs[0]?.id||'none';
+ $('badgeSelect').value=state.manualBadge;
+ $('badgeSelectOpen').textContent=uniqueMarks.get(state.manualBadge)?.label||'无可用徽标';
+ $('inBrandOpen').textContent=make||'选择机身';$('inBrand').value=make||'CUSTOM';
+ $('inBrandOpen').onclick=()=>open4('相机');
+ $('inModel').readOnly=true;$('inModel').onclick=()=>open4('相机');$('inModel').value=model||'';$('inModel').placeholder='选择或自填机型';
+ if(document.activeElement!==$('inLens'))$('inLens').value=lens||'';
+ const picker=$('source401');if(picker)picker.textContent=[make,model].filter(Boolean).join('  ')||'选择机身';
+ const visible=vs.length>0&&kit.badge==='原厂风格'&&!['仅机型','仅胶卷','无水印'].includes(kit.display);
+ $('variantWrap').style.display='none';
+ $('showBadgeRow').style.display=visible?'flex':'none';
+ $('autoBadgeRow').style.display=visible&&state.showBadge&&vs.length>1?'flex':'none';
+ $('manualBadgeWrap').style.display=visible&&state.showBadge&&!state.autoBadge?'flex':'none';
+ $('autoBadge').checked=state.autoBadge;$('showBadge').checked=state.showBadge;
+ $('brandBarOptions').style.display='flex';
+}
+function photoBar401(canvas,item,edge,info){
+ const {brand,name,film,more,none,lens,stock,exposure}=info;
+ const img=item.img,iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height;
+ const k=edge?Math.min(1,edge/Math.max(iw,ih)):1,w=Math.max(1,Math.round(iw*k)),h=Math.max(1,Math.round(ih*k)),u=Math.min(w,h);
+ const style=state.style,inside=kit.layout==='照片内侧',center=kit.layout==='居中'||kit.layout==='跟随边框'&&style!=='brand_bar'&&style!=='leica'&&!style.startsWith('sign_');
+ const pad=inside||style==='brand_bar'||style==='leica'?0:Math.round(u*(.014+state.pad*.0025));
+ const dark=inside||state.barTheme==='black',ink=dark?'#fafafa':'#17181a',soft=dark?'#d3d5d9':'#555b63';
+ const mark=badge401(brand),mini=state.showBadge&&brand&&kit.badge==='极简图标';
+ const model=String(name||'').replace(/^ILCE-7RM([2-5])$/i,(_,v)=>'α7R '+['','','II','III','IV','V'][v]).replace(/^ILCE-7M([2-4])$/i,(_,v)=>'α7 '+['','','II','III','IV'][v]);
+ const clean=brand&&model.toLowerCase().startsWith(brand.toLowerCase())?model.slice(brand.length).trim():model;
+ const word=/^(hassel_word|sony_word|canon_red|fuji_film|leica_word|vivo_word|oppo_word|nikon_yellow)$/.test(mark);
+ const auto=kit.display==='自动',sig=none||kit.display.startsWith('仅')?'':state.signature.trim();
+ const params=info.exposure;
+ const detail=[film,more,auto&&state.showDate?item.date:''].filter(Boolean).join('   ·   ');
+ const title=mark==='none'&&!mini?brand:'';
+ const caption=clean||(!brand?model:'');
+ const line2=[caption,detail,params,sig].filter(Boolean).join('   ·   ');
+ const hasMain=!!(title||mark!=='none'||mini);
+ const show=!none&&(hasMain||line2);
+ const f=u*.04*Math.max(.7,Math.min(1.5,state.fontScale/100)),left=center?0:Math.round(u*.049);
+ const right=params&&manual408(item)?params:style==='brand_bar'&&state.barRight==='sig'&&sig?sig:params||detail||sig;
+ const bottom=params&&stock&&detail?detail:style==='brand_bar'&&state.barRight==='params'&&auto&&state.showLens&&lens?lens:detail&&right!==detail?detail:state.barRight==='both'&&sig&&right!==sig?sig:'';
+ const foot=show?Math.round(f*(center?(line2&&hasMain?4.22:2.95):(caption&&hasMain||bottom?4.05:3.18))):pad;
+ canvas.width=w+pad*2;canvas.height=h+pad+(inside?0:foot);
+ const c=canvas.getContext('2d'),W=canvas.width,H=canvas.height;
+ c.fillStyle=dark?'#111214':'#fff';c.fillRect(0,0,W,H);c.drawImage(img,pad,pad,w,h);
+ if(!show)return;
+ if(inside){const g=c.createLinearGradient(0,H-foot*1.7,0,H);g.addColorStop(0,'#0000');g.addColorStop(1,'#000c');c.fillStyle=g;c.fillRect(0,H-foot*1.7,W,foot*1.7)}
+ const cy=H-foot/2,y=cy-((center?line2:caption)&&hasMain?.54*f:0);
+ const face='Arial, "Microsoft YaHei", sans-serif';
+ c.textBaseline='middle';
+ const text=(t,x,y,size,max,color,align='center',weight=400)=>{
+  if(!t||max<=0)return;
+  c.font=weight+' '+size+'px '+face;c.fillStyle=color;c.textAlign=align;c.fillText(t,x,y,max)
+ };
+ const logoH=f*(mark==='hassel_word'?1.44:word?1.68:1.27);
+ const lw=mini?f:mark==='none'?0:measureBadgeWidth(mark,logoH);
+ const max=center?w*.9:right?w*.40:w-left*2,sc=Math.min(1,max/Math.max(1,lw));
+ const x=center?W/2:pad+left;
+ c.save();c.translate(x-(center?lw*sc/2:0),y);c.scale(sc,sc);
+ if(mini){c.strokeStyle=ink;c.lineWidth=.075*f;roundRect(c,0,-f*.35,f,f*.7,.1*f);c.stroke();c.beginPath();c.arc(f*.5,0,f*.21,0,7);c.stroke()}
+ else if(lw)drawBadgeVariant(c,mark,0,-logoH/2,logoH,dark);
+ c.restore();
+ text(title,x,y,f,max,ink,center?'center':'left',600);
+ if(center)text(line2,x,hasMain?cy+.79*f:cy,f*(hasMain?.73:.84),w*.9,hasMain?soft:ink);
+ else{
+  text(caption,x,hasMain?cy+.78*f:cy,hasMain?f*.68:f*.88,max,hasMain?soft:ink,'left');
+  const rx=W-pad-left,span=hasMain||caption?w*.46:w-2*left;
+  text(right,rx,bottom?cy-.45*f:cy,f*.78,span,ink,'right',500);
+  text(bottom,rx,cy+.58*f,f*.61,span,soft,'right')
+ }
+ if(stock&&kit.tint&&film){c.fillStyle=stock.color;c.fillRect(center?W/2-f:W-pad-left-2*f,H-f*.37,2*f,Math.max(1,.065*f))}
+}
+
 function drawKit4(canvas,item,edge){
  const id=state.style,style=STYLES.find(s=>s.id===id)||smart;
  const single=kit.batch!=='逐张 EXIF',body=single?kit.body:null;
@@ -5080,12 +5474,36 @@ function drawKit4(canvas,item,edge){
  const camera=body||(!stock?{make:actualBrand(item)==='CUSTOM'?'':actualBrand(item),model:item.model}:null);
  const lens=kit.lensMode==='off'?'':kit.lensMode==='manual'&&single?kit.lens:body||stock?'':item.lens;
  const mark=kit.display,none=options.hidden||mark==='无水印';
- if(!none&&!stock&&!body&&mark==='自动'&&kit.badge==='原厂风格'&&kit.layout==='跟随边框'&&kit.lensMode==='auto'&&!style.make)return baseFrame4(canvas,item,edge);
+ const native401=['brand_bar','brand_dual','smart','leica'].includes(id)||style.make&&!style.title;
+ const handwritten=manual408(item);
+ const plain=!native401&&!none&&!stock&&!body&&kit.badge==='原厂风格'&&kit.layout==='跟随边框'&&kit.lensMode==='auto'&&!style.make&&state.autoBadge&&state.showBadge;
+ const paper=['polaroid','gallery','dark_gallery'].includes(id);
+ if(plain&&!paper&&!handwritten&&mark==='自动')return baseFrame4(canvas,item,edge);
+ if(plain&&!paper&&mark==='完整参数'&&!handwritten){
+  const ctx=canvas.getContext('2d'),write=ctx.fillText;
+  const text=getParamString(item);
+  let sawParams=!text,sawLens=!lens;
+  ctx.fillText=function(t,...args){
+   const str=String(t);if(text&&str.includes(text))sawParams=true;
+   if(lens&&str.includes(lens))sawLens=true;
+   return write.call(this,t,...args)
+  };
+  try{baseFrame4(canvas,item,edge)}finally{ctx.fillText=write}
+  if(sawParams&&sawLens)return
+ }
  const make=camera?.make||'',model=camera?.model||'';
- const showCam=!none&&mark!=='仅胶卷',showStock=!none&&!['仅品牌','仅机型','相机与镜头'].includes(mark);
+ const showCam=!none&&mark!=='仅胶卷',showStock=!none&&(!camera&&stock&&mark==='仅品牌'||!['仅品牌','仅机型','相机与镜头'].includes(mark));
  const brand=showCam&&mark!=='仅机型'?make:'',name=showCam&&mark!=='仅品牌'?model:'';
  const film=showStock?stock?.title||'':'';
- const more=none?'':[(['相机与镜头','相机、镜头与胶卷','完整参数'].includes(mark)||mark==='自动'&&kit.lensMode==='manual')?lens:'',mark==='完整参数'?getParamString(item):''].filter(Boolean).join('   ·   ');
+ const exposure=none?'':mark==='完整参数'?getParamString(item):mark==='自动'?handwritten||(native401&&!stock?getParamString(item):''):'';
+ const more=none?'':[(['相机与镜头','相机、镜头与胶卷','完整参数'].includes(mark)||mark==='自动'&&kit.lensMode==='manual')?lens:'',style.title?exposure:''].filter(Boolean).join('   ·   ');
+ if(['polaroid','gallery','dark_gallery'].includes(id)&&kit.layout==='跟随边框'&&['自动','完整参数'].includes(mark)&&!none){
+  const cameraLine=[getBrandModelLabel({brand,model:name}),state.signature.trim()].filter(Boolean).join(' · ');
+  const parameters=handwritten||(!stock||mark==='完整参数'?getParamString(item):'');
+  const notes=[film,mark==='完整参数'||kit.lensMode==='manual'?lens:'',state.showDate?item.date:''].filter(Boolean).join('  ·  ');
+  return baseFrame4(canvas,{...item,paper409:[cameraLine,notes,parameters]},edge)
+ }
+ if(native401)return photoBar401(canvas,item,edge,{brand,name,film,more,none,lens,stock,exposure});
  const old={...state},o=cfg(),oldOps={...options},backup={...o};
  const original=canvas.getContext('2d'),write=original.fillText;
  try{
@@ -5105,7 +5523,7 @@ function drawKit4(canvas,item,edge){
   };
   baseFrame4(canvas,blank,edge)
  }finally{original.fillText=write;activeKit=null;Object.assign(o,backup);Object.assign(state,old);Object.assign(options,oldOps)}
- if(![brand,name,film,more].some(Boolean))return;
+ if(![brand,name,film,more,exposure].some(Boolean))return;
  const w=canvas.width,h=canvas.height,u=Math.min(w,h),copy=surface(w,h),cc=copy.getContext('2d');cc.drawImage(canvas,0,0);
  const sample=cc.getImageData(1,h-2,1,1).data;
  const category=family4(style),inside=kit.layout==='照片内侧'||kit.layout==='跟随边框'&&['overlay','cinema','glass'].includes(id);
@@ -5114,33 +5532,140 @@ function drawKit4(canvas,item,edge){
  const center=kit.layout==='居中'||kit.layout==='跟随边框'&&['拍立得','画廊','日系摄影','电影摄影','艺术创作','品牌版式'].includes(category)&&id!=='brand_bar';
  const font=/片边|电影|数码/.test(category)?'monospace':/画廊|日系|艺术|装裱/.test(category)?'serif':'sans-serif';
  const f=Math.max(2,u*.038*state.fontScale/100),pad=.055*u;
- const cam=brand&&name.toLowerCase().startsWith(brand.toLowerCase())?name:[brand,name].filter(Boolean).join(' ');
- const lines=(center&&cam&&film?2:1)+(more?1:0),foot=Math.ceil(f*(1.8+lines*1.38));
+ const variant=badge401(brand),mini=state.showBadge&&brand&&kit.badge==='极简图标';
+ const cam=variant==='none'&&!mini?brand:'';
+ const modelLine=brand&&name.toLowerCase().startsWith(brand.toLowerCase())?name.slice(brand.length).trim():name;
+ const hasLogo=variant!=='none'||mini,primary=hasLogo||cam;
+ const splitExposure=!!(exposure&&film&&primary&&!center);
+ const sub=[modelLine,more,splitExposure?'':exposure].filter(Boolean).join('   ·   ');
+ const subline=splitExposure||!!sub&&!!(primary||film);
+ const foot=Math.ceil(f*(subline?4.14:3.1));
  canvas.height=inside?h:h+foot;const c=canvas.getContext('2d');c.drawImage(copy,0,0);copy.width=0;
  const top=canvas.height-foot;
- c.fillStyle=inside?'#090b10a8':sample[3]===255?'rgb('+[...sample].slice(0,3).join(',')+')':dark?'#121314':'#fff';c.fillRect(0,top,w,foot);
+ c.fillStyle=inside?'#090b10ad':sample[3]===255?'rgb('+[...sample].slice(0,3).join(',')+')':dark?'#121314':'#fff';c.fillRect(0,top,w,foot);
  c.textBaseline='middle';
  function label(t,x,y,a,max,size=f,bold=true){
   if(!t)return;
   c.fillStyle=ink;c.font=(bold?'600 ':'400 ')+size+'px '+font;c.textAlign=a;
   c.fillText(t,x,y,max)
  }
- let y=top+(foot-(lines-1)*f*1.38)/2;
- const variant=getDefaultVariant(brand),logo=brand&&kit.badge==='原厂风格'&&variant!=='none',mini=brand&&kit.badge==='极简图标';
- let left=pad;const width=w-pad*2;
+ const y=top+foot/2-(subline||center&&film&&primary?.56*f:0);
+ const width=w-pad*2,x=center?w/2:pad;
  if(stock&&film&&kit.tint){c.fillStyle=accent;c.fillRect(center?w/2-f:pad,top+f*.35,2*f,.12*f)}
- if(logo||mini){
-  const bw=mini?f*1.1:measureBadgeWidth(variant,f*.94);
-  const start=center?w/2-Math.min(width,bw+f*.45+cam.length*f*.54)/2:pad;
-  c.save();c.translate(start,y);if(mini){c.strokeStyle=ink;c.lineWidth=f*.07;c.strokeRect(0,-.36*f,f,.72*f);c.beginPath();c.arc(.5*f,0,.22*f,0,7);c.stroke()}else drawBadgeVariant(c,variant,0,-.47*f,f*.94,dark);c.restore();left=start+bw+f*.45
+ if(hasLogo){
+  const lh=f*(variant==='hassel_word'?1.39:1.28),bw=mini?f:measureBadgeWidth(variant,lh);
+  const sc=Math.min(1,(center||!film?width:w*.45)/Math.max(1,bw));
+  c.save();c.translate(x-(center?bw*sc/2:0),y);c.scale(sc,sc);
+  if(mini){c.strokeStyle=ink;c.lineWidth=f*.07;c.strokeRect(0,-.36*f,f,.72*f);c.beginPath();c.arc(.5*f,0,.22*f,0,7);c.stroke()}else drawBadgeVariant(c,variant,0,-lh/2,lh,dark);c.restore()
  }
- if(cam)label(cam,logo||mini?left:center?w/2:left,y,center&&!logo&&!mini?'center':'left',Math.max(f*2,(film&&!center?w*.54:w-pad)-left));
- if(film){if(center&&cam)y+=1.38*f;label(film,center?w/2:cam?w-pad:pad,y,center?'center':cam?'right':'left',center||!cam?width:w*.39,cam?.87*f:f,!cam)}
- if(more)label(more,center?w/2:pad,cam||film?y+1.38*f:y,center?'center':'left',width,f*.74,false)
+ label(cam,x,y,center?'center':'left',center||!film?width:w*.45);
+ if(film&&(!center||!primary))label(film,center?w/2:primary?w-pad:pad,y,center?'center':primary?'right':'left',center||!primary?width:w*.42,primary?.85*f:f,!primary);
+ const lower=[center&&primary?film:'',sub].filter(Boolean).join('   ·   ');
+ const baseline=primary||film?top+foot/2+.76*f:y;
+ label(lower,x,baseline,center?'center':'left',splitExposure?width*.46:width,primary||film?f*.68:f*.9,false);
+ if(splitExposure)label(exposure,w-pad,baseline,'right',width*.51,f*.68,false)
+
 }
 
 organizeEditor();
-init();setup4();
+function refresh402(){
+ for(const b of document.querySelectorAll('[data-water402]')){
+  if(b.textContent==='仅品牌'||b.textContent==='仅胶卷'){
+   const solo=!!stock4()&&!kit.body;
+   b.textContent=b.dataset.water402=solo?'仅胶卷':'仅品牌'
+  }
+ }
+ for(const b of document.querySelectorAll('[data-water402]')){
+  b.setAttribute('aria-pressed',String((options.hidden&&!prefs.simple?'无水印':kit.display)===b.dataset.water402))
+ }
+}
+function modes402(root){
+ const bar=node4(root,'div',null,'modes402');
+ bar.setAttribute('aria-label','水印内容');
+ for(const [key,title] of [['自动','自动'],['仅品牌','仅品牌'],['完整参数','详细'],['无水印','无水印']]){
+  const b=btn4(bar,title,()=>{
+   kit.display=b.dataset.water402;
+   if(!prefs.simple){options.hidden=false;$('hideText').checked=false}
+   
+   persist4();refresh402()
+  });
+  b.dataset.water402=key
+ }
+ refresh402();return bar
+}
+function studio402(){
+ const status=node4($('frames'),'button');status.id='exif403';$('frames').querySelector('.current').after(status);status403();
+ const strip=modes402($('frames'));$('styleGrid').before(strip);
+ const page=$('watermark');
+ const basic=node4(page,'div',null,'kit4');basic.id='simple402';
+ node4(basic,'strong','水印内容');modes402(basic);
+ const position=row4(basic);position.classList.add('positions402');
+ for(const [key,title] of [['跟随边框','默认'],['居中','居中'],['左右分栏','分栏'],['照片内侧','图内']]){
+  const b=btn4(position,title,()=>{kit.layout=key;persist4()});b.dataset.place402=key
+ }
+ const group=(title,...nodes)=>{const d=node4(page,'details');node4(d,'summary',title);d.append(...nodes);return d};
+ const marks=$('marks4'),panel=$('brandBarOptions'),sig=$('inSignature').parentElement,hide=$('hideText').parentElement;
+ const others=[...page.children].filter(x=>![marks,panel,sig,hide,basic].includes(x));
+ const advanced=group('自定义内容与徽标',marks,panel,hide);
+ const sign=group('摄影师署名',sig);
+ page.replaceChildren(basic,advanced,sign,...others);
+ for(const el of others)if(el.tagName==='DETAILS')el.open=false;
+ refresh402()
+}
+
+function refresh404(){
+ const camera=$('quickCamera'),roll=$('quickRoll');if(!camera)return;
+ const auto=kit.batch==='逐张 EXIF'||!kit.body;
+ const cam=current401();
+ const film=labMap.get(getModeStyle())?.title?labMap.get(getModeStyle()):kit.batch==='逐张 EXIF'?null:stock4();
+ const label=cam.model||cam.make||(film?'选择机身':state.current.detectedCount<0?'自动识别':'未读到机型');
+ camera.textContent=label+' ▾';camera.title=(auto?'自动识别 · ':'手动 · ')+[cam.make,cam.model].filter(Boolean).join(' ');
+ roll.textContent=(film?.model||'选胶卷')+' ▾';roll.title=film?.title||'选择胶卷';
+ const reset=$('restore404');
+ reset.hidden=!kit.body&&!kit.roll&&kit.lensMode==='auto'&&kit.batch!=='逐张 EXIF'&&!film;
+ if($('exif403')&&!prefs.simple){
+   const noData=state.current.detectedCount===0||state.current.metadataError;
+   $('exif403').hidden=!noData||!!film||!auto;
+   if(noData&&auto&&!film){$('exif403').textContent=(state.current.metadataError?'参数读取失败':'未读到拍摄信息')+' · 手动选择机身 ›';$('exif403').onclick=()=>open4('相机')}
+ }
+}
+function simplify404(){
+ const bar=$('frames').querySelector('.current');
+ const camera=btn4(bar,'机身',()=>open4('相机'));camera.id='quickCamera';camera.setAttribute('aria-label','选择相机');
+ const roll=btn4(bar,'选胶卷',()=>open4('胶卷'));roll.id='quickRoll';roll.setAttribute('aria-label','选择胶卷');
+ const reset=btn4(bar,'↺',()=>{
+  Object.assign(kit,{body:null,roll:'',lensMode:'auto',lens:'',batch:'统一器材',display:'自动'});
+  for(const o of [state,quick])if(labMap.has(o.style))o.style='brand_dual';
+  options.hidden=$('hideText').checked=false;state.showBadge=state.autoBadge=true;persist4();renderStyleGrid();showToast('已恢复原图识别')
+ });reset.id='restore404';reset.title='恢复原图识别';reset.setAttribute('aria-label',reset.title);
+ bar.append(camera,roll,$('formatBtn'),reset,$('star'));
+ const adjustments=$('adjust'),basic=node4(adjustments,'div',null,'direct404');
+ basic.append($('rPad').parentElement,$('rFont').parentElement);
+ adjustments.prepend(basic);
+ const wm=$('simple402');
+ const sign=$('inSignature').parentElement;
+ const group=sign.closest('details');
+ if(group&&group.parentElement===$('watermark')){wm.append(sign);group.remove()}
+ const header=node4(wm,'div',null,'row4');
+ const mark=btn4(header,'选择徽标',()=>{
+  const {make}=current401();
+  if(!BRAND_MAP[make]?.variants?.some(v=>v.id!=='none'))return open4('相机');
+  $('badgeSelectOpen').click()
+ });mark.id='choose404';
+ btn4(header,'自动徽标',()=>{kit.badge='原厂风格';state.showBadge=state.autoBadge=true;if(['仅机型','仅胶卷','无水印'].includes(kit.display))kit.display='自动';options.hidden=$('hideText').checked=false;persist4()});
+ wm.insertBefore(header,sign);
+ for(const section of [adjustments,$('watermark'),$('library')]){
+  for(const d of section.querySelectorAll(':scope > details'))d.addEventListener('toggle',()=>{
+   if(d.open)for(const other of section.querySelectorAll(':scope > details'))if(other!==d)other.open=false
+  })
+ }
+ refresh404()
+}
+
+init();setup4();studio402();simplify404();
+for(const id of ['rPad','rFont','rRadius','rBlur','rShadow','gap','tolerance']){
+ const i=$(id);if(i)reset406(i,i.defaultValue,i.parentElement.textContent.trim().split('\n')[0])
+}
 const workspace=document.querySelector('main');
 const divider=document.querySelector('.splitter');
 const controls=document.querySelector('.controls');
@@ -5172,7 +5697,7 @@ controls.querySelectorAll('details').forEach(panel=>{
 ;(()=>{
 const box=document.createElement('dialog');
 box.style.cssText='color:CanvasText;background:Canvas;border:none;border-radius:18px;padding:20px;width:min(410px,90vw);box-shadow:0 12px 90px #0007;max-height:85vh;color-scheme:light dark';
-box.innerHTML='<strong>影框 EXIF Pro · 4.0.0</strong><p></p><div style="white-space:pre-wrap;overflow:auto;max-height:38vh;font-size:14px;line-height:1.6"></div><footer style="display:flex;gap:6px;flex-wrap:wrap;margin-top:16px"><button>立即更新</button><button>跳过此版本</button><button>关闭</button></footer>';
+box.innerHTML='<strong>影框 EXIF Pro · 4.0.10</strong><p></p><div style="white-space:pre-wrap;overflow:auto;max-height:38vh;font-size:14px;line-height:1.6"></div><footer style="display:flex;gap:6px;flex-wrap:wrap;margin-top:16px"><button>立即更新</button><button>跳过此版本</button><button>关闭</button></footer>';
 document.body.append(box);
 const [go,skip,close]=box.querySelectorAll('button'),msg=box.querySelector('p'),notes=box.querySelector('div');
 for(const b of [go,skip,close])b.style.cssText='background:#7772;color:inherit;padding:10px;border:0;border-radius:10px;font-size:14px';

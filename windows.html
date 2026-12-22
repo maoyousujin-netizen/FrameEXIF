@@ -570,7 +570,69 @@ main{grid-template-columns:minmax(0,1fr) clamp(390px,36vw,590px);grid-template-r
 #gearPane,#marks4{padding:6px 0 16px}
 #chooser4 .row4:first-child{margin-top:0}
 @media(max-width:600px){#chooser4{margin:auto auto 0;width:100%;border-radius:20px 20px 0 0;max-height:72dvh}.kit4{font-size:13px}}
-</style></head>
+</style><style>
+#labBtn,#frames .current #hotTab,body:not(.easy) #frames #brandsJump{display:none!important}
+.modes402,.positions402{display:grid!important;grid-template-columns:repeat(4,1fr);padding:4px;background:var(--card);border-radius:13px;gap:3px!important;margin:0 0 11px;flex:none}
+body:not(.easy) #frames .modes402{display:none!important}
+body .controls .modes402 button,body .controls .positions402 button{color:inherit!important;background:transparent!important;border:none!important;border-radius:10px;font-size:13px;line-height:20px;padding:7px 0;cursor:pointer;min-width:0}
+body .controls .modes402 button[aria-pressed=true],body .controls .positions402 button[aria-pressed=true]{color:var(--contrast)!important;background:var(--accent)!important;font-weight:600}
+#simple402{margin-bottom:16px}#simple402 .positions402{margin-top:8px}
+#gearPane>div.row4>button{padding:13px 11px;border-radius:11px}
+#gearPane>details{margin-top:12px}
+#watermark>details>summary{font-size:14px;padding:15px 0}
+#marks4>strong{display:none}
+@media(max-height:675px){.modes402{padding:2px;margin-bottom:4px}body.easy #frames .current{margin-bottom:3px}}
+</style><style>
+ #dropOverlay{pointer-events:none!important}
+ #frames #exif403{display:block;flex:none;width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:left;font-size:13px;font-weight:500;color:var(--accent);background:transparent;border:0;padding:0 0 8px;cursor:pointer}
+ </style><style>
+body:not(.easy) #frames .modes402{display:grid!important}
+body:not(.easy) #frames .current :is(#selected,#matches),body.easy #frames :is(#quickCamera,#quickRoll,#restore404){display:none!important}
+body:not(.easy) #frames .current{display:flex;gap:6px;height:auto;margin:0 0 9px;flex:none}
+body:not(.easy) #frames .current button:not(#star){font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;max-width:none;padding:8px;color:var(--text);background:var(--card);border:1px solid var(--border);border-radius:10px}
+body:not(.easy) #frames #quickCamera{flex:1.35}
+body:not(.easy) #frames #quickRoll{flex:1}
+body:not(.easy) #frames #star{padding:2px 4px}
+body:not(.easy) #frames #formatBtn{flex:0 1 auto}
+body:not(.easy) #frames .modes402{margin-bottom:9px}
+#simple402 .row4 button{flex:1}
+#simple402 .field{margin-block:12px}
+.direct404{padding:8px 0 13px;display:grid;gap:12px}
+.direct404 .range-item{margin:0}
+#chooser4 .row4 button{flex:1}
+#chooser4 .row4:first-child button{flex:none}
+#chooser4 [type=search]{appearance:auto}
+#chooser4 .results4 button[aria-pressed=true]{border-color:var(--accent)}
+#chooser4 .results4 small{white-space:nowrap}
+@media(max-height:700px){body:not(.easy) #frames .current{margin-bottom:5px}#frames #styleGrid{min-height:65px}}
+</style>
+<style>
+.adjust{grid-template-columns:70px minmax(0,1fr) 35px 34px!important;gap:4px!important}
+.adjust input,.wrap406 input{min-width:0;width:100%}
+.wrap406{display:flex;align-items:center;gap:5px;width:100%}
+.range-head{align-items:center;gap:6px}
+.range-head strong{margin-left:auto}
+body button.undo406{padding:0!important;display:inline-grid;place-items:center;flex:0 0 34px!important;width:34px!important;min-width:0!important;height:34px!important;min-height:0!important;border:0!important;background:transparent!important;box-shadow:none!important;color:inherit;opacity:.7;cursor:pointer}
+body button.undo406:hover,body button.undo406:active{color:var(--accent);opacity:1;background:rgba(125,125,125,.12)!important}
+</style>
+<style>
+#chooser4.browse409{padding:0 14px 14px;max-height:84vh;max-height:84dvh;overflow-anchor:none}
+#chooser4.browse409>.row4:first-child{position:sticky;top:0;background:var(--panel);z-index:2;margin:0;padding:10px 0}
+#chooser4.browse409>details{margin:0;padding:0;border:none;border-top:1px solid var(--border)}
+#chooser4.browse409>details>summary{padding:13px 2px;margin:0;cursor:pointer;font-weight:600}
+#chooser4.browse409 .heading409{background:none;border:0;box-shadow:none;display:block;width:100%;padding:8px 2px;text-align:left;font-size:13px;font-weight:600;min-height:32px}
+.rail409{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 22px)/3.18);gap:7px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;padding:0 0 8px}
+#chooser4 .rail409 button{display:flex;flex-direction:column;gap:5px;align-items:stretch;min-width:0;padding:5px;border-radius:10px;scroll-snap-align:start}
+.rail409 canvas{width:100%;height:clamp(65px,10vh,106px);object-fit:contain;display:block}
+.rail409 span{font-size:12px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+@media(min-width:750px){#chooser4.browse409{width:min(740px,90vw)}.rail409{grid-auto-columns:calc((100% - 28px)/5)}}
+#chooser4 .part409{border-top:1px solid var(--border);margin:0;padding:0 4px}
+#chooser4 .part409 .heading409{min-height:44px;padding:10px 5px;cursor:pointer}
+#chooser4 .heading409[aria-expanded]::after{content:"＋";float:right;color:var(--accent);font-size:16px}
+#chooser4 .heading409[aria-expanded=true]::after{content:"−"}
+#chooser4 .heading409[aria-expanded=true]{color:var(--accent)}
+</style>
+</head>
 <body>
 
 <header>
@@ -666,7 +728,7 @@ main{grid-template-columns:minmax(0,1fr) clamp(390px,36vw,590px);grid-template-r
     <div class="sub-panel" id="brandBarOptions">
       <div class="section-head" style="margin-bottom:0;">
         <span class="section-title">品牌徽标与配色设置</span>
-        <span class="badge badge-ok">支持同品牌多标识</span>
+        <span class="badge badge-ok">跟随所选机身</span>
       </div>
       <div class="field" id="themeRow">
         <label>边框 / 底栏配色</label>
@@ -691,7 +753,7 @@ main{grid-template-columns:minmax(0,1fr) clamp(390px,36vw,590px);grid-template-r
         </label>
       </div>
       <div class="toggle-row" id="autoBadgeRow">
-        <span>徽标自动跟随 EXIF 品牌</span>
+        <span>自动选择当前品牌徽标</span>
         <label class="switch">
           <input type="checkbox" id="autoBadge" checked>
           <span class="slider-sw"></span>
@@ -702,7 +764,7 @@ main{grid-template-columns:minmax(0,1fr) clamp(390px,36vw,590px);grid-template-r
         <div class="variant-chips" id="variantChips"></div>
       </div>
       <div class="field" id="manualBadgeWrap" style="display:none;">
-        <label>手动选择徽标</label>
+        <label>同品牌徽标</label>
         <select id="badgeSelect"></select>
       </div>
     </div>
@@ -710,7 +772,7 @@ main{grid-template-columns:minmax(0,1fr) clamp(390px,36vw,590px);grid-template-r
     <!-- 相机与 EXIF 参数 -->
     <div>
       <div class="section-head">
-        <span class="section-title">当前照片 EXIF 参数</span>
+        <span class="section-title">当前生效的拍摄参数</span>
         <span class="badge badge-neutral" id="exifBadge">示例参数</span>
       </div>
       <div class="form-grid">
@@ -719,8 +781,8 @@ main{grid-template-columns:minmax(0,1fr) clamp(390px,36vw,590px);grid-template-r
           <select id="inBrand"></select>
         </div>
         <div class="field">
-          <label>相机型号</label>
-          <input type="text" id="inModel" placeholder="如 ILCE-7RM2">
+          <label>机型 · 点选更换</label>
+          <input type="text" id="inModel" placeholder="选择机身">
         </div>
         <div class="field">
           <label>焦距</label>
@@ -759,7 +821,7 @@ main{grid-template-columns:minmax(0,1fr) clamp(390px,36vw,590px);grid-template-r
         <label class="switch"><input type="checkbox" id="showDate"><span class="slider-sw"></span></label>
       </div>
       <div class="warn-box" id="exifWarn">
-        未在文件中发现 EXIF/XMP 元数据。请尝试选择相机原始照片或勾选「原图」导入。
+        未读到 EXIF。胶片扫描件可直接填写，留空的项目不会显示。
       </div>
     </div>
 
@@ -810,7 +872,7 @@ main{grid-template-columns:minmax(0,1fr) clamp(390px,36vw,590px);grid-template-r
         ⚡ 批量导出全部 (0 张 JPG)
       </button>
     </div>
-  <details id="deskAbout"><summary>影框 EXIF Pro · Windows 4.0.0</summary><p>照片在本地处理。Ctrl + O 添加照片，方向键切换，Ctrl + S 打开导出窗口。导入文件夹包含子目录，清空队列不会删除原图。</p><button id="downloadBuild">检查更新</button><label style="display:flex;align-items:center;gap:8px;margin-top:10px"><input type="checkbox" style="width:auto" id="autoBuild">启动时自动检查更新</label></details></aside>
+  <details id="deskAbout"><summary>影框 EXIF Pro · Windows 4.0.10</summary><p>照片在本地处理。Ctrl + O 添加照片，方向键切换，Ctrl + S 打开导出窗口。导入文件夹包含子目录，清空队列不会删除原图。</p><button id="downloadBuild">检查更新</button><label style="display:flex;align-items:center;gap:8px;margin-top:10px"><input type="checkbox" style="width:auto" id="autoBuild">启动时自动检查更新</label></details></aside>
 </main>
 
 <div id="toast"></div>

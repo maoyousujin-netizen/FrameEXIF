@@ -2,7 +2,7 @@ Unicode true
 !include "MUI2.nsh"
 !include "WinVer.nsh"
 Name "影框 EXIF Pro"
-OutFile "/mnt/data/FrameEXIF-4.0.0-${ARCH}-Setup.exe"
+OutFile "/mnt/data/FrameEXIF-4.0.10-${ARCH}-Setup.exe"
 RequestExecutionLevel user
 InstallDir "$LOCALAPPDATA\Programs\FrameEXIF"
 InstallDirRegKey HKCU "Software\FrameEXIF" "Path"
@@ -43,7 +43,7 @@ Section
  WriteUninstaller "$INSTDIR\Uninstall.exe"
  WriteRegStr HKCU "Software\FrameEXIF" "Path" "$INSTDIR"
  WriteRegStr HKCU "${KEY}" "DisplayName" "影框 EXIF Pro"
- WriteRegStr HKCU "${KEY}" "DisplayVersion" "4.0.0"
+ WriteRegStr HKCU "${KEY}" "DisplayVersion" "4.0.10"
  WriteRegStr HKCU "${KEY}" "DisplayIcon" "$INSTDIR\FrameEXIF.exe"
  WriteRegStr HKCU "${KEY}" "UninstallString" '$\"$INSTDIR\Uninstall.exe$\"'
  CreateShortcut "$DESKTOP\影框 EXIF Pro.lnk" "$INSTDIR\FrameEXIF.exe"

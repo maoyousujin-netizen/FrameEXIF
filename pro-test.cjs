@@ -6,6 +6,7 @@ const p=await b.newPage({viewport:file.startsWith('android')?{width:390,height:8
 p.on('pageerror',e=>console.log(e.stack.slice(0,390)))
 p.setDefaultTimeout(8000)
 await p.addInitScript(()=>localStorage.setItem('look3',JSON.stringify({simple:false})));await p.goto('file://'+process.cwd()+'/'+file)
+await p.locator('#fxHome header button').filter({hasText:'旧版图库'}).click()
 await p.waitForSelector('#previewCanvas')
 await p.click('#quickCamera');await p.fill('#chooser4 input','500c/m');await p.click('.results4 button');await p.click('#quickRoll');await p.fill('#chooser4 input','portra 400');await p.click('.results4 button');await p.click('[data-style=brand_dual]');await p.waitForTimeout(650)
 await p.screenshot({path:file.startsWith('android')?'/tmp/pro-mobile.png':'/tmp/pro-desktop.png'})

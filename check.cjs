@@ -6,6 +6,7 @@ const p=await b.newPage({viewport:file.startsWith('android')?{width:390,height:8
 p.on('pageerror',e=>console.log(e.stack.slice(0,390)))
 p.setDefaultTimeout(8000)
 await p.addInitScript(()=>localStorage.setItem('look3',JSON.stringify({simple:false})));await p.goto('file://'+process.cwd()+'/'+file)
+await p.locator('#fxHome header button').filter({hasText:'旧版图库'}).click()
 await p.waitForSelector('#previewCanvas')
 console.log(file,await p.evaluate(()=>[typeof kit,typeof setup4,document.querySelector('#dock')?.innerText,document.querySelector('#previewCanvas').width]))
 await p.click('[data-page=equipment]');await p.click('#gearPane button')

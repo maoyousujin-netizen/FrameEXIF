@@ -6,6 +6,7 @@ const p=await b.newPage({viewport:file.startsWith('android')?{width:390,height:8
 p.on('pageerror',e=>console.log(e.stack.slice(0,390)))
 p.setDefaultTimeout(8000)
 await p.addInitScript(()=>localStorage.setItem('look3',JSON.stringify({simple:false})));await p.goto('file://'+process.cwd()+'/'+file)
+await p.locator('#fxHome header button').filter({hasText:'旧版图库'}).click()
 await p.waitForSelector('#previewCanvas')
 const assert=require('assert')
 const buf=await p.evaluate(()=>{let c=surface(1200,800),g=c.getContext('2d');g.drawImage(state.current.img,0,0,1200,800);return c.toDataURL('image/jpeg').split(',')[1]})

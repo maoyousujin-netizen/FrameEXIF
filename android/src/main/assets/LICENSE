@@ -1,0 +1,34 @@
+FrameEXIF Pro (影框 EXIF Pro) — Source-Available Noncommercial License
+======================================================================
+
+Required Notice: Copyright (c) 2026 maoyousujin-netizen (https://github.com/maoyousujin-netizen/FrameEXIF)
+
+1. Software License (Source Code, UI & Curated Frame Renderers)
+---------------------------------------------------------------
+This project's original source code, user interface, and frame rendering
+implementations are licensed under the PolyForm Noncommercial License 1.0.0:
+
+    Official License URL: https://polyformproject.org/licenses/noncommercial/1.0.0
+
+Summary of Key Conditions (Informative — Official Terms Govern):
+- Permitted: Free personal use, study, modification, secondary creation,
+  and noncommercial redistribution, provided you retain the Required Notice,
+  license link/terms, and clearly label any modified build as unofficial.
+- Prohibited: Any direct or indirect commercial use or monetization of the
+  software, source code, or repackaged builds (including resale on
+  e-commerce/secondhand platforms, paid bundles, paid community paywalls,
+  or ad-supported/paid repackaging) without separate written permission.
+- User Output Clarification: Restrictions apply ONLY to the software and
+  source code. Photographs exported by users through FrameEXIF Pro belong
+  100% to the user and may be used freely for personal or commercial work.
+- Warranty: Provided "AS IS" without warranty or liability.
+
+2. Third-Party Data & Components (Separate Licenses)
+----------------------------------------------------
+- Optical Lens Catalog (lenses.json): Derived in part from Lensfun
+  contributors and shared separately under CC BY-SA 3.0. This noncommercial
+  restriction does NOT apply to lenses.json. See LENS-NOTICE.txt.
+- Desktop Runtime: Windows builds bundle Electron; retain Electron's
+  LICENSE and LICENSES.chromium.html in distributed binaries.
+
+Additional permission: users may process their own authorized images for commercial delivery and sell the resulting photographs. This does not permit selling the software.

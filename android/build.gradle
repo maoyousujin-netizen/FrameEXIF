@@ -1,0 +1,54 @@
+plugins {
+    id 'com.android.application' version '8.9.2'
+}
+
+def signingDir = System.getenv('FRAMEEXIF_SIGNING_DIR')
+        ? file(System.getenv('FRAMEEXIF_SIGNING_DIR'))
+        : new File(rootProject.projectDir.parentFile.parentFile, 'FrameEXIF-Signing')
+
+def ksPropsFile = [
+        new File(signingDir, 'keystore.properties'),
+        file('keystore.properties')
+].find { it.exists() }
+
+def ksProps = new Properties()
+if (ksPropsFile != null) {
+    ksPropsFile.withInputStream { ksProps.load(it) }
+}
+
+def ksStoreFilePath = ksProps['storeFile'] ?: System.getenv('FRAMEEXIF_KEYSTORE_FILE')
+def ksStoreFile = ksStoreFilePath ? file(ksStoreFilePath) : null
+if ((ksStoreFile == null || !ksStoreFile.exists()) && ksPropsFile != null) {
+    def sibling = new File(ksPropsFile.parentFile, 'release.p12')
+    if (sibling.exists()) ksStoreFile = sibling
+}
+def hasReleaseSigning = ksStoreFile != null && ksStoreFile.exists()
+
+android {
+    namespace 'app.frame.exif'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'app.frame.exif'
+        minSdk 31
+        targetSdk 35
+        versionCode 33
+        versionName '5.0.0'
+    }
+    if (hasReleaseSigning) {
+        signingConfigs {
+            release {
+                storeFile ksStoreFile
+                storeType ksProps['storeType'] ?: 'PKCS12'
+                storePassword ksProps['storePassword'] ?: System.getenv('FRAMEEXIF_KEYSTORE_PASSWORD') ?: ''
+                keyAlias ksProps['keyAlias'] ?: System.getenv('FRAMEEXIF_KEY_ALIAS') ?: ''
+                keyPassword ksProps['keyPassword'] ?: System.getenv('FRAMEEXIF_KEY_PASSWORD') ?: ''
+            }
+        }
+        buildTypes {
+            release {
+                signingConfig signingConfigs.release
+                minifyEnabled false
+            }
+        }
+    }
+}

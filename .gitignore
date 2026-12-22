@@ -1,9 +1,16 @@
-.gradle/
-.idea/
-build/
-local.properties
+# Build outputs & staging
+dist/
+Win7-x86/
+Win10-11-x64/
+*.nsh
+android/.gradle/
+android/build/
+node_modules/
+
+# Strictly ignore all Android signing keys, certificates & passwords
 *.p12
+*.pfx
 *.jks
 *.keystore
-*.pem
-pass
+keystore.properties
+FrameEXIF-Signing/

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<!--CSP_PLACEHOLDER-->
+<title>影框 EXIF Pro 5.0</title>
+<!--STYLE_PLACEHOLDER-->
+</head>
+<body>
+
+<!-- Shared Hidden File Inputs -->
+<input type="file" id="filePhotoInput" class="sr-file" accept="image/*" multiple>
+<input type="file" id="fileFolderInput" class="sr-file" webkitdirectory multiple>
+<input type="file" id="fileMarkInput" class="sr-file" accept="image/png,image/jpeg,image/webp,image/svg+xml" multiple>
+<input type="file" id="fileBgInput" class="sr-file" accept="image/*">
+<input type="file" id="fileCollageInput" class="sr-file" accept="image/*" multiple>
+
+<!-- ==================== 1. UNIFIED TEMPLATE PLAZA VIEW ==================== -->
+<section id="plazaView" class="app-view">
+  <header class="topbar">
+    <div class="brand" id="plazaBrand">
+      <div class="brand-mark">影</div>
+      <span>影框 EXIF</span>
+      <span class="brand-sub">PRO 5.0</span>
+    </div>
+    <div class="topbar-spacer"></div>
+    <div class="topbar-group">
+      <button class="btn" id="btnPlazaCollage">⊞ 拼图工坊</button>
+      <button class="btn" id="btnPlazaImport">＋ 导入照片</button>
+      <button class="btn hide-sm" id="btnPlazaFolder">导入文件夹</button>
+      <button class="btn btn-icon" id="btnPlazaSettings" title="外观与更新">⚙</button>
+      <button class="btn btn-icon" id="btnPlazaLegal" title="许可与使用声明">ⓘ</button>
+    </div>
+  </header>
+
+  <div class="plaza-toolbar">
+    <div class="search-box">
+      <input type="search" id="plazaSearch" class="input" placeholder="搜索边框 / 品牌 / 胶片 / 风格（如 徕卡、拍立得、电影、圣诞）">
+    </div>
+    <button class="btn btn-sm" id="btnPlazaFavOnly">♡ 仅看收藏</button>
+    <button class="btn btn-sm" id="btnPlazaViewMode">⊞ 网格总览</button>
+    <button class="btn btn-sm btn-soft" id="btnPlazaResume" hidden>返回编辑 →</button>
+  </div>
+
+  <nav class="cat-pills" id="plazaCats" aria-label="模板分类"></nav>
+
+  <div class="plaza-photo-banner" id="plazaPhotoBanner" hidden>
+    <span id="plazaPhotoText">已导入 0 张照片 · 点击下方任意模板直接进入编辑</span>
+    <div class="topbar-group">
+      <button class="btn btn-sm btn-accent" id="btnPlazaGoEdit">进入编辑器</button>
+      <button class="btn btn-sm btn-ghost" id="btnPlazaClearPhotos">清空照片</button>
+    </div>
+  </div>
+
+  <div class="plaza-scroll" id="plazaBody"></div>
+</section>
+
+<!-- ==================== 2. FOCUSED EDITOR WORKBENCH VIEW ==================== -->
+<section id="editorView" class="app-view" hidden>
+  <header class="topbar">
+    <button class="btn" id="btnBackPlaza">← 广场</button>
+    <div class="tpl-pill">
+      <span id="editorTplName">徕卡经典底栏</span>
+      <button class="fav-star" id="btnEditorFav" title="收藏模板">♡</button>
+    </div>
+    <div class="topbar-sep hide-sm"></div>
+    <div class="topbar-group">
+      <button class="btn btn-icon" id="btnUndo" title="撤销 (Ctrl+Z)" disabled>↶</button>
+      <button class="btn btn-icon" id="btnRedo" title="重做 (Ctrl+Y)" disabled>↷</button>
+    </div>
+    <div class="topbar-spacer"></div>
+    <div class="topbar-group">
+      <button class="btn" id="btnEditorImport" title="导入照片 (Ctrl+O)">＋ 导入</button>
+      <button class="btn hide-sm" id="btnEditorFolder" title="导入文件夹">文件夹</button>
+      <button class="btn hide-sm" id="btnEditorCollage">拼图</button>
+      <button class="btn btn-icon hide-sm" id="btnToggleInspector" title="隐藏/展开参数面板">◧</button>
+      <button class="btn btn-icon hide-sm" id="btnEditorSettings" title="外观与更新">⚙</button>
+      <button class="btn btn-accent" id="btnOpenExport" title="导出成品 (Ctrl+S)">导出</button>
+    </div>
+  </header>
+
+  <div class="workbench" id="workbench">
+    <!-- Center/Left Live Preview Stage -->
+    <div class="stage-col" id="dropZone">
+      <div class="canvas-stage" id="canvasStage">
+        <div class="drop-overlay" id="dropOverlay">
+          <div>松开鼠标即可导入照片</div>
+          <small style="color:var(--text-2);font-weight:500;">支持单张、多张照片及整个文件夹</small>
+        </div>
+
+        <!-- Sample Switcher / Import CTA when using Demo Photo -->
+        <div class="stage-top-bar" id="sampleBar">
+          <div class="stage-chip-group" id="sampleOrientationGroup">
+            <button class="stage-chip active" data-sample="0">横图 3:2</button>
+            <button class="stage-chip" data-sample="1">宽幅 21:9</button>
+            <button class="stage-chip" data-sample="2">竖图 3:4</button>
+            <button class="stage-chip" data-sample="3">方图 1:1</button>
+          </div>
+          <button class="btn btn-sm btn-accent" id="btnStageImportCTA">导入我的照片</button>
+        </div>
+
+        <canvas id="previewCanvas"></canvas>
+
+        <div class="stage-info-pill" id="stageInfoPill">示例图 · 实时预览</div>
+
+        <div class="stage-zoom-bar">
+          <button id="btnZoomOut" title="缩小">−</button>
+          <button id="btnZoomReset" title="双击画布复位">100%</button>
+          <button id="btnZoomIn" title="放大">＋</button>
+          <button id="btnFullscreen" title="全屏看图 (Esc退出)">⛶</button>
+        </div>
+      </div>
+
+      <!-- Bottom Dock: Sibling Series Strip + Photo Queue -->
+      <div class="stage-dock">
+        <div class="dock-row" id="queueDockRow" hidden>
+          <span class="dock-label" id="queueLabel">队列 0</span>
+          <div class="dock-strip" id="queueStrip"></div>
+          <button class="btn btn-sm" id="btnQueueAdd" title="继续添加照片">＋</button>
+          <button class="btn btn-sm btn-ghost" id="btnQueueClear" title="清空队列">清空</button>
+        </div>
+        <div class="dock-row">
+          <span class="dock-label" id="seriesLabel">同系列</span>
+          <div class="dock-strip" id="seriesStrip"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Draggable Height Splitter -->
+    <div class="mobile-splitter" id="mobileSplitter" role="separator" aria-label="拖动调整预览高度"></div>
+
+    <!-- Right Dynamic Parameter Inspector -->
+    <aside class="inspector" id="inspector">
+      <nav class="insp-tabs" id="inspTabs">
+        <button class="insp-tab active" data-tab="template">模板</button>
+        <button class="insp-tab" data-tab="gear">器材</button>
+        <button class="insp-tab" data-tab="tools">调整</button>
+        <button class="insp-tab" data-tab="watermark">水印</button>
+        <button class="insp-tab" data-tab="presets">预设</button>
+      </nav>
+      <div class="insp-body" id="inspBody"></div>
+    </aside>
+  </div>
+</section>
+
+<!-- ==================== 3. COLLAGE WORKSHOP VIEW ==================== -->
+<section id="collageView" class="app-view" hidden>
+  <header class="topbar">
+    <button class="btn" id="btnCollageBack">← 返回</button>
+    <div class="brand"><span>⊞ 拼图工坊</span></div>
+    <div class="topbar-spacer"></div>
+    <div class="topbar-group">
+      <button class="btn" id="btnCollageAdd">＋ 添加照片</button>
+      <button class="btn btn-accent" id="btnCollageExport">导出拼图</button>
+    </div>
+  </header>
+
+  <div class="workbench" id="collageWorkbench">
+    <div class="stage-col">
+      <div class="canvas-stage" id="collageStage">
+        <canvas id="collageCanvas"></canvas>
+      </div>
+      <div class="stage-dock">
+        <div class="dock-row">
+          <span class="dock-label">拼图顺序</span>
+          <div class="dock-strip" id="collagePhotoStrip"></div>
+        </div>
+      </div>
+    </div>
+    <div class="mobile-splitter" id="collageSplitter"></div>
+    <aside class="inspector">
+      <div class="insp-body" id="collageInspector"></div>
+    </aside>
+  </div>
+</section>
+
+<!-- ==================== MODALS / DIALOGS ==================== -->
+
+<!-- Unified Equipment / Lens / Film & Simulation Picker Modal -->
+<dialog id="gearDialog" class="modal">
+  <div class="modal-head">
+    <span class="modal-title" id="gearDlgTitle">选择器材</span>
+    <button class="btn btn-sm" id="gearDlgClose">关闭</button>
+  </div>
+  <div class="modal-body" id="gearDlgBody"></div>
+</dialog>
+
+<!-- Template Picker Modal (used by Collage for whole-board or per-photo frame) -->
+<dialog id="framePickDialog" class="modal">
+  <div class="modal-head">
+    <span class="modal-title" id="framePickTitle">选择边框模板</span>
+    <button class="btn btn-sm" id="framePickClose">关闭</button>
+  </div>
+  <div class="modal-body" id="framePickBody"></div>
+</dialog>
+
+<!-- Export Dialog -->
+<dialog id="exportDialog" class="modal">
+  <div class="modal-head">
+    <span class="modal-title">导出成品</span>
+    <button class="btn btn-sm" id="exportClose">关闭</button>
+  </div>
+  <div class="modal-body" id="exportBody"></div>
+  <div class="modal-foot" id="exportFoot"></div>
+</dialog>
+
+<!-- Appearance & Update Settings Dialog -->
+<dialog id="settingsDialog" class="modal">
+  <div class="modal-head">
+    <span class="modal-title">外观主题与软件更新</span>
+    <button class="btn btn-sm" id="settingsClose">关闭</button>
+  </div>
+  <div class="modal-body" id="settingsBody"></div>
+</dialog>
+
+<!-- Legal & License Notice Dialog -->
+<dialog id="legalDialog" class="modal">
+  <div class="modal-head">
+    <span class="modal-title">关于影框 EXIF Pro · 许可与免责声明</span>
+    <button class="btn btn-sm" id="legalClose">关闭</button>
+  </div>
+  <div class="modal-body">
+    <div style="white-space:pre-wrap;line-height:1.7;font-size:12.5px;color:var(--text-2);" id="legalContent"></div>
+  </div>
+</dialog>
+
+<!-- Automatic Update Push Dialog (with "不再提示" checkbox) -->
+<dialog id="updatePushDialog" class="modal" style="width:min(460px,92vw);">
+  <div class="modal-head">
+    <span class="modal-title" id="updPushTitle">发现新版本</span>
+    <button class="btn btn-sm" id="updPushClose">关闭</button>
+  </div>
+  <div class="modal-body" id="updPushBody"></div>
+  <div class="modal-foot" id="updPushFoot"></div>
+</dialog>
+
+<div id="toast"></div>
+
+<!--SCRIPT_PLACEHOLDER-->
+</body>
+</html>

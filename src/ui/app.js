@@ -932,8 +932,10 @@ function showToast(msg) {
       showToast('未检测到支持的图片文件');
       return;
     }
+    if (files.length > 3) showToast(`正在导入 ${files.length} 张照片…`);
     const added = [];
-    for (const f of files) {
+    for (let idx = 0; idx < files.length; idx++) {
+      const f = files[idx];
       try {
         const thumbUrl = URL.createObjectURL(f);
         const img = await new Promise((res, rej) => {
@@ -970,15 +972,21 @@ function showToast(msg) {
     const firstNewIdx = AppState.queue.length;
     AppState.queue.push(...added);
     AppState.activeIdx = firstNewIdx;
-    showToast(`已导入 ${added.length} 张照片`);
+    showToast(`已导入 ${added.length} 张照片（队列共 ${AppState.queue.length} 张）`);
     if (AppState.view === 'plaza') renderPlaza();
     else { renderEditorAll(); resetZoom(); }
   }
 
-  // Recursive drag-and-drop directory reader (Windows Desktop folders!)
+  // Recursive drag-and-drop reader supporting single file, multi-file, folders, and mixed drops!
+  // CRITICAL: Snapshot ALL entries & File objects SYNCHRONOUSLY before the first `await`,
+  // because Chromium/Electron clears DataTransferItemList immediately after yielding!
   async function extractDroppedFiles(dataTransfer) {
+    const rawFiles = Array.from(dataTransfer.files || []);
+    const entries = Array.from(dataTransfer.items || [])
+      .map(it => (typeof it.webkitGetAsEntry === 'function' ? it.webkitGetAsEntry() : null))
+      .filter(Boolean);
+
     const out = [];
-    const items = Array.from(dataTransfer.items || []);
     async function walkEntry(entry) {
       if (entry.isFile) {
         const f = await new Promise(res => entry.file(res, () => res(null)));
@@ -992,13 +1000,14 @@ function showToast(msg) {
         }
       }
     }
-    if (items.length && items[0].webkitGetAsEntry) {
-      for (const it of items) {
-        const ent = it.webkitGetAsEntry();
-        if (ent) await walkEntry(ent);
-      }
-    } else {
-      out.push(...Array.from(dataTransfer.files || []));
+
+    if (entries.length) {
+      for (const ent of entries) await walkEntry(ent);
+    }
+    if (!out.length && rawFiles.length) return rawFiles;
+    // If rawFiles had more direct files than entries resolved (edge case), include any missing ones
+    if (rawFiles.length > out.length && entries.every(e => e.isFile)) {
+      return rawFiles;
     }
     return out;
   }
@@ -1327,7 +1336,8 @@ function showToast(msg) {
     catalog: TEMPLATE_CATALOG,
     openTemplate: openTemplateInEditor,
     setView,
-    renderPreview: renderPreviewNow
+    renderPreview: renderPreviewNow,
+    extractDroppedFiles
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

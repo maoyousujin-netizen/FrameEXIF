@@ -27,8 +27,8 @@
     <div class="topbar-spacer"></div>
     <div class="topbar-group">
       <button class="btn" id="btnPlazaCollage">⊞ 拼图工坊</button>
-      <button class="btn" id="btnPlazaImport">＋ 导入照片</button>
-      <button class="btn hide-sm" id="btnPlazaFolder">导入文件夹</button>
+      <button class="btn" id="btnPlazaImport" title="单张或多选批量导入照片">＋ 导入 / 批量</button>
+      <button class="btn hide-sm" id="btnPlazaFolder" title="导入整个文件夹及子目录内照片">导入文件夹</button>
       <button class="btn btn-icon" id="btnPlazaSettings" title="外观与更新">⚙</button>
       <button class="btn btn-icon" id="btnPlazaLegal" title="许可与使用声明">ⓘ</button>
     </div>
@@ -71,8 +71,8 @@
     </div>
     <div class="topbar-spacer"></div>
     <div class="topbar-group">
-      <button class="btn" id="btnEditorImport" title="导入照片 (Ctrl+O)">＋ 导入</button>
-      <button class="btn hide-sm" id="btnEditorFolder" title="导入文件夹">文件夹</button>
+      <button class="btn" id="btnEditorImport" title="单张或多选批量导入 (Ctrl+O)">＋ 导入 / 批量</button>
+      <button class="btn hide-sm" id="btnEditorFolder" title="导入整个文件夹（含子目录）">导入文件夹</button>
       <button class="btn hide-sm" id="btnEditorCollage">拼图</button>
       <button class="btn btn-icon hide-sm" id="btnToggleInspector" title="隐藏/展开参数面板">◧</button>
       <button class="btn btn-icon hide-sm" id="btnEditorSettings" title="外观与更新">⚙</button>
@@ -86,7 +86,7 @@
       <div class="canvas-stage" id="canvasStage">
         <div class="drop-overlay" id="dropOverlay">
           <div>松开鼠标即可导入照片</div>
-          <small style="color:var(--text-2);font-weight:500;">支持单张、多张照片及整个文件夹</small>
+          <small style="color:var(--text-2);font-weight:500;">支持拖入单张、多张批量图片及整个文件夹（可混合拖入）</small>
         </div>
 
         <!-- Sample Switcher / Import CTA when using Demo Photo -->

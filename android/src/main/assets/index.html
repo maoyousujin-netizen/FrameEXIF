@@ -681,8 +681,8 @@ dialog.modal::backdrop { background: rgba(6, 8, 13, 0.72); backdrop-filter: blur
     <div class="topbar-spacer"></div>
     <div class="topbar-group">
       <button class="btn" id="btnPlazaCollage">⊞ 拼图工坊</button>
-      <button class="btn" id="btnPlazaImport">＋ 导入照片</button>
-      <button class="btn hide-sm" id="btnPlazaFolder">导入文件夹</button>
+      <button class="btn" id="btnPlazaImport" title="单张或多选批量导入照片">＋ 导入 / 批量</button>
+      <button class="btn hide-sm" id="btnPlazaFolder" title="导入整个文件夹及子目录内照片">导入文件夹</button>
       <button class="btn btn-icon" id="btnPlazaSettings" title="外观与更新">⚙</button>
       <button class="btn btn-icon" id="btnPlazaLegal" title="许可与使用声明">ⓘ</button>
     </div>
@@ -725,8 +725,8 @@ dialog.modal::backdrop { background: rgba(6, 8, 13, 0.72); backdrop-filter: blur
     </div>
     <div class="topbar-spacer"></div>
     <div class="topbar-group">
-      <button class="btn" id="btnEditorImport" title="导入照片 (Ctrl+O)">＋ 导入</button>
-      <button class="btn hide-sm" id="btnEditorFolder" title="导入文件夹">文件夹</button>
+      <button class="btn" id="btnEditorImport" title="单张或多选批量导入 (Ctrl+O)">＋ 导入 / 批量</button>
+      <button class="btn hide-sm" id="btnEditorFolder" title="导入整个文件夹（含子目录）">导入文件夹</button>
       <button class="btn hide-sm" id="btnEditorCollage">拼图</button>
       <button class="btn btn-icon hide-sm" id="btnToggleInspector" title="隐藏/展开参数面板">◧</button>
       <button class="btn btn-icon hide-sm" id="btnEditorSettings" title="外观与更新">⚙</button>
@@ -740,7 +740,7 @@ dialog.modal::backdrop { background: rgba(6, 8, 13, 0.72); backdrop-filter: blur
       <div class="canvas-stage" id="canvasStage">
         <div class="drop-overlay" id="dropOverlay">
           <div>松开鼠标即可导入照片</div>
-          <small style="color:var(--text-2);font-weight:500;">支持单张、多张照片及整个文件夹</small>
+          <small style="color:var(--text-2);font-weight:500;">支持拖入单张、多张批量图片及整个文件夹（可混合拖入）</small>
         </div>
 
         <!-- Sample Switcher / Import CTA when using Demo Photo -->
@@ -10593,8 +10593,10 @@ function showToast(msg) {
       showToast('未检测到支持的图片文件');
       return;
     }
+    if (files.length > 3) showToast(`正在导入 ${files.length} 张照片…`);
     const added = [];
-    for (const f of files) {
+    for (let idx = 0; idx < files.length; idx++) {
+      const f = files[idx];
       try {
         const thumbUrl = URL.createObjectURL(f);
         const img = await new Promise((res, rej) => {
@@ -10631,15 +10633,21 @@ function showToast(msg) {
     const firstNewIdx = AppState.queue.length;
     AppState.queue.push(...added);
     AppState.activeIdx = firstNewIdx;
-    showToast(`已导入 ${added.length} 张照片`);
+    showToast(`已导入 ${added.length} 张照片（队列共 ${AppState.queue.length} 张）`);
     if (AppState.view === 'plaza') renderPlaza();
     else { renderEditorAll(); resetZoom(); }
   }
 
-  // Recursive drag-and-drop directory reader (Windows Desktop folders!)
+  // Recursive drag-and-drop reader supporting single file, multi-file, folders, and mixed drops!
+  // CRITICAL: Snapshot ALL entries & File objects SYNCHRONOUSLY before the first `await`,
+  // because Chromium/Electron clears DataTransferItemList immediately after yielding!
   async function extractDroppedFiles(dataTransfer) {
+    const rawFiles = Array.from(dataTransfer.files || []);
+    const entries = Array.from(dataTransfer.items || [])
+      .map(it => (typeof it.webkitGetAsEntry === 'function' ? it.webkitGetAsEntry() : null))
+      .filter(Boolean);
+
     const out = [];
-    const items = Array.from(dataTransfer.items || []);
     async function walkEntry(entry) {
       if (entry.isFile) {
         const f = await new Promise(res => entry.file(res, () => res(null)));
@@ -10653,13 +10661,14 @@ function showToast(msg) {
         }
       }
     }
-    if (items.length && items[0].webkitGetAsEntry) {
-      for (const it of items) {
-        const ent = it.webkitGetAsEntry();
-        if (ent) await walkEntry(ent);
-      }
-    } else {
-      out.push(...Array.from(dataTransfer.files || []));
+
+    if (entries.length) {
+      for (const ent of entries) await walkEntry(ent);
+    }
+    if (!out.length && rawFiles.length) return rawFiles;
+    // If rawFiles had more direct files than entries resolved (edge case), include any missing ones
+    if (rawFiles.length > out.length && entries.every(e => e.isFile)) {
+      return rawFiles;
     }
     return out;
   }
@@ -10988,7 +10997,8 @@ function showToast(msg) {
     catalog: TEMPLATE_CATALOG,
     openTemplate: openTemplateInEditor,
     setView,
-    renderPreview: renderPreviewNow
+    renderPreview: renderPreviewNow,
+    extractDroppedFiles
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

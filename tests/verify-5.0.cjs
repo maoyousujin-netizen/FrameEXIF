@@ -159,6 +159,25 @@ const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
       console.log('Imported real photo #1:', realMeta.detected, realMeta.model);
       assert.notStrictEqual(realMeta.model, 'Q3 43', 'Sample EXIF leaked into real photo!');
 
+      // 6b. Test Multi-File Drag-and-Drop (simulates Chromium clearing DataTransferItemList after first await!)
+      const dropCount = await page.evaluate(async () => {
+        let cleared = false;
+        const fakeFile = name => new File([new Uint8Array([1, 2, 3])], name, { type: 'image/jpeg' });
+        const fakeItems = [1, 2, 3, 4, 5].map(n => ({
+          webkitGetAsEntry: () => {
+            if (cleared) return null; // Simulate Chromium wiping DataTransferItemList on first microtask yield!
+            return {
+              isFile: true,
+              isDirectory: false,
+              file: cb => setTimeout(() => { cleared = true; cb(fakeFile(`drop_${n}.jpg`)); }, 5)
+            };
+          }
+        }));
+        const result = await window.FrameEXIF.extractDroppedFiles({ items: fakeItems, files: [] });
+        return result.length;
+      });
+      assert.strictEqual(dropCount, 5, `Multi-file drag-and-drop lost files! Expected 5, got ${dropCount}`);
+
       // 7. Test Free Watermark Tab: empty default text + local IndexedDB library persistence
       await page.locator('#inspTabs button[data-tab="watermark"]').click();
       await page.waitForTimeout(150);

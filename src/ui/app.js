@@ -49,8 +49,15 @@ function showToast(msg) {
           }
           imgEl.src = thumbCache.get(tplId);
         };
-        if (sample.complete && sample.naturalWidth) renderIt();
-        else sample.decode().then(renderIt).catch(() => {});
+        const readyList = [];
+        if (!(sample.complete && sample.naturalWidth)) readyList.push(sample.decode().catch(() => {}));
+        if (tpl.engine === 'naiwa' && typeof NAIWA_SPRITES !== 'undefined') {
+          const spKey = tplId.startsWith('art_char_') ? tplId.replace('art_char_', '') : 'naiwa';
+          const sp = NAIWA_SPRITES[spKey];
+          if (sp && !(sp.complete && sp.naturalWidth)) readyList.push(sp.decode().catch(() => {}));
+        }
+        if (!readyList.length) renderIt();
+        else Promise.all(readyList).then(renderIt);
       }
     }, { rootMargin: '140px' });
   }
@@ -115,13 +122,15 @@ function showToast(msg) {
     $('btnPlazaFavOnly').textContent = AppState.plazaFavOnly ? `♥ 仅看收藏 (${AppState.favorites.length})` : `♡ 仅看收藏 (${AppState.favorites.length})`;
     $('btnPlazaViewMode').textContent = AppState.plazaView === 'grid' ? '▤ 切换货架' : '⊞ 网格总览';
 
-    // Category Pills
+    // Category Pills (counts reflect Scheme A visible templates!)
+    const visibleCatalog = TEMPLATE_CATALOG.filter(t => SeasonEngine.isTemplateVisible(t));
     const catNav = $('plazaCats');
     catNav.replaceChildren();
     CATEGORIES.forEach(cat => {
-      const cnt = cat.id === 'all' ? TEMPLATE_CATALOG.length
-        : cat.id === 'hot' ? TEMPLATE_CATALOG.filter(t => t.hot).length
-        : TEMPLATE_CATALOG.filter(t => t.cat === cat.id).length;
+      const cnt = cat.id === 'all' ? visibleCatalog.length
+        : cat.id === 'new' ? visibleCatalog.filter(t => t.isNew).length
+        : cat.id === 'rec' ? visibleCatalog.filter(t => t.hot).length
+        : visibleCatalog.filter(t => t.cat === cat.id).length;
       const b = mk(catNav, 'button', `cat-pill ${AppState.plazaCat === cat.id ? 'active' : ''}`);
       b.textContent = cat.label + ' ';
       mk(b, 'small', '', String(cnt));
@@ -133,8 +142,39 @@ function showToast(msg) {
     const body = $('plazaBody');
     body.replaceChildren();
 
+    const activeSeasons = SeasonEngine.getActiveSeasons();
+    const nextSeason = SeasonEngine.getNextUpcomingSeason();
+
+    // Seasonal Banner (when active festivals are unlocked OR when browsing Holiday / New Arrivals category)
+    if ((activeSeasons.length && (AppState.plazaCat === 'all' || AppState.plazaCat === 'xmas' || AppState.plazaCat === 'new') && !AppState.plazaSearch.trim() && !AppState.plazaFavOnly) || AppState.plazaCat === 'xmas' || AppState.plazaCat === 'new') {
+      const banner = mk(body, 'div', 'p-card film-highlight');
+      banner.style.marginBottom = '18px';
+      const brow = mk(banner, 'div', 'f-row');
+      brow.style.justifyContent = 'space-between';
+      brow.style.flexWrap = 'wrap';
+      const bInfo = mk(brow, 'div', 'f-col');
+      bInfo.style.gap = '2px';
+      if (activeSeasons.length) {
+        const names = activeSeasons.map(r => `${r.season.icon} ${r.season.name}（剩 ${r.daysUntilEnd} 天）`).join('  ·  ');
+        mk(bInfo, 'strong', '', `当季节日限定已解锁：${names}`);
+        const sub = mk(bInfo, 'small', '', '节日前 15 天自动解锁、节后 15 天自动收纳；点击卡片右上角 ♥ 收藏即可永久保留使用。');
+        sub.style.color = 'var(--text-2)';
+      } else {
+        mk(bInfo, 'strong', '', nextSeason ? `当前非节日窗口期 · 下一期：${nextSeason.season.icon} ${nextSeason.season.name}` : '节日限定归档');
+        const sub = mk(bInfo, 'small', '', nextSeason ? `将于 ${SeasonEngine.formatDateYMD(nextSeason.unlock)} 自动解锁（还有 ${nextSeason.waitDays} 天），已收藏的节日框永久可用。` : '已收藏的节日框永久可用。');
+        sub.style.color = 'var(--text-2)';
+      }
+      const toggleArchive = mk(brow, 'button', `btn btn-sm ${AppState.ui.showAllHolidays ? 'btn-soft' : ''}`, AppState.ui.showAllHolidays ? '✓ 正在显示全部 12 大节日归档' : '查看全部往期节日归档');
+      toggleArchive.onclick = () => {
+        AppState.ui.showAllHolidays = !AppState.ui.showAllHolidays;
+        persistAll();
+        renderPlaza();
+      };
+    }
+
     const q = AppState.plazaSearch.trim().toLowerCase();
     const filterFn = t => {
+      if (!SeasonEngine.isTemplateVisible(t)) return false;
       if (AppState.plazaFavOnly && !AppState.favorites.includes(t.id)) return false;
       if (!q) return true;
       return (t.name + ' ' + t.desc + ' ' + t.tags + ' ' + t.id).toLowerCase().includes(q);
@@ -167,6 +207,9 @@ function showToast(msg) {
         card.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openTemplateInEditor(t.id); } };
 
         const tw = mk(card, 'div', 'tpl-thumb-wrap');
+        if (t.isNew) {
+          mk(tw, 'span', 'tpl-card-badge', 'NEW');
+        }
         const im = mk(tw, 'img');
         im.alt = t.name;
         im.dataset.tpl = t.id;
@@ -194,12 +237,34 @@ function showToast(msg) {
     if (AppState.plazaCat === 'all' && !q && !AppState.plazaFavOnly) {
       const recList = AppState.recent.map(id => TEMPLATE_MAP.get(id)).filter(Boolean);
       if (recList.length) addSection('最近使用', recList);
-      addSection('热门推荐', TEMPLATE_CATALOG.filter(t => t.hot));
-      CATEGORIES.filter(c => c.id !== 'all' && c.id !== 'hot').forEach(c => {
-        addSection(c.label, TEMPLATE_CATALOG.filter(t => t.cat === c.id));
+      // Feature currently unlocked seasonal holiday frames right near the top!
+      if (activeSeasons.length) {
+        const activeIds = new Set(activeSeasons.map(r => r.season.id));
+        const liveSeasonal = visibleCatalog.filter(t => t.season && activeIds.has(t.season));
+        if (liveSeasonal.length) addSection(`✨ 当季节日限定（${activeSeasons.map(r => r.season.name).join(' / ')}）`, liveSeasonal);
+      }
+      addSection('上新', visibleCatalog.filter(t => t.isNew));
+      addSection('推荐', visibleCatalog.filter(t => t.hot));
+      CATEGORIES.filter(c => c.id !== 'all' && c.id !== 'new' && c.id !== 'rec').forEach(c => {
+        if (c.id === 'xmas') {
+          // Group Holiday frames cleanly by festival when archive is enabled or multiple festivals visible
+          for (const s of SeasonEngine.SEASONS) {
+            const slist = visibleCatalog.filter(t => t.season === s.id);
+            if (slist.length) addSection(`${s.icon} ${s.name}限定`, slist);
+          }
+        } else {
+          addSection(c.label, visibleCatalog.filter(t => t.cat === c.id));
+        }
       });
-    } else if (AppState.plazaCat === 'hot') {
-      addSection('热门推荐', TEMPLATE_CATALOG.filter(t => t.hot && filterFn(t)));
+    } else if (AppState.plazaCat === 'new') {
+      addSection('上新', visibleCatalog.filter(t => t.isNew && filterFn(t)));
+    } else if (AppState.plazaCat === 'rec') {
+      addSection('推荐', visibleCatalog.filter(t => t.hot && filterFn(t)));
+    } else if (AppState.plazaCat === 'xmas') {
+      for (const s of SeasonEngine.SEASONS) {
+        const slist = TEMPLATE_CATALOG.filter(t => t.season === s.id && filterFn(t));
+        if (slist.length) addSection(`${s.icon} ${s.name}限定`, slist);
+      }
     } else if (AppState.plazaCat === 'all') {
       addSection(q ? `搜索「${q}」` : '我的收藏模板', TEMPLATE_CATALOG.filter(filterFn));
     } else {
@@ -346,7 +411,7 @@ function showToast(msg) {
     $('seriesLabel').textContent = catObj?.short || '同系列';
     const seriesStrip = $('seriesStrip');
     seriesStrip.replaceChildren();
-    const siblings = TEMPLATE_CATALOG.filter(t => t.cat === tpl.cat);
+    const siblings = TEMPLATE_CATALOG.filter(t => t.cat === tpl.cat && (t.id === tpl.id || SeasonEngine.isTemplateVisible(t)));
     siblings.forEach(s => {
       const btn = mk(seriesStrip, 'button', `mini-tpl ${s.id === tpl.id ? 'active' : ''}`);
       if (thumbCache.has(s.id)) {
@@ -1336,6 +1401,7 @@ function showToast(msg) {
     catalog: TEMPLATE_CATALOG,
     openTemplate: openTemplateInEditor,
     setView,
+    renderPlaza,
     renderPreview: renderPreviewNow,
     extractDroppedFiles
   };

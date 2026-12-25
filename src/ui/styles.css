@@ -238,6 +238,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
   border-radius: 3px; box-shadow: 0 4px 16px rgba(0,0,0,0.35);
   display: block;
 }
+.tpl-card-badge {
+  position: absolute; top: 8px; left: 8px; z-index: 2;
+  padding: 2px 7px; border-radius: 99px;
+  background: var(--accent); color: var(--accent-contrast);
+  font-size: 10px; font-weight: 800; letter-spacing: 0.08em;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3); pointer-events: none;
+}
 .tpl-card-fav {
   position: absolute; top: 8px; right: 8px; z-index: 2;
   width: 28px; height: 28px; border-radius: 50%; border: 0;

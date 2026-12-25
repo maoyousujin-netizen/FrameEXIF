@@ -5,14 +5,15 @@
 
 const CATEGORIES = [
   { id: 'all',      label: '全部模板',     short: '全部' },
-  { id: 'hot',      label: '热门推荐',     short: '热门' },
+  { id: 'new',      label: '上新',         short: '上新' },
+  { id: 'rec',      label: '推荐',         short: '推荐' },
   { id: 'brand',    label: '品牌摄影',     short: '品牌' },
   { id: 'gallery',  label: '极简画廊',     short: '画廊' },
   { id: 'film',     label: '胶片暗房',     short: '胶片' },
   { id: 'polaroid', label: '拍立得即时',   short: '拍立得' },
   { id: 'cinema',   label: '电影与杂志',   short: '电影杂志' },
   { id: 'travel',   label: '人文与旅行',   short: '人文旅行' },
-  { id: 'art',      label: '奶家抽象艺术', short: '奶家艺术' },
+  { id: 'art',      label: '奶蛙专区',     short: '奶蛙专区' },
   { id: 'xmas',     label: '节日限定',     short: '节日' },
   { id: 'creative', label: '创意与社交',   short: '创意社交' }
 ];
@@ -60,6 +61,13 @@ const LEGACY_STD = (extra = [], padDef = 10) => [
   ...P.paint('外观'),
   PAD(padDef, 0, 22),
   FONT(100)
+];
+
+const HOLIDAY_STD = (decorLabel, placeholder = '自定义节日祝福语') => [
+  P.toggle('showDecor', decorLabel, true, '元素'),
+  P.toggle('grain', '纸张肌理', true, '外观'),
+  P.text('holidayText', '节日题词', '', placeholder, '文案'),
+  PAD(10, 2, 22), RADIUS(0, 24), FONT(100)
 ];
 
 const TEMPLATE_CATALOG = [
@@ -134,20 +142,6 @@ const TEMPLATE_CATALOG = [
     ]
   },
   {
-    id: 'zeiss_sony', engine: 'core', cat: 'brand',
-    name: '蔡司 / 索尼专业底栏', desc: '左机身镜头 · 右蓝标/α标与曝光参数',
-    tags: 'sony zeiss 索尼 蔡司 蓝标 橙标 专业',
-    params: [
-      P.seg('theme', '底栏配色', 'white', [['white', '经典纯白'], ['dark', '暗夜纯黑']], '外观'),
-      P.toggle('showLogo', '显示品牌徽标', true, '元素'),
-      P.badge('badgeVariant', '徽标样式', '元素'),
-      P.toggle('showDivider', '显示竖向分割线', true, '元素'),
-      PAD(8, 0, 20),
-      RADIUS(0, 40),
-      FONT(100)
-    ]
-  },
-  {
     id: 'brand_gallery', engine: 'core', cat: 'brand',
     name: '居中徽标画廊', desc: '四边等宽留白 · 底部居中徽标与单行参数',
     tags: '居中 徽标 画廊 品牌 极简',
@@ -171,21 +165,9 @@ const TEMPLATE_CATALOG = [
     ]
   },
   {
-    id: 'pro1', engine: 'legacy', cat: 'brand',
-    name: '博物馆摄影展签', desc: '画廊级作品名牌与拍摄档案排版',
-    tags: '展签 博物馆 专业 摄影展',
-    params: LEGACY_STD([P.text('caption', '作品标题', '', '留空显示相机型号', '文案')], 10)
-  },
-  {
     id: 'pro2', engine: 'legacy', cat: 'brand',
     name: '竖向参数侧栏', desc: '独特侧边竖排 EXIF 信息条',
     tags: '侧栏 竖排 参数 专业',
-    params: LEGACY_STD([], 10)
-  },
-  {
-    id: 'pro3', engine: 'legacy', cat: 'brand',
-    name: '器材档案卡', desc: '结构化表格风器材与参数记录卡',
-    tags: '档案 表格 器材 专业',
     params: LEGACY_STD([], 10)
   },
 
@@ -231,17 +213,118 @@ const TEMPLATE_CATALOG = [
     tags: '拱窗 拱形 画廊 建筑 极简',
     params: LEGACY_STD([P.text('caption', '画窗标题', '', '如 Lumière', '文案')], 10)
   },
+  // 全新 10 款博物馆与经典艺术媒介边框 (engine: fineart)
   {
-    id: 'minimal2', engine: 'legacy', cat: 'gallery',
-    name: '超细描边画框', desc: '克制极细线框 · 适合建筑与静物',
-    tags: '细线 描边 极简 画廊',
-    params: LEGACY_STD([], 10)
+    id: 'fa_giclee', engine: 'fineart', cat: 'gallery', isNew: true, hot: true,
+    name: '《版画印签 · 限量编号》', desc: '铜版凹痕压纹棉纸 · 铅笔手写限量版号与暗印',
+    tags: '版画 限量 编号 艺术微喷 凹痕 博物馆 画廊',
+    params: [
+      P.seg('theme', '版画纸色', 'cotton', [['cotton', '无酸棉白'], ['warm', '暖宣棉纸'], ['slate', '深灰蚀刻']], '外观'),
+      P.toggle('showDecor', '右下角盲压暗印', true, '元素'),
+      P.toggle('grain', '棉纸纤维肌理', true, '外观'),
+      P.text('edition', '左下版号', '12 / 50  ·  A.P.', '如 12 / 50 · A.P.', '文案'),
+      P.text('artText', '作品题名', '', '留空使用器材/胶片信息', '文案'),
+      PAD(10, 2, 22), RADIUS(0, 24), FONT(100)
+    ]
   },
   {
-    id: 'minimal4', engine: 'legacy', cat: 'gallery',
-    name: '非对称艺术留白', desc: '偏置构图留白 · 独立摄影画册感',
-    tags: '非对称 留白 画册 极简',
-    params: LEGACY_STD([], 10)
+    id: 'fa_baroque', engine: 'fineart', cat: 'gallery', isNew: true, hot: true,
+    name: '《法式鎏金 · 古典油画框》', desc: '卢浮宫多层线脚鎏金画框 · 铆钉黄铜展厅铭牌',
+    tags: '法式 古典 鎏金 油画 卢浮宫 复古 画框',
+    params: [
+      P.seg('theme', '画框材质', 'gold', [['gold', '卢浮鎏金'], ['bronze', '复古古铜'], ['forest', '法式墨绿金']], '外观'),
+      P.toggle('showDecor', '四角古典几何花饰', true, '元素'),
+      P.text('artText', '黄铜铭牌标题', '', '如 SALON CLASSIQUE', '文案'),
+      PAD(10, 2, 20), FONT(100)
+    ]
+  },
+  {
+    id: 'fa_cyanotype', engine: 'fineart', cat: 'gallery', isNew: true,
+    name: '《蓝晒工艺 · 普鲁士蓝印》', desc: '19 世纪手工显影刷边 · 普鲁士蓝艺术微喷质感',
+    tags: '蓝晒 普鲁士蓝 工艺 手工 水彩纸 复古 艺术',
+    params: [
+      P.toggle('grain', '水彩纸肌理', true, '外观'),
+      P.text('artText', '作品题名', '', '留空使用默认信息', '文案'),
+      PAD(10, 2, 22), FONT(100)
+    ]
+  },
+  {
+    id: 'fa_kintsugi', engine: 'fineart', cat: 'gallery', isNew: true, hot: true,
+    name: '《金缮器韵 · 暗陶裂金》', desc: '哑光陶土青瓷画框 · 流动鎏金修补裂纹美学',
+    tags: '金缮 陶瓷 东方 侘寂 暗陶 鎏金 艺术',
+    params: [
+      P.seg('theme', '陶土底色', 'dark', [['dark', '暗黑粗陶'], ['celadon', '天青冷瓷']], '外观'),
+      P.toggle('showDecor', '流动金缮裂纹', true, '元素'),
+      P.toggle('grain', '陶土颗粒', true, '外观'),
+      P.text('artText', '作品题记', '', '如 金繕 · KINTSUGI', '文案'),
+      PAD(10, 2, 22), RADIUS(0, 20), FONT(100)
+    ]
+  },
+  {
+    id: 'fa_risograph', engine: 'fineart', cat: 'gallery', isNew: true,
+    name: '《孔版印刷 · RISO 双色》', desc: '荧光粉与钴蓝套印错位 · 独立出版十字对位标',
+    tags: 'risograph 孔版 印刷 套印 独立出版 zine 艺术',
+    params: [
+      P.toggle('showDecor', '印刷十字对位靶标', true, '元素'),
+      P.toggle('grain', '粗面印纸纹理', true, '外观'),
+      P.text('artText', '印厂 / 作品名', '', '如 RISO STUDIO EDITION', '文案'),
+      PAD(10, 2, 20), FONT(100)
+    ]
+  },
+  {
+    id: 'fa_botanical', engine: 'fineart', cat: 'gallery', isNew: true,
+    name: '《博物标本 · 干花档案》', desc: '自然史博物馆标本纸 · 亚麻贴条与分类铭牌格',
+    tags: '博物 标本 植物 档案 复古 干花 文艺',
+    params: [
+      P.toggle('showDecor', '四角亚麻贴条与叶脉线描', true, '元素'),
+      P.toggle('grain', '档案纸纹', true, '外观'),
+      P.text('artText', '标本学名 / 标题', '', '如 Flora Photographica', '文案'),
+      PAD(10, 2, 22), FONT(100)
+    ]
+  },
+  {
+    id: 'fa_brutalist', engine: 'fineart', cat: 'gallery', isNew: true,
+    name: '《粗野主义 · 清水混凝土》', desc: '建筑师清水模分缝与圆孔 · 冷静现代主义展墙',
+    tags: '清水混凝土 建筑 安藤忠雄 粗野主义 工业 极简',
+    params: [
+      P.seg('theme', '水泥色调', 'light', [['light', '浅灰清水模'], ['dark', '深炭混凝土']], '外观'),
+      P.toggle('showDecor', '标志性拉杆圆孔', true, '元素'),
+      P.toggle('grain', '水泥肌理', true, '外观'),
+      P.text('artText', '建筑编号 / 标题', '', '如 CONCRETE PAVILION', '文案'),
+      PAD(10, 2, 22), FONT(100)
+    ]
+  },
+  {
+    id: 'fa_stainedglass', engine: 'fineart', cat: 'gallery', isNew: true,
+    name: '《建筑彩铅 · 现代花窗》', desc: '哑光铅条格栅框架 · 琥珀/钴蓝/祖母绿/宝石红角玻',
+    tags: '彩窗 玻璃 花窗 建筑 赖特 几何 艺术',
+    params: [
+      P.toggle('showDecor', '彩玻折射高光', true, '元素'),
+      P.text('artText', '花窗题名', '', '如 ARCHITECTURAL GLASS', '文案'),
+      PAD(10, 2, 20), FONT(100)
+    ]
+  },
+  {
+    id: 'fa_acrylic_clip', engine: 'fineart', cat: 'gallery', isNew: true, hot: true,
+    name: '《高透亚克力 · 金属钉框》', desc: '小红书爆款无框亚克力夹画 · 玻璃高光与四角金属钉',
+    tags: '亚克力 透明 金属钉 悬浮 画廊 现代 极简',
+    params: [
+      P.seg('theme', '展墙底色', 'light', [['light', '极简浅灰墙'], ['dark', '暗馆炭黑墙']], '外观'),
+      P.toggle('showDecor', '玻璃高光与四角金属钉', true, '元素'),
+      P.text('artText', '展品铭文', '', '留空使用器材信息', '文案'),
+      PAD(10, 2, 22), RADIUS(0, 24), FONT(100)
+    ]
+  },
+  {
+    id: 'fa_silk_scroll', engine: 'fineart', cat: 'gallery', isNew: true,
+    name: '《宋式装裱 · 绫绢立轴》', desc: '宋代美学天头地脚比例 · 天青绫绢与极细玉色锦眉',
+    tags: '宋式 装裱 绫绢 立轴 东方 古画 极简 国风',
+    params: [
+      P.seg('theme', '绫绢底色', 'celadon', [['celadon', '宋瓷天青'], ['ivory', '素雅米绢'], ['ink', '墨韵暗绢']], '外观'),
+      P.toggle('showDecor', '上下卷轴阴影边', true, '元素'),
+      P.text('artText', '雅集落款', '', '如 清 雅 宋 韵', '文案'),
+      PAD(10, 2, 22), FONT(100)
+    ]
   },
 
   // ==================== 胶片暗房 (film) ====================
@@ -295,23 +378,6 @@ const TEMPLATE_CATALOG = [
     ]
   },
   {
-    id: 'darkroom_proof', engine: 'core', cat: 'film',
-    name: '暗房校样', desc: '深炭相纸底 · 暖白衬线/等宽双行注记',
-    tags: '暗房 校样 黑底 衬线 胶片',
-    params: [
-      P.toggle('grain', '相纸肌理', true, '外观'),
-      PAD(10, 2, 24),
-      RADIUS(0, 30),
-      FONT(100)
-    ]
-  },
-  {
-    id: 'negative', engine: 'legacy', cat: 'film',
-    name: '横走片 35mm', desc: '横向胶卷负片视窗 · 真实暗角与编号',
-    tags: '横走片 35mm 负片 胶片',
-    params: LEGACY_STD([], 10)
-  },
-  {
     id: 'analog0', engine: 'legacy', cat: 'film',
     name: '复古撕拉片', desc: '宝丽来撕拉片化学边与手工显影质感',
     tags: '撕拉片 fp100c 宝丽来 复古 胶片',
@@ -321,12 +387,6 @@ const TEMPLATE_CATALOG = [
     id: 'analog1', engine: 'legacy', cat: 'film',
     name: '漏光底片', desc: '胶片片头暖红漏光晕染效果',
     tags: '漏光 底片 复古 胶片',
-    params: LEGACY_STD([], 10)
-  },
-  {
-    id: 'analog3', engine: 'legacy', cat: 'film',
-    name: '半格相机双画幅', desc: '经典 135 半格连拍构图框',
-    tags: '半格 相机 胶片 复古',
     params: LEGACY_STD([], 10)
   },
   {
@@ -346,12 +406,6 @@ const TEMPLATE_CATALOG = [
     name: 'VHS 磁带画面', desc: '复古 VHS 播放标识与模拟扫描质感',
     tags: 'vhs 磁带 录像 复古',
     params: LEGACY_STD([], 6)
-  },
-  {
-    id: 'retro4', engine: 'legacy', cat: 'film',
-    name: '相机数码取景屏', desc: '实时曝光标尺 · 构图三分线与对焦框',
-    tags: '取景屏 数码 取景器 对焦 曝光',
-    params: LEGACY_STD([], 8)
   },
   {
     id: 'finder', engine: 'legacy', cat: 'film',
@@ -375,12 +429,6 @@ const TEMPLATE_CATALOG = [
       RADIUS(0, 24),
       FONT(100)
     ]
-  },
-  {
-    id: 'instant', engine: 'legacy', cat: 'polaroid',
-    name: '暮色拍立得', desc: '深邃夜景相纸 · 温柔胶片落款',
-    tags: '暮色 拍立得 夜色 相纸',
-    params: LEGACY_STD([P.text('caption', '相纸题字', '', '留空使用默认', '文案')], 10)
   },
   {
     id: 'korea0', engine: 'legacy', cat: 'polaroid',
@@ -442,15 +490,6 @@ const TEMPLATE_CATALOG = [
     ]
   },
   {
-    id: 'movie1', engine: 'legacy', cat: 'cinema',
-    name: '电影海报排版', desc: '大字片名 + 底部演职人员表海报风',
-    tags: '电影 海报 片名 剧照',
-    params: LEGACY_STD([
-      P.text('caption', '电影片名', '', '输入海报主标题', '文案'),
-      P.text('translation', '副标题 / 标语', '', '输入副标题或导演署名', '文案')
-    ], 10)
-  },
-  {
     id: 'movie4', engine: 'legacy', cat: 'cinema',
     name: '电影场记板', desc: '黑白斜纹拍板头 + 场次镜号拍摄信息',
     tags: '场记板 拍板 电影 片场',
@@ -486,12 +525,6 @@ const TEMPLATE_CATALOG = [
 
   // ==================== 人文与旅行 (travel) ====================
   {
-    id: 'japan0', engine: 'legacy', cat: 'travel',
-    name: '日系清新写真', desc: '通透日系白边与克制细字注记',
-    tags: '日系 写真 清新 文艺 人文',
-    params: LEGACY_STD([P.text('caption', '写真题记', '', '输入短句', '文案')], 10)
-  },
-  {
     id: 'japan1', engine: 'legacy', cat: 'travel',
     name: '文库本封面', desc: '日式文库本腰封排版 · 书卷气满满',
     tags: '文库本 封面 日系 书籍 文艺',
@@ -499,12 +532,6 @@ const TEMPLATE_CATALOG = [
       P.text('caption', '书名标题', '', '输入标题', '文案'),
       P.text('translation', '腰封副题', '', '输入副标题', '文案')
     ], 10)
-  },
-  {
-    id: 'japan2', engine: 'legacy', cat: 'travel',
-    name: '日历写真卡', desc: '日式极简摄影月历卡片',
-    tags: '日历 月历 日系 写真',
-    params: LEGACY_STD([], 10)
   },
   {
     id: 'japan3', engine: 'legacy', cat: 'travel',
@@ -546,21 +573,6 @@ const TEMPLATE_CATALOG = [
     ], 10)
   },
   {
-    id: 'trip1', engine: 'legacy', cat: 'travel',
-    name: '护照印章纪念', desc: '旅行签证戳记与到达日期印章',
-    tags: '护照 印章 签证 旅行',
-    params: LEGACY_STD([P.text('place', '城市 / 国家', '', '如 KYOTO JAPAN', '文案')], 10)
-  },
-  {
-    id: 'trip2', engine: 'legacy', cat: 'travel',
-    name: '地理坐标纪实', desc: '经纬度坐标 + 地标名称极简纪实',
-    tags: '坐标 经纬度 地理 旅行 纪实',
-    params: LEGACY_STD([
-      P.text('place', '拍摄地点', '', '如 富士山河口湖', '文案'),
-      P.text('coords', '经纬度坐标', '', '如 35.50, 138.76', '文案')
-    ], 10)
-  },
-  {
     id: 'trip3', engine: 'legacy', cat: 'travel',
     name: '世界海岸地图卡', desc: '内置矢量海岸线地图 + 经纬度精准落点',
     tags: '地图 海岸线 坐标 旅行',
@@ -581,48 +593,474 @@ const TEMPLATE_CATALOG = [
     tags: '线圈 笔记本 手帐 相册',
     params: LEGACY_STD([P.text('caption', '笔记标题', '', '输入标题', '文案')], 10)
   },
+
+  // ==================== 奶蛙专区 (art - 34款：6大角色专属 + 12款艺术史解构 + 原16款) ====================
+  { id: 'art_char_naiwa',     engine: 'naiwa', cat: 'art', isNew: true, hot: true, name: '《初代奶蛙 · 标本图鉴》', desc: '经典摸肚初代奶蛙 · 明黄深蛙绿撞色标尺框',   tags: '奶蛙 奶家 角色 本尊 初代 摸肚 抽象', params: NAIWA_PARAMS },
+  { id: 'art_char_babynaiwa', engine: 'naiwa', cat: 'art', isNew: true, hot: true, name: '《小奶蛙 · 开心蹦迪签》', desc: '张臂踢腿张嘴大笑幼体小奶蛙 · 点阵手帐框',   tags: '小奶蛙 奶蛙 奶家 幼体 蹦迪 手帐 抽象', params: NAIWA_PARAMS },
+  { id: 'art_char_naishu',    engine: 'naiwa', cat: 'art', isNew: true,            name: '《奶鼠 · 招手叉腰框》',   desc: '大圆立耳招手叉腰长尾奶鼠 · 芝士波点画框',   tags: '奶鼠 奶蛙 奶家 老鼠 招手 叉腰 抽象', params: NAIWA_PARAMS },
+  { id: 'art_char_naidan',    engine: 'naiwa', cat: 'art', isNew: true,            name: '《原味奶蛋 · 已老实框》', desc: '无四肢光滑直立大眼奶蛋 · 极简禅意蛋窗框',   tags: '奶蛋 奶蛙 奶家 光滑 已老实 蛋 抽象', params: NAIWA_PARAMS },
+  { id: 'art_char_naimao',    engine: 'naiwa', cat: 'art', isNew: true,            name: '《奶猫 · 乖巧端坐框》',   desc: '无鼻无须肉团端坐大橘奶猫 · 暗咖撞色展廊',   tags: '奶猫 奶蛙 奶家 猫咪 端坐 大橘 抽象', params: NAIWA_PARAMS },
+  { id: 'art_char_naigou',    engine: 'naiwa', cat: 'art', isNew: true,            name: '《奶狗 · 狂笑露齿框》',   desc: '棕耳眯眼露大白牙狂笑奶狗 · 复古皮质缝线框', tags: '奶狗 奶蛙 奶家 狗狗 狂笑 露齿 抽象', params: NAIWA_PARAMS },
+  { id: 'art_picasso',      engine: 'naiwa', cat: 'art', isNew: true, hot: true, name: '《立体解构 · 毕加索奶蛙》', desc: '多面体错位双眸解构 · 立体主义美术馆',    tags: '奶蛙 奶家 毕加索 立体主义 抽象 艺术', params: NAIWA_PARAMS },
+  { id: 'art_ukiyoe',       engine: 'naiwa', cat: 'art', isNew: true, hot: true, name: '《浮世巨浪 · 神奈川蛙》',   desc: '江户和纸普鲁士蓝浪花 · 浪尖淡定初代奶蛙',  tags: '奶蛙 奶家 浮世绘 巨浪 神奈川 抽象',   params: NAIWA_PARAMS },
+  { id: 'art_kandinsky',    engine: 'naiwa', cat: 'art', isNew: true,            name: '《点线狂想 · 康定斯基》',   desc: '几何交响斜线与双眸同心环 · 热抽象画框',    tags: '奶蛙 奶家 康定斯基 点线面 热抽象',    params: NAIWA_PARAMS },
+  { id: 'art_kusama',       engine: 'naiwa', cat: 'art', isNew: true, hot: true, name: '《无限波点 · 草间黄黑》',   desc: '明黄画纸渐进墨黑波点 · 前卫波普美术馆',    tags: '奶蛙 奶家 草间弥生 波点 黄黑 抽象',   params: NAIWA_PARAMS },
+  { id: 'art_vermeer',      engine: 'naiwa', cat: 'art', isNew: true,            name: '《珍珠凝视 · 维米尔暗光》', desc: '暗黑天鹅绒与群青头巾 · 戴珍珠耳环的奶蛙',  tags: '奶蛙 奶家 维米尔 珍珠耳环 古典 暗光', params: NAIWA_PARAMS },
+  { id: 'art_glitch',       engine: 'naiwa', cat: 'art', isNew: true,            name: '《AI 崩坏 · 故障档案》',    desc: '致敬奶蛙起源 · RGB 色差故障切片奶蛙',      tags: '奶蛙 奶家 故障 glitch ai 赛博 抽象',  params: NAIWA_PARAMS },
+  { id: 'art_matisse',      engine: 'naiwa', cat: 'art', isNew: true,            name: '《野兽剪纸 · 马蒂斯蓝黄》', desc: '钴蓝明黄手工水粉剪纸 · 剪纸奶蛙画廊风',    tags: '奶蛙 奶家 马蒂斯 剪纸 野兽派 抽象',   params: NAIWA_PARAMS },
+  { id: 'art_warhol',       engine: 'naiwa', cat: 'art', isNew: true, hot: true, name: '《四联波普 · 沃霍尔丝印》', desc: '四色高饱和丝网印奶蛙阵列 · 现代波普展',    tags: '奶蛙 奶家 沃霍尔 波普 丝印 抽象',     params: NAIWA_PARAMS },
+  { id: 'art_memphis',      engine: 'naiwa', cat: 'art', isNew: true,            name: '《孟菲斯狂欢 · 80s 几何》', desc: '80年代锯齿波纹撞色 · 复古奶蛙徽章投影框',  tags: '奶蛙 奶家 孟菲斯 80s 几何 复古 潮流', params: NAIWA_PARAMS },
+  { id: 'art_dali',         engine: 'naiwa', cat: 'art', isNew: true,            name: '《融化时刻 · 超现实达利》', desc: '暮蓝荒漠地平线 · 挂在相框边缘的融化奶蛙钟', tags: '奶蛙 奶家 达利 超现实 融化时钟 抽象', params: NAIWA_PARAMS },
+  { id: 'art_rothko',       engine: 'naiwa', cat: 'art',            name: '《凝视 · 罗斯科色域》',   desc: '暖黄与深橄榄叠层色带 · 沉静冥想感',      tags: '奶蛙 奶家 罗斯科 色域 抽象 艺术', params: NAIWA_PARAMS },
+  { id: 'art_construct',    engine: 'naiwa', cat: 'art',            name: '《茫然 · 构成主义》',     desc: '斜角红黑构成钢梁 · 先锋俄派几何',        tags: '奶蛙 奶家 构成主义 先锋 几何',    params: NAIWA_PARAMS },
+  { id: 'art_mondrian',     engine: 'naiwa', cat: 'art',            name: '《格律 · 蒙德里安》',     desc: '黑线黄金分割格 · 黄红绿三点平衡',        tags: '奶蛙 奶家 蒙德里安 几何 格律',    params: NAIWA_PARAMS },
+  { id: 'art_cyber',        engine: 'naiwa', cat: 'art',            name: '《赛博解构 · 坐标》',     desc: '暗底技术标尺刻度 · 荧光黄绿视窗符',      tags: '奶蛙 奶家 赛博 解构 坐标 科技',   params: NAIWA_PARAMS },
+  { id: 'art_sunflower',    engine: 'naiwa', cat: 'art',            name: '《金黄向日葵 · 厚涂》',   desc: '金黄放射笔触意象 · 印象派暖调相纸',      tags: '奶蛙 奶家 向日葵 印象派 梵高',    params: NAIWA_PARAMS },
+  { id: 'art_starry',       engine: 'naiwa', cat: 'art',            name: '《星夜漩涡 · 靛黄》',     desc: '深靛夜空同心弧流 · 暖黄月轮呼应',        tags: '奶蛙 奶家 星夜 漩涡 靛黄 艺术',   params: NAIWA_PARAMS },
+  { id: 'art_ink_seal',     engine: 'naiwa', cat: 'art', hot: true, name: '《水墨留白 · 朱砂章》',   desc: '生宣淡墨留白 · 竖排题跋与朱砂奶印',      tags: '奶蛙 奶家 水墨 朱砂 印章 东方',   params: NAIWA_PARAMS },
+
+  // ==================== 节日限定 (xmas + 7大全新季节限定 - 共 39 款，按节日前后15天自动解锁) ====================
+  // 1. 元旦 / 新年限定 (公历 1.1 · 12.17 ~ 1.16 解锁)
   {
-    id: 'tape', engine: 'legacy', cat: 'travel',
-    name: '和纸胶带贴画', desc: '半透明和纸胶带随性粘贴画纸感',
-    tags: '和纸 胶带 贴纸 手帐 文艺',
-    params: LEGACY_STD([P.text('caption', '画纸注记', '', '输入注记', '文案')], 10)
+    id: 'ny_chapter', engine: 'holiday', cat: 'xmas', season: 'newyear', isNew: true, hot: true,
+    name: '《新年刊封 · CHAPTER》', desc: '时尚杂志跨年大字刊封 · 自动匹配新年年份',
+    tags: '元旦 新年 跨年 杂志 刊封 chapter 节日',
+    params: [
+      P.seg('theme', '刊封配色', 'ivory', [['ivory', '象牙白'], ['noir', '暗夜黑金'], ['champ', '香槟棕金']], '外观'),
+      P.toggle('grain', '杂志纸纹肌理', true, '外观'),
+      P.text('holidayText', '刊封主标题', '', '留空自动显示 CHAPTER 新年年份', '文案'),
+      PAD(10, 2, 22), RADIUS(0, 32), FONT(100)
+    ]
   },
+  {
+    id: 'ny_ticket', engine: 'holiday', cat: 'xmas', season: 'newyear', isNew: true,
+    name: '《跨年入场券 · 00:00》', desc: '锯齿撕口跨年门票 · 零点时刻与条码票根',
+    tags: '元旦 新年 跨年 门票 票根 倒计时 节日',
+    params: [
+      P.seg('theme', '票面配色', 'gold', [['gold', '暗黑烫金'], ['crimson', '绯红金'], ['paper', '复古米纸']], '外观'),
+      P.toggle('showDecor', '显示票根条形码', true, '元素'),
+      P.toggle('grain', '票纸纹理', true, '外观'),
+      P.text('holidayText', '入场券主题文字', '', '如 HELLO 2027 · 新岁启封', '文案'),
+      PAD(10, 2, 22), RADIUS(4, 28), FONT(100)
+    ]
+  },
+  {
+    id: 'ny_y2k_ccd', engine: 'holiday', cat: 'xmas', season: 'newyear', isNew: true,
+    name: '《千禧跨年 · CCD 时刻》', desc: '复古数码相机荧光点阵零点时间戳 · 派对街拍感',
+    tags: '元旦 新年 ccd 复古 数码 跨年 y2k 时间戳',
+    params: [
+      P.seg('ledColor', '点阵灯色', 'amber', [['amber', '经典荧光橙'], ['neon', '霓虹绿'], ['cyan', '赛博冰蓝']], '外观'),
+      P.toggle('showDecor', '取景角标与点阵时间', true, '元素'),
+      P.text('holidayText', '自定义时间戳', '', "如 '27 01 01  00:00", '文案'),
+      PAD(8, 2, 20), RADIUS(6, 28), FONT(100)
+    ]
+  },
+  {
+    id: 'ny_memo', engine: 'holiday', cat: 'xmas', season: 'newyear', isNew: true,
+    name: '《新年手帐 · 心愿签》', desc: '奶油横线手帐纸 · 装订孔与手写新年心愿',
+    tags: '元旦 新年 手帐 心愿 备忘录 拍立得',
+    params: [
+      P.toggle('showDecor', '顶部装订孔装饰', true, '元素'),
+      P.toggle('grain', '纸张纹理', true, '外观'),
+      P.text('holidayText', '新年心愿寄语', '', '输入你的新年愿望', '文案'),
+      PAD(10, 2, 22), RADIUS(0, 28), FONT(100)
+    ]
+  },
+  { id: 'ny_champagne', engine: 'holiday', cat: 'xmas', season: 'newyear', isNew: true, hot: true, name: '《香槟气泡 · 跨年干杯》', desc: '暗夜金粉香槟碰杯 · 彩带与气泡跨年庆典', tags: '元旦 新年 香槟 干杯 跨年 派对 节日', params: HOLIDAY_STD('香槟杯与彩带气泡', '如 举杯新岁 · 新年快乐') },
+  { id: 'ny_clock',     engine: 'holiday', cat: 'xmas', season: 'newyear', isNew: true,            name: '《零点钟声 · 新年烟花》', desc: '午夜十二点罗马表盘 · 双角金红跨年烟花', tags: '元旦 新年 零点 钟声 烟花 跨年 节日', params: HOLIDAY_STD('双角跨年烟花', '如 零点钟声 · HAPPY NEW YEAR') },
 
-  // ==================== 奶家抽象艺术 (art - 16款) ====================
-  { id: 'art_astonish',     engine: 'naiwa', cat: 'art', hot: true, name: '《错愕 · 展签》',       desc: '方画绿环裁切符号 · 墙面策展手写卡',      tags: '奶家 抽象 艺术 展签 美术馆', params: NAIWA_PARAMS },
-  { id: 'art_swiss',        engine: 'naiwa', cat: 'art',            name: '《四色基因 · 瑞士网格》', desc: '黄绿赭黑四原色点阵 · 理性比例分割',      tags: '奶家 瑞士 网格 抽象 几何',   params: NAIWA_PARAMS },
-  { id: 'art_monoline',     engine: 'naiwa', cat: 'art',            name: '《流动单线 · 极简廓》',   desc: '一笔极细矢量弧线 · 克制展陈留白',        tags: '奶家 单线 极简 线条 艺术',   params: NAIWA_PARAMS },
-  { id: 'art_rothko',       engine: 'naiwa', cat: 'art',            name: '《凝视 · 罗斯科色域》',   desc: '暖黄与深橄榄叠层色带 · 沉静冥想感',      tags: '奶家 罗斯科 色域 抽象 艺术', params: NAIWA_PARAMS },
-  { id: 'art_construct',    engine: 'naiwa', cat: 'art',            name: '《茫然 · 构成主义》',     desc: '斜角红黑构成钢梁 · 先锋俄派几何',        tags: '奶家 构成主义 先锋 几何',    params: NAIWA_PARAMS },
-  { id: 'art_pop_trio',     engine: 'naiwa', cat: 'art',            name: '《三幻神 · 波普印刷》',   desc: '三联几何色块徽记 · 丝网印刷错位感',      tags: '奶家 波普 丝网 印刷 艺术',   params: NAIWA_PARAMS },
-  { id: 'art_mondrian',     engine: 'naiwa', cat: 'art',            name: '《格律 · 蒙德里安》',     desc: '黑线黄金分割格 · 黄红绿三点平衡',        tags: '奶家 蒙德里安 几何 格律',    params: NAIWA_PARAMS },
-  { id: 'art_cyber',        engine: 'naiwa', cat: 'art',            name: '《赛博解构 · 坐标》',     desc: '暗底技术标尺刻度 · 荧光黄绿视窗符',      tags: '奶家 赛博 解构 坐标 科技',   params: NAIWA_PARAMS },
-  { id: 'art_sunflower',    engine: 'naiwa', cat: 'art',            name: '《金黄向日葵 · 厚涂》',   desc: '金黄放射笔触意象 · 印象派暖调相纸',      tags: '奶家 向日葵 印象派 梵高',    params: NAIWA_PARAMS },
-  { id: 'art_starry',       engine: 'naiwa', cat: 'art',            name: '《星夜漩涡 · 靛黄》',     desc: '深靛夜空同心弧流 · 暖黄月轮呼应',        tags: '奶家 星夜 漩涡 靛黄 艺术',   params: NAIWA_PARAMS },
-  { id: 'art_ink_seal',     engine: 'naiwa', cat: 'art', hot: true, name: '《水墨留白 · 朱砂章》',   desc: '生宣淡墨留白 · 竖排题跋与朱砂奶印',      tags: '奶家 水墨 朱砂 印章 东方',   params: NAIWA_PARAMS },
-  { id: 'art_terracotta',   engine: 'naiwa', cat: 'art',            name: '《素陶器韵 · 暗馆》',     desc: '博物馆黑绒展柜 · 陶土暖赭器物铭牌',      tags: '奶家 素陶 暗馆 博物馆',      params: NAIWA_PARAMS },
-  { id: 'art_bauhaus_wide', engine: 'naiwa', cat: 'art', wide: true, name: '《包豪斯奶谱 · 宽幅》',  desc: '横贯几何音符谱带 · 宽幅建筑感构图',      tags: '奶家 包豪斯 宽幅 几何',      params: NAIWA_PARAMS },
-  { id: 'art_sigma',        engine: 'naiwa', cat: 'art',            name: '《西格玛 · 冷峻几何》',   desc: '高反差棱角切面 · 极简暗夜雕塑感',        tags: '奶家 西格玛 暗夜 几何',      params: NAIWA_PARAMS },
-  { id: 'art_exhibition',   engine: 'naiwa', cat: 'art',            name: '《当代策展 · 编目卡》',   desc: 'NO.01 馆藏编目编号 · 专业双栏排印',      tags: '奶家 策展 编目卡 美术馆',    params: NAIWA_PARAMS },
-  { id: 'art_cinema_gold',  engine: 'naiwa', cat: 'art', wide: true, name: '《暗金宽银幕 · 奶印》',  desc: '2.39:1 电影遮幅 · 极细明黄水平线',       tags: '奶家 宽银幕 暗金 电影',      params: NAIWA_PARAMS },
+  // 2. 春节 / 农历新年限定 (正月初一 · 腊月十六 ~ 正月十六解锁)
+  {
+    id: 'cny_scroll', engine: 'holiday', cat: 'xmas', season: 'cny', isNew: true, hot: true,
+    name: '《岁朝宣纸 · 古画长卷》', desc: '新中式生宣纤维 · 双层烫金内框与竖排题跋朱印',
+    tags: '春节 过年 新中式 宣纸 烫金 印章 古画 长卷 农历新年',
+    params: [
+      P.seg('theme', '宣纸底色', 'xuan', [['xuan', '温润生宣'], ['palace', '故宫朱红'], ['inkdark', '暗墨鎏金']], '外观'),
+      P.toggle('showDecor', '朱砂「迎春」篆刻章', true, '元素'),
+      P.toggle('grain', '宣纸纤维肌理', true, '外观'),
+      P.text('holidayText', '右侧竖排题跋', '', '如 岁朝清供新正吉', '文案'),
+      PAD(10, 2, 22), RADIUS(0, 24), FONT(100)
+    ]
+  },
+  {
+    id: 'cny_moongate', engine: 'holiday', cat: 'xmas', season: 'cny', isNew: true,
+    name: '《月洞门窗 · 新中式画境》', desc: '古典园林圆月洞窗构图 · 烫金双环与朱红福印',
+    tags: '春节 新中式 月洞门 圆窗 园林 故宫红 过年',
+    params: [
+      P.seg('theme', '画墙配色', 'palace', [['palace', '故宫暗红'], ['xuan', '月白宣纸'], ['jade', '墨翠古绿']], '外观'),
+      P.toggle('showDecor', '朱砂「福满」闲章', true, '元素'),
+      P.toggle('grain', '纸张肌理', true, '外观'),
+      P.text('holidayText', '底部祝福题字', '', '如 花好月圆 · 岁岁平安', '文案'),
+      PAD(10, 2, 22), FONT(100)
+    ]
+  },
+  {
+    id: 'cny_couplet', engine: 'holiday', cat: 'xmas', season: 'cny', isNew: true,
+    name: '《烫金门贴 · 对联画框》', desc: '左右竖排四字春联吉语 · 顶置菱形烫金「春」斗方',
+    tags: '春节 对联 门贴 福字 春字 烫金 过年 新年',
+    params: [
+      P.seg('theme', '门贴底色', 'red', [['red', '故宫红金'], ['ivory', '素宣朱字']], '外观'),
+      P.toggle('showDecor', '顶部菱形「春」斗方', true, '元素'),
+      P.toggle('grain', '红宣肌理', true, '外观'),
+      P.text('holidayText', '左右对联（空格分隔）', '', '如 岁时平安 山海可期', '文案'),
+      PAD(10, 2, 20), RADIUS(0, 20), FONT(100)
+    ]
+  },
+  {
+    id: 'cny_lantern', engine: 'holiday', cat: 'xmas', season: 'cny', isNew: true, wide: true,
+    name: '《灯火除夕 · 暗金宽幅》', desc: '深夜电影遮幅 · 暖琥珀灯火微晕与除夕字幕',
+    tags: '春节 除夕 灯火 宽银幕 电影 烟花 年夜饭',
+    params: [
+      P.toggle('showDecor', '角落暖琥珀灯火光晕', true, '元素'),
+      P.text('holidayText', '除夕电影字幕', '', '如 灯火可亲 · 岁岁年年', '文案'),
+      PAD(10, 2, 22), FONT(100)
+    ]
+  },
+  { id: 'cny_redpacket',   engine: 'holiday', cat: 'xmas', season: 'cny', isNew: true, hot: true, name: '《岁岁红包 · 烫金锦袋》', desc: '压岁红包封口金「福」扣 · 祥云与金元宝', tags: '春节 红包 压岁钱 福字 元宝 过年 节日', params: HOLIDAY_STD('祥云与金元宝装饰', '如 恭喜发财 · 岁岁红火') },
+  { id: 'cny_firecracker', engine: 'holiday', cat: 'xmas', season: 'cny', isNew: true,            name: '《爆竹迎春 · 剪纸窗花》', desc: '四角传统红窗花回纹 · 左右双串爆竹火花', tags: '春节 爆竹 鞭炮 窗花 剪纸 过年 节日', params: HOLIDAY_STD('红窗花与双串爆竹', '如 爆竹声中一岁除 · 新春大吉') },
 
-  // ==================== 节日限定 (xmas - 16款) ====================
-  { id: 'xmas_pine',     engine: 'xmas', cat: 'xmas', hot: true, name: '《冬夜松针 · 暗绿底栏》', desc: '深松绿底栏 · 烫金细线与克制雪星',        tags: '圣诞 冬日 松绿 烫金 节日', params: XMAS_PARAMS },
-  { id: 'xmas_velvet',   engine: 'xmas', cat: 'xmas',            name: '《绯红丝绒 · 烫金画廊》', desc: '古典酒红丝绒四边 · 博物馆金框展陈',      tags: '圣诞 丝绒 绯红 烫金 画廊', params: XMAS_PARAMS },
-  { id: 'xmas_snow',     engine: 'xmas', cat: 'xmas',            name: '《初雪相纸 · 霜白留白》', desc: '冷霜白棉质相纸 · 细雪点阵与极简注记',    tags: '圣诞 初雪 霜白 相纸 冬日', params: XMAS_PARAMS },
-  { id: 'xmas_stamp',    engine: 'xmas', cat: 'xmas',            name: '《圣诞邮票 · 齿孔明信片》', desc: '复古邮票齿孔边 · 极简冬日邮戳',        tags: '圣诞 邮票 明信片 齿孔',    params: XMAS_PARAMS },
-  { id: 'xmas_film',     engine: 'xmas', cat: 'xmas',            name: '《平安夜 · 135 胶片卷》', desc: '暗底 135 齿孔 · DEC 25 琥珀片边编号',    tags: '圣诞 平安夜 胶片 135',     params: XMAS_PARAMS },
-  { id: 'xmas_wine',     engine: 'xmas', cat: 'xmas',            name: '《热红酒 · 冬日色卡》',   desc: '松绿/酒红/肉桂/暖金冬日色块谱',          tags: '圣诞 热红酒 色卡 冬日',    params: XMAS_PARAMS },
-  { id: 'xmas_polaroid', engine: 'xmas', cat: 'xmas',            name: '《冬日拍立得 · 暖金手写》', desc: '奶油相纸比例 · 烫金衬线节日落款',      tags: '圣诞 拍立得 暖金 手写',    params: XMAS_PARAMS },
-  { id: 'xmas_cinema',   engine: 'xmas', cat: 'xmas', wide: true, name: '《平安夜 · 2.39:1 宽银幕》', desc: '深夜蓝黑电影遮幅 · 极细星芒居中字幕', tags: '圣诞 宽银幕 电影 平安夜',  params: XMAS_PARAMS },
-  { id: 'nx_placard',    engine: 'xmas', cat: 'xmas',            name: '《错愕圣诞 · 美术馆展签》', desc: '红帽裁切明黄方画 · 圣诞限定策展卡',    tags: '圣诞 奶家 展签 美术馆',    params: XMAS_PARAMS },
-  { id: 'nx_swiss',      engine: 'xmas', cat: 'xmas',            name: '《圣诞四色 · 瑞士网格》', desc: '奶黄/松绿/绯红/烫金理性网格排印',        tags: '圣诞 奶家 瑞士 网格',      params: XMAS_PARAMS },
-  { id: 'nx_construct',  engine: 'xmas', cat: 'xmas',            name: '《茫然平安夜 · 构成主义》', desc: '红松斜角构成结构 · 先锋节日几何眼',    tags: '圣诞 奶家 构成主义',       params: XMAS_PARAMS },
-  { id: 'nx_tree',       engine: 'xmas', cat: 'xmas',            name: '《几何蛙树 · 极简构成》', desc: '三层极简三角松树 · 顶置明黄抽象圆眸',    tags: '圣诞树 奶家 极简 几何',    params: XMAS_PARAMS },
-  { id: 'nx_monoline',   engine: 'xmas', cat: 'xmas',            name: '《红帽单线 · 一笔抽象》', desc: '一笔流动线条 + 极简绯红三角尖帽',        tags: '圣诞 红帽 奶家 单线',      params: XMAS_PARAMS },
-  { id: 'nx_rothko',     engine: 'xmas', cat: 'xmas',            name: '《雪夜凝视 · 罗斯科色域》', desc: '暗松与绯红叠层色带 · 暖黄凝视微条',    tags: '圣诞 罗斯科 色域 奶家',    params: XMAS_PARAMS },
-  { id: 'nx_seal',       engine: 'xmas', cat: 'xmas',            name: '《岁寒奶印 · 宣纸朱砂》', desc: '冬日素宣留白 · 岁寒朱砂奶蛙方印',        tags: '圣诞 岁寒 宣纸 朱砂 奶家', params: XMAS_PARAMS },
-  { id: 'nx_bauhaus',    engine: 'xmas', cat: 'xmas', wide: true, name: '《包豪斯圣诞奶谱 · 宽幅》', desc: '宽幅节日几何乐谱 · 暖金星芒标尺',      tags: '圣诞 包豪斯 宽幅 奶家',    params: XMAS_PARAMS },
+  // 3. 情人节限定 (公历 2.14 · 1.30 ~ 3.1 解锁)
+  {
+    id: 'val_letter', engine: 'holiday', cat: 'xmas', season: 'valentine', isNew: true, hot: true,
+    name: '《时光信笺 · 火漆封缄》', desc: '泛黄复古棉纸信笺 · 立体暗红火漆蜡印与情书短句',
+    tags: '情人节 信笺 火漆 蜡印 复古 浪漫 情侣',
+    params: [
+      P.seg('theme', '信纸质感', 'kraft', [['kraft', '复古米纸'], ['blush', '淡蔷薇粉'], ['velvet', '酒红丝绒']], '外观'),
+      P.toggle('showDecor', '立体暗红火漆印章', true, '元素'),
+      P.toggle('grain', '信纸肌理', true, '外观'),
+      P.text('holidayText', '情书短句', '', '如 From the moment I met you...', '文案'),
+      PAD(10, 2, 22), RADIUS(0, 24), FONT(100)
+    ]
+  },
+  {
+    id: 'val_filmstrip', engine: 'holiday', cat: 'xmas', season: 'valentine', isNew: true,
+    name: '《浪漫胶片 · FEB 14》', desc: '暗玫瑰色 135 齿孔胶片 · 边缘柔红漏光与纪念印字',
+    tags: '情人节 胶片 齿孔 漏光 feb14 浪漫',
+    params: [
+      P.toggle('showDecor', '胶片暖红柔光漏光', true, '元素'),
+      P.text('holidayText', '片边印记', '', '如 LOVE STORY', '文案'),
+      PAD(10, 2, 20), FONT(100)
+    ]
+  },
+  {
+    id: 'val_postage', engine: 'holiday', cat: 'xmas', season: 'valentine', isNew: true,
+    name: '《情书航空邮简》', desc: '锯齿花边邮票相框 · 圆形 2.14 浪漫纪念邮戳',
+    tags: '情人节 邮票 邮戳 情书 明信片 浪漫',
+    params: [
+      P.toggle('showDecor', 'FEB 14 纪念邮戳', true, '元素'),
+      P.toggle('grain', '邮票纸纹', true, '外观'),
+      P.text('holidayText', '邮简题字', '', '如 见字如晤 · 浪漫邮递', '文案'),
+      PAD(10, 2, 22), RADIUS(0, 24), FONT(100)
+    ]
+  },
+  { id: 'val_rose',      engine: 'holiday', cat: 'xmas', season: 'valentine', isNew: true, hot: true, name: '《红玫瑰笺 · 丝绒花束》', desc: '酒红线框丝绸棉纸 · 对角盛放红玫瑰与爱心', tags: '情人节 玫瑰 花束 浪漫 情书 2.14 节日', params: HOLIDAY_STD('对角红玫瑰花束', '如 红玫瑰与情书 · BE MY VALENTINE') },
+  { id: 'val_chocolate', engine: 'holiday', cat: 'xmas', season: 'valentine', isNew: true,            name: '《可可情书 · 礼盒丝带》', desc: '浓醇黑巧礼盒底 · 草莓粉蝴蝶结与心形松露', tags: '情人节 巧克力 礼盒 丝带 蝴蝶结 浪漫 节日', params: HOLIDAY_STD('粉丝带蝴蝶结与心形巧克力', '如 SWEET FEB 14 · 甜蜜可可礼盒') },
+  { id: 'val_cupid',     engine: 'holiday', cat: 'xmas', season: 'valentine', isNew: true,            name: '《丘比特箭 · 双心环印》', desc: '柔粉光斑爱心底 · 鎏金爱神之箭穿透双心',   tags: '情人节 丘比特 爱心 双心 浪漫 粉色 节日', params: HOLIDAY_STD('爱神之箭与漂浮爱心', '如 丘比特之箭 · LOVE · 02.14') },
+
+  // 4. 端午限定 (农历五月初五 · 前后 15 天解锁)
+  {
+    id: 'db_fan', engine: 'holiday', cat: 'xmas', season: 'dragonboat', isNew: true, hot: true,
+    name: '《青绿折扇 · 东方扇面》', desc: '古典折扇扇面裁切画境 · 隐现竹骨细线与安康朱印',
+    tags: '端午 折扇 扇面 青绿 东方 新中式 艾草',
+    params: [
+      P.seg('theme', '扇纸底色', 'light', [['light', '艾草青宣'], ['dark', '深黛墨绿']], '外观'),
+      P.toggle('showDecor', '扇骨细线与「安康」章', true, '元素'),
+      P.toggle('grain', '宣纸肌理', true, '外观'),
+      P.text('holidayText', '扇面题字', '', '如 青绿端阳 · 岁月安康', '文案'),
+      PAD(10, 2, 22), FONT(100)
+    ]
+  },
+  {
+    id: 'db_river', engine: 'holiday', cat: 'xmas', season: 'dragonboat', isNew: true,
+    name: '《江畔长卷 · 水墨波纹》', desc: '淡雅青绿生宣留白 · 极简江水细纹与仲夏题记',
+    tags: '端午 江水 水墨 长卷 青绿 东方',
+    params: [
+      P.toggle('showDecor', '东方水波纹细线', true, '元素'),
+      P.toggle('grain', '生宣肌理', true, '外观'),
+      P.text('holidayText', '江畔题记', '', '如 端午清风 · 仲夏江畔', '文案'),
+      PAD(10, 2, 22), RADIUS(0, 24), FONT(100)
+    ]
+  },
+  {
+    id: 'db_sachet', engine: 'holiday', cat: 'xmas', season: 'dragonboat', isNew: true,
+    name: '《素笺艾草 · 文人展签》', desc: '竹青与原浆米纸双色拼接 · 克制现代东方画廊感',
+    tags: '端午 艾草 竹青 展签 画廊 东方',
+    params: [
+      P.text('holidayText', '展签落款', '', '如 艾草青 · 端阳', '文案'),
+      PAD(10, 2, 22), RADIUS(0, 24), FONT(100)
+    ]
+  },
+  { id: 'db_zongzi',   engine: 'holiday', cat: 'xmas', season: 'dragonboat', isNew: true, hot: true, name: '《竹叶青粽 · 彩绳端阳》', desc: '顶部编织五彩丝绳 · 左下麻绳绑扎竹叶青粽', tags: '端午 粽子 五彩绳 竹叶 安康 传统 节日', params: HOLIDAY_STD('竹叶青粽图标', '如 竹叶青粽 · 五彩丝绳祈安康') },
+  { id: 'db_boatrace', engine: 'holiday', cat: 'xmas', season: 'dragonboat', isNew: true,            name: '《龙舟竞渡 · 鼓浪端阳》', desc: '翡翠江浪双层波纹 · 红金昂首龙舟与齐划桨影', tags: '端午 龙舟 赛龙舟 江水 鼓浪 传统 节日', params: HOLIDAY_STD('红金龙舟与波浪', '如 龙舟竞渡 · 鼓浪端阳') },
+  { id: 'db_mugwort',  engine: 'holiday', cat: 'xmas', season: 'dragonboat', isNew: true,            name: '《艾叶香囊 · 挂门祈福》', desc: '青灰宣纸双线框 · 垂穗刺绣五角艾草香囊',   tags: '端午 香囊 艾草 挂门 祈福 传统 节日', params: HOLIDAY_STD('刺绣垂穗香囊', '如 艾叶香囊 · 挂门祈福安康') },
+
+  // 5. 七夕限定 (农历七月初七 · 前后 15 天解锁)
+  {
+    id: 'qx_milkyway', engine: 'holiday', cat: 'xmas', season: 'qixi', isNew: true, hot: true,
+    name: '《暗夜星河 · 鹊桥微光》', desc: '深靛夜空星轨弧线 · 四芒星点阵与暖金题词',
+    tags: '七夕 星河 星空 鹊桥 浪漫 东方',
+    params: [
+      P.toggle('showDecor', '星轨弧线与星芒', true, '元素'),
+      P.text('holidayText', '七夕寄语', '', '如 星河滚烫 · 七夕佳期', '文案'),
+      PAD(10, 2, 22), RADIUS(0, 24), FONT(100)
+    ]
+  },
+  {
+    id: 'qx_silk', engine: 'holiday', cat: 'xmas', season: 'qixi', isNew: true,
+    name: '《月白绢本 · 乞巧书签》', desc: '柔雅月白绢布肌理 · 朱红极细框线与诗词题跋',
+    tags: '七夕 绢本 书签 诗词 东方 月白',
+    params: [
+      P.toggle('grain', '绢布肌理', true, '外观'),
+      P.text('holidayText', '诗词题跋', '', '如 金风玉露一相逢 · 便胜却人间无数', '文案'),
+      PAD(10, 2, 22), RADIUS(0, 24), FONT(100)
+    ]
+  },
+  {
+    id: 'qx_polaroid', engine: 'holiday', cat: 'xmas', season: 'qixi', isNew: true,
+    name: '《星夜拍立得 · 暗蓝金》', desc: '深蓝夜色丝绒拍立得 · 烫金衬线浪漫落款',
+    tags: '七夕 拍立得 星夜 蓝金 浪漫',
+    params: [
+      P.toggle('grain', '相纸肌理', true, '外观'),
+      P.text('holidayText', '手写落款', '', '如 Under the Same Starry Sky', '文案'),
+      PAD(10, 2, 22), RADIUS(0, 24), FONT(100)
+    ]
+  },
+  { id: 'qx_magpie',    engine: 'holiday', cat: 'xmas', season: 'qixi', isNew: true, hot: true, name: '《鹊桥仙 · 银汉相逢》',   desc: '弯月星辰暗夜空 · 鎏金弧桥与双鹊对望剪影', tags: '七夕 鹊桥 喜鹊 星空 浪漫 传统 节日', params: HOLIDAY_STD('弯月星辰与鹊桥双鹊', '如 纤云弄巧 · 银汉鹊桥相逢') },
+  { id: 'qx_lotuslamp', engine: 'holiday', cat: 'xmas', season: 'qixi', isNew: true,            name: '《乞巧河灯 · 祈愿莲盏》', desc: '深邃夜河蓝底 · 泛光粉莲河灯与水面涟漪',   tags: '七夕 河灯 莲花灯 祈愿 夜景 浪漫 节日', params: HOLIDAY_STD('发光粉莲河灯', '如 河灯许愿 · 七夕莲盏映星河') },
+  { id: 'qx_redthread', engine: 'holiday', cat: 'xmas', season: 'qixi', isNew: true,            name: '《红线同心 · 乞巧丝结》', desc: '暖白宣纸朱红框 · 传统盘长同心结吉饰',     tags: '七夕 红线 同心结 姻缘 国风 浪漫 节日', params: HOLIDAY_STD('朱红盘长同心结', '如 红线同心 · 七夕良缘乞巧结') },
+
+  // 6. 中秋限定 (农历八月十五 · 前后 15 天解锁)
+  {
+    id: 'ma_moonphase', engine: 'holiday', cat: 'xmas', season: 'midautumn', isNew: true, hot: true,
+    name: '《盈亏月相 · 清辉长卷》', desc: '七阶矢量月相盈亏轨迹 · 远山黛蓝与月白宣纸双色',
+    tags: '中秋 月相 满月 东方 长卷 诗意',
+    params: [
+      P.seg('theme', '画纸色调', 'indigo', [['indigo', '远山黛蓝'], ['ivory', '月白宣纸']], '外观'),
+      P.toggle('showDecor', '顶部七阶月相轨迹', true, '元素'),
+      P.toggle('grain', '纸张肌理', true, '外观'),
+      P.text('holidayText', '中秋题字', '', '如 清辉满月 · 中秋佳节', '文案'),
+      PAD(10, 2, 22), RADIUS(0, 24), FONT(100)
+    ]
+  },
+  {
+    id: 'ma_roundmoon', engine: 'holiday', cat: 'xmas', season: 'midautumn', isNew: true,
+    name: '《满月圆窗 · 桂影留白》', desc: '照片化作柔和满月圆窗 · 暖金月晕与「月圆」朱砂章',
+    tags: '中秋 满月 圆窗 团圆 印章 东方',
+    params: [
+      P.seg('theme', '夜色底纸', 'dark', [['dark', '暗夜清辉'], ['light', '素宣月白']], '外观'),
+      P.toggle('showDecor', '月晕光环与朱砂章', true, '元素'),
+      P.toggle('grain', '纸张肌理', true, '外观'),
+      P.text('holidayText', '中秋诗词', '', '如 但愿人长久 · 千里共婵娟', '文案'),
+      PAD(10, 2, 22), FONT(100)
+    ]
+  },
+  {
+    id: 'ma_osmanthus', engine: 'holiday', cat: 'xmas', season: 'midautumn', isNew: true,
+    name: '《金桂暖纸 · 秋夕画廊》', desc: '暖杏桂花棉纸底 · 细腻散落金桂暗纹与极简排印',
+    tags: '中秋 桂花 暖纸 秋夕 画廊',
+    params: [
+      P.toggle('showDecor', '散落金桂点缀', true, '元素'),
+      P.toggle('grain', '棉纸肌理', true, '外观'),
+      P.text('holidayText', '秋夕落款', '', '如 桂香满庭 · 秋夕集', '文案'),
+      PAD(10, 2, 22), RADIUS(0, 24), FONT(100)
+    ]
+  },
+  { id: 'ma_rabbit',   engine: 'holiday', cat: 'xmas', season: 'midautumn', isNew: true, hot: true, name: '《玉兔望月 · 广寒清辉》', desc: '顶部鎏金满月玉兔剪影 · 祥云环绕清辉夜框', tags: '中秋 玉兔 满月 广寒 祥云 团圆 节日', params: HOLIDAY_STD('满月玉兔与祥云', '如 玉兔望月 · 广寒清辉共团圆') },
+  { id: 'ma_mooncake', engine: 'holiday', cat: 'xmas', season: 'midautumn', isNew: true,            name: '《花好月圆 · 冰皮饼纹》', desc: '暖杏月饼雕花模框 · 花瓣边「中秋」饼印章', tags: '中秋 月饼 花好月圆 团圆 传统 节日', params: HOLIDAY_STD('广式花边中秋月饼章', '如 花好月圆 · 中秋饼香团圆夜') },
+  { id: 'ma_lantern',  engine: 'holiday', cat: 'xmas', season: 'midautumn', isNew: true,            name: '《提灯赏月 · 玉兔花灯》', desc: '暖褐秋夜金框 · 暖橘花灯与散落金桂花星',   tags: '中秋 花灯 提灯 桂花 赏月 暖夜 节日', params: HOLIDAY_STD('暖橘花灯与金桂', '如 提灯赏月 · 秋夕桂香花灯') },
+
+  // 7. 万圣节限定 (公历 10.31 · 10.16 ~ 11.15 解锁)
+  {
+    id: 'hl_poster', engine: 'holiday', cat: 'xmas', season: 'halloween', isNew: true, hot: true,
+    name: '《午夜放映 · 复古悬疑海报》', desc: '70 年代经典午夜电影海报 · 粗衬线大字与演职表排版',
+    tags: '万圣节 复古 海报 电影 午夜 oct31 halloween',
+    params: [
+      P.seg('theme', '海报纸底', 'dark', [['dark', '暗夜胶片'], ['paper', '做旧黄纸']], '外观'),
+      P.toggle('grain', '做旧纸纹', true, '外观'),
+      P.text('holidayText', '海报片名', '', '如 HALLOWEEN NIGHT', '文案'),
+      PAD(10, 2, 22), RADIUS(0, 20), FONT(100)
+    ]
+  },
+  {
+    id: 'hl_darkroom', engine: 'holiday', cat: 'xmas', season: 'halloween', isNew: true,
+    name: '《暗房漏光 · 猩红药水边》', desc: '手工暗房黑边 · 南瓜橙与暗红戏剧漏光效果',
+    tags: '万圣节 暗房 漏光 胶片 南瓜橙 halloween',
+    params: [
+      P.toggle('showDecor', '南瓜橙/暗红边缘漏光', true, '元素'),
+      P.text('holidayText', '暗房编号标题', '', '如 OCT 31 // DARKROOM PROOF #31', '文案'),
+      PAD(10, 2, 22), FONT(100)
+    ]
+  },
+  {
+    id: 'hl_zine', engine: 'holiday', cat: 'xmas', season: 'halloween', isNew: true,
+    name: '《哥特档案 · 复古剪报》', desc: '暗黑维多利亚双线框 · 弦月版画符号与复古 Zine 排版',
+    tags: '万圣节 哥特 剪报 复古 档案 月牙 halloween',
+    params: [
+      P.toggle('showDecor', '弦月版画徽标', true, '元素'),
+      P.toggle('grain', '纸张颗粒', true, '外观'),
+      P.text('holidayText', '档案标题', '', '如 ALL HALLOWS ARCHIVE', '文案'),
+      PAD(10, 2, 22), RADIUS(0, 20), FONT(100)
+    ]
+  },
+  { id: 'hl_pumpkin', engine: 'holiday', cat: 'xmas', season: 'halloween', isNew: true, hot: true, name: '《南瓜灯夜 · 蝙蝠狂欢》', desc: '暗紫蛛网双角 · 飞翔蝙蝠与双盏发光南瓜灯', tags: '万圣节 南瓜灯 蝙蝠 蛛网 暗紫 halloween 节日', params: HOLIDAY_STD('发光南瓜灯与蝙蝠蛛网', '如 南瓜灯夜 · HAPPY HALLOWEEN') },
+  { id: 'hl_ghost',   engine: 'holiday', cat: 'xmas', season: 'halloween', isNew: true,            name: '《捣蛋幽灵 · 糖果派对》', desc: '紫橙斜条万圣派对框 · 萌系小幽灵与玉米糖', tags: '万圣节 幽灵 捣蛋 糖果 派对 halloween 节日', params: HOLIDAY_STD('捣蛋小幽灵与玉米糖', '如 TRICK OR TREAT · 捣蛋幽灵派对') },
+  { id: 'hl_witch',   engine: 'holiday', cat: 'xmas', season: 'halloween', isNew: true,            name: '《女巫秘境 · 魔法星月》', desc: '深紫炼金烫金框 · 尖顶女巫帽与魔法星芒',   tags: '万圣节 女巫 魔法 星月 尖帽 halloween 节日', params: HOLIDAY_STD('尖顶女巫帽与魔法星芒', '如 女巫秘境 · 午夜魔法星月夜') },
+
+  // 8. 元宵花灯限定 (农历正月十五 · 前后 15 天解锁)
+  {
+    id: 'ln_riddle', engine: 'holiday', cat: 'xmas', season: 'lantern', isNew: true, hot: true,
+    name: '《上元灯谜 · 宫灯长卷》', desc: '朱红宫灯双悬垂穗 · 右侧竖排上元灯谜签',
+    tags: '元宵 灯谜 花灯 宫灯 上元 农历 正月十五 节日',
+    params: [
+      P.toggle('showDecor', '朱红宫灯与灯谜签', true, '元素'),
+      P.toggle('grain', '宣纸肌理', true, '外观'),
+      P.text('holidayText', '元宵题词', '', '如 花市灯如昼 · 元宵喜乐', '文案'),
+      PAD(10, 2, 20), RADIUS(0, 20), FONT(100)
+    ]
+  },
+  {
+    id: 'ln_tangyuan', engine: 'holiday', cat: 'xmas', season: 'lantern', isNew: true,
+    name: '《元宵团圆 · 暖汤花月》', desc: '暖白宣纸朱红框 · 瓷碗汤圆袅袅热气徽章',
+    tags: '元宵 汤圆 团圆 正月十五 暖色 节日',
+    params: [
+      P.toggle('showDecor', '瓷碗汤圆徽章', true, '元素'),
+      P.toggle('grain', '纸张纹理', true, '外观'),
+      P.text('holidayText', '元宵祝福', '', '如 元宵团圆 · 岁岁甜暖', '文案'),
+      PAD(10, 2, 22), RADIUS(4, 24), FONT(100)
+    ]
+  },
+  {
+    id: 'ln_fireworks', engine: 'holiday', cat: 'xmas', season: 'lantern', isNew: true,
+    name: '《火树银花 · 上元夜宴》', desc: '深靛夜空满城烟花绽放 · 烫金上元夜框',
+    tags: '元宵 烟花 火树银花 上元 夜景 节日',
+    params: [
+      P.toggle('showDecor', '满城烟花星火', true, '元素'),
+      P.text('holidayText', '上元诗句', '', '如 东风夜放花千树 · 满城灯火', '文案'),
+      PAD(10, 2, 20), RADIUS(0, 20), FONT(100)
+    ]
+  },
+  { id: 'ln_koilantern',       engine: 'holiday', cat: 'xmas', season: 'lantern', isNew: true, hot: true, name: '《鱼龙夜舞 · 非遗鱼灯》', desc: '深青夜幕金框 · 发光红金非遗鱼灯巡游',   tags: '元宵 鱼灯 非遗 鱼龙夜舞 花灯 上元 节日', params: HOLIDAY_STD('发光非遗红金鱼灯', '如 凤箫声动 · 玉壶光转 · 元宵喜乐') },
+  { id: 'ln_skyfloating',      engine: 'holiday', cat: 'xmas', season: 'lantern', isNew: true,            name: '《天灯祈愿 · 孔明灯海》', desc: '暮色夜空放飞盏盏发光孔明灯 · 祈愿天灯框', tags: '元宵 孔明灯 天灯 祈愿 花灯 夜景 节日', params: HOLIDAY_STD('漫天发光孔明灯', '如 天灯祈愿 · 万盏孔明灯海') },
+  { id: 'ln_fullmoon_pavilion',engine: 'holiday', cat: 'xmas', season: 'lantern', isNew: true,            name: '《花市灯昼 · 上元满月》', desc: '顶部连串垂挂红灯笼与暖金满月 · 上元灯市', tags: '元宵 灯笼 满月 花市 上元 正月十五 节日', params: HOLIDAY_STD('满月与连串小红灯笼', '如 花市灯如昼 · 上元月正圆') },
+
+  // 9. 春日踏青 · 樱花季限定 (公历 4.4 · 3.20 ~ 4.19 解锁)
+  {
+    id: 'qm_sakura', engine: 'holiday', cat: 'xmas', season: 'qingming', isNew: true, hot: true,
+    name: '《樱吹雪 · 春日花笺》', desc: '樱粉棉纸底 · 四角盛放五瓣樱花簇与花见落款',
+    tags: '樱花 春日 清明 踏青 粉色 花见 节日',
+    params: [
+      P.toggle('showDecor', '五瓣樱花簇装饰', true, '元素'),
+      P.toggle('grain', '棉纸肌理', true, '外观'),
+      P.text('holidayText', '春日花见文案', '', '如 樱吹雪 · 春日花见', '文案'),
+      PAD(10, 2, 22), RADIUS(4, 24), FONT(100)
+    ]
+  },
+  {
+    id: 'qm_kite', engine: 'holiday', cat: 'xmas', season: 'qingming', isNew: true,
+    name: '《纸鸢春风 · 踏青画框》', desc: '垂柳绿意春风底 · 飞扬菱形纸鸢与踏青题记',
+    tags: '清明 踏青 纸鸢 风筝 垂柳 春天 节日',
+    params: [
+      P.toggle('showDecor', '垂柳枝条与菱形纸鸢', true, '元素'),
+      P.text('holidayText', '踏青落款', '', '如 纸鸢春风 · 清明踏青', '文案'),
+      PAD(10, 2, 22), RADIUS(4, 24), FONT(100)
+    ]
+  },
+  {
+    id: 'qm_tea', engine: 'holiday', cat: 'xmas', season: 'qingming', isNew: true,
+    name: '《明前春茶 · 江南烟雨》', desc: '淡雅青绿远山烟雨 · 「清明」朱砂方印',
+    tags: '清明 春茶 江南 烟雨 国风 东方 节日',
+    params: [
+      P.toggle('showDecor', '江南远山与清明朱印', true, '元素'),
+      P.toggle('grain', '宣纸肌理', true, '外观'),
+      P.text('holidayText', '春茶题词', '', '如 明前春茶 · 江南烟雨', '文案'),
+      PAD(10, 2, 22), RADIUS(0, 20), FONT(100)
+    ]
+  },
+  { id: 'qm_picnic',   engine: 'holiday', cat: 'xmas', season: 'qingming', isNew: true, hot: true, name: '《春日野餐 · 格纹雏菊》', desc: '清新草绿格纹野餐布 · 盛开小白雏菊花簇', tags: '春日 踏青 野餐 格纹 雏菊 清明 节日', params: HOLIDAY_STD('春日白雏菊装饰', '如 春日野餐 · 雏菊与青草香') },
+  { id: 'qm_swallow',  engine: 'holiday', cat: 'xmas', season: 'qingming', isNew: true,            name: '《春燕衔泥 · 柳丝花枝》', desc: '青绿宣纸垂柳丝条 · 双燕展翅掠过春日空', tags: '春日 踏青 燕子 垂柳 清明 诗意 节日', params: HOLIDAY_STD('垂柳丝与双春燕', '如 几处早莺争暖树 · 谁家新燕啄春泥') },
+  { id: 'qm_umbrella', engine: 'holiday', cat: 'xmas', season: 'qingming', isNew: true,            name: '《烟雨油纸 · 春山花见》', desc: '江南青灰微雨斜丝 · 绯红古典油纸伞徽章', tags: '清明 烟雨 油纸伞 江南 踏青 春雨 节日', params: HOLIDAY_STD('斜飞春雨与油纸伞', '如 杏花微雨 · 烟雨油纸伞') },
+
+  // 10. 五一假期 · 初夏漫游限定 (公历 5.1 · 4.16 ~ 5.16 解锁)
+  {
+    id: 'md_roadtrip', engine: 'holiday', cat: 'xmas', season: 'mayday', isNew: true, hot: true,
+    name: '《黄金周 · 公路自驾志》', desc: '落日橙与海松蓝复古公路海报 · 黄金周落日徽标',
+    tags: '五一 劳动节 黄金周 公路 自驾 旅行 假日 节日',
+    params: [
+      P.toggle('showDecor', '复古公路落日徽标', true, '元素'),
+      P.text('holidayText', '自驾旅程标题', '', '如 五一黄金周 · 山海公路漫游', '文案'),
+      PAD(10, 2, 20), RADIUS(4, 24), FONT(100)
+    ]
+  },
+  {
+    id: 'md_camping', engine: 'holiday', cat: 'xmas', season: 'mayday', isNew: true,
+    name: '《初夏露营 · 山野营地》', desc: '森系深橄榄与琥珀金线 · 三角帐篷与松林徽记',
+    tags: '五一 露营 帐篷 山野 户外 初夏 假日 节日',
+    params: [
+      P.toggle('showDecor', '三角帐篷与松林剪影', true, '元素'),
+      P.toggle('grain', '帆布肌理', true, '外观'),
+      P.text('holidayText', '营地注记', '', '如 初夏露营 · 五一山野计划', '文案'),
+      PAD(10, 2, 22), RADIUS(0, 20), FONT(100)
+    ]
+  },
+  {
+    id: 'md_soda', engine: 'holiday', cat: 'xmas', season: 'mayday', isNew: true,
+    name: '《海盐汽水 · 假日明信片》', desc: '晴空海浪花边与柠檬切面 · 清爽五一海边风',
+    tags: '五一 海边 汽水 柠檬 夏日 明信片 假日 节日',
+    params: [
+      P.toggle('showDecor', '海浪波边与柠檬徽标', true, '元素'),
+      P.text('holidayText', '假日文案', '', '如 HELLO MAY · 海盐汽水假日', '文案'),
+      PAD(10, 2, 22), RADIUS(6, 24), FONT(100)
+    ]
+  },
+  { id: 'md_railway',    engine: 'holiday', cat: 'xmas', season: 'mayday', isNew: true, hot: true, name: '《山海列车 · 假日车票》', desc: '墨绿复古火车票撕口 · 经典铁道列车头徽章', tags: '五一 火车 列车 车票 旅行 黄金周 节日', params: HOLIDAY_STD('复古列车图标', '如 山海列车 · 五一假日车票') },
+  { id: 'md_lighthouse', engine: 'holiday', cat: 'xmas', season: 'mayday', isNew: true,            name: '《蔚蓝海岸 · 灯塔假日》', desc: '海军蓝白条纹海岸风 · 红白灯塔与飞翔海鸥', tags: '五一 海边 灯塔 海鸥 海岸 假日 节日', params: HOLIDAY_STD('红白灯塔与海鸥', '如 蔚蓝海岸 · 五一灯塔假日') },
+  { id: 'md_musicfest',  engine: 'holiday', cat: 'xmas', season: 'mayday', isNew: true,            name: '《初夏草坪 · 音乐节腕带》', desc: '暖黄珊瑚红 VIP 腕带 · 复古黑胶唱片徽标', tags: '五一 音乐节 草坪 现场 黑胶 假日 节日', params: HOLIDAY_STD('复古黑胶唱片徽标', '如 初夏草坪音乐节 · 假日限定现场') },
+
+  // 11. 国庆盛典 · 金秋假日限定 (公历 10.1 · 9.16 ~ 10.16 解锁)
+  {
+    id: 'nd_fireworks', engine: 'holiday', cat: 'xmas', season: 'nationalday', isNew: true, hot: true,
+    name: '《盛世烟火 · 金秋夜空》', desc: '礼赞深绯红底 · 多层璀璨金红烟花与十月盛典头',
+    tags: '国庆 十一 烟花 金秋 盛典 红色 节日',
+    params: [
+      P.toggle('showDecor', '璀璨金红礼花', true, '元素'),
+      P.toggle('grain', '礼纸肌理', true, '外观'),
+      P.text('holidayText', '盛典题字', '', '如 山河锦绣 · 盛世烟火', '文案'),
+      PAD(10, 2, 20), RADIUS(0, 20), FONT(100)
+    ]
+  },
+  {
+    id: 'nd_ginkgo', engine: 'holiday', cat: 'xmas', season: 'nationalday', isNew: true,
+    name: '《十月金秋 · 银杏长廊》', desc: '暖白秋纸烫金线 · 四角飘落金黄银杏叶簇',
+    tags: '国庆 金秋 十月 银杏 秋天 落叶 节日',
+    params: [
+      P.toggle('showDecor', '金黄银杏叶装饰', true, '元素'),
+      P.toggle('grain', '棉纸纹理', true, '外观'),
+      P.text('holidayText', '秋日寄语', '', '如 十月金秋 · 银杏长廊', '文案'),
+      PAD(10, 2, 22), RADIUS(4, 24), FONT(100)
+    ]
+  },
+  {
+    id: 'nd_journey', engine: 'holiday', cat: 'xmas', season: 'nationalday', isNew: true,
+    name: '《山河远阔 · 假日纪念票》', desc: '红金锯齿撕口假日旅行纪念票 · 朱砂「山河」印',
+    tags: '国庆 十一 旅行 纪念票 票根 山河 节日',
+    params: [
+      P.toggle('showDecor', '朱砂「山河」方印', true, '元素'),
+      P.toggle('grain', '票纸肌理', true, '外观'),
+      P.text('holidayText', '旅行主题', '', '如 山河远阔 · 国庆假日纪念', '文案'),
+      PAD(10, 2, 20), RADIUS(0, 20), FONT(100)
+    ]
+  },
+  { id: 'nd_maple',   engine: 'holiday', cat: 'xmas', season: 'nationalday', isNew: true, hot: true, name: '《红叶满山 · 金秋赏枫》', desc: '暖白秋宣朱红框 · 四角飘落炽烈红枫叶簇', tags: '国庆 金秋 红叶 枫叶 秋天 十月 节日', params: HOLIDAY_STD('炽烈红枫叶装饰', '如 红叶满山 · 十月金秋赏枫') },
+  { id: 'nd_ribbon',  engine: 'holiday', cat: 'xmas', season: 'nationalday', isNew: true,            name: '《红绸礼赞 · 华灯璀璨》', desc: '故宫绯红礼赞底 · 飞舞鎏金丝绸飘带与五星', tags: '国庆 红绸 五星 盛典 华灯 红色 节日', params: HOLIDAY_STD('金绸飘带与五角星', '如 红绸礼赞 · 华灯璀璨国庆节') },
+  { id: 'nd_harvest', engine: 'holiday', cat: 'xmas', season: 'nationalday', isNew: true,            name: '《金秋麦浪 · 锦绣山河》', desc: '醇厚暗红金框 · 左右对称金黄丰收麦穗',     tags: '国庆 金秋 麦穗 丰收 山河 十月 节日', params: HOLIDAY_STD('对称金黄麦穗', '如 金秋麦浪 · 锦绣山河十月天') },
+
+  // 12. 圣诞节限定 (公历 12.25 · 12.10 ~ 1.9 解锁 · 6 款浓郁圣诞元素神作，彻底剔除凑数克隆)
+  { id: 'xmas_pine',      engine: 'holiday', cat: 'xmas', season: 'xmas', isNew: true, hot: true, name: '《圣诞松环 · 冬青红果》', desc: '深松绿鎏金框 · 三角冬青绿叶红果与飘雪', tags: '圣诞 冬青 红果 松绿 雪花 冬日 节日', params: HOLIDAY_STD('冬青红果与雪花', '如 MERRY CHRISTMAS · 冬青红果松环') },
+  { id: 'xmas_velvet',    engine: 'holiday', cat: 'xmas', season: 'xmas', isNew: true, hot: true, name: '《圣诞礼盒 · 丝绒蝴蝶结》', desc: '酒红丝绒包装盒 · 顶部立体金缎礼盒蝴蝶结', tags: '圣诞 礼盒 丝绒 蝴蝶结 礼物 红金 节日', params: HOLIDAY_STD('金色立体蝴蝶结', '如 圣诞丝绒礼盒 · SEASON’S GREETINGS') },
+  { id: 'xmas_stamp',     engine: 'holiday', cat: 'xmas', season: 'xmas', isNew: true,            name: '《圣诞邮票 · 北极雪夜》', desc: '复古锯齿邮票花边 · DEC 25 北极邮戳与雪花', tags: '圣诞 邮票 北极 邮戳 雪花 明信片 节日', params: HOLIDAY_STD('DEC 25 北极邮戳与雪花', '如 圣诞北极邮票 · XMAS AIRMAIL') },
+  { id: 'xmas_tree',      engine: 'holiday', cat: 'xmas', season: 'xmas', isNew: true, hot: true, name: '《挂满彩球 · 圣诞树夜》', desc: '平安夜深蓝星空 · 悬挂圣诞彩球与顶星圣诞树', tags: '圣诞 圣诞树 彩球 平安夜 星星 雪花 节日', params: HOLIDAY_STD('圣诞树与悬挂彩球', '如 挂满彩球的圣诞树 · SILENT NIGHT') },
+  { id: 'xmas_candycane', engine: 'holiday', cat: 'xmas', season: 'xmas', isNew: true,            name: '《拐杖糖屋 · 姜饼手帐》', desc: '红白斜纹拐杖糖边 · 呆萌糖霜姜饼人手帐框', tags: '圣诞 拐杖糖 姜饼人 红白 条纹 甜美 节日', params: HOLIDAY_STD('糖霜姜饼人图标', '如 拐杖糖与姜饼屋 · SWEET XMAS') },
+  { id: 'xmas_stocking',  engine: 'holiday', cat: 'xmas', season: 'xmas', isNew: true,            name: '《暖炉圣诞袜 · 平安夜星》', desc: '北欧针织毛衣锯齿纹 · 暖炉挂袜与平安夜星芒', tags: '圣诞 圣诞袜 暖炉 毛衣 北欧 平安夜 节日', params: HOLIDAY_STD('暖炉红白圣诞袜', '如 暖炉圣诞袜 · 平安夜的愿望清单') },
 
   // ==================== 创意与社交 (creative) ====================
   {
@@ -709,21 +1147,9 @@ const TEMPLATE_CATALOG = [
     params: LEGACY_STD([], 10)
   },
   {
-    id: 'vision3', engine: 'legacy', cat: 'creative',
-    name: '错位叠影', desc: '双层胶片/画纸错位叠放艺术感',
-    tags: '错位 叠影 创意 艺术',
-    params: LEGACY_STD([], 10)
-  },
-  {
     id: 'vision4', engine: 'legacy', cat: 'creative',
     name: '照片散落堆叠', desc: '多层次倾斜相纸堆叠立体视觉',
     tags: '堆叠 相纸 散落 创意',
-    params: LEGACY_STD([], 10)
-  },
-  {
-    id: 'halo', engine: 'legacy', cat: 'creative',
-    name: '拾色光晕氛围', desc: '自动提取主色生成柔和环境光晕背景',
-    tags: '光晕 拾色 氛围 渐变',
     params: LEGACY_STD([], 10)
   },
   {
@@ -754,24 +1180,6 @@ const TEMPLATE_CATALOG = [
     ], 10)
   },
   {
-    id: 'stitch', engine: 'legacy', cat: 'creative',
-    name: '丹宁牛仔缝线', desc: '蓝染牛仔布纹理与双针金线锁边',
-    tags: '牛仔 缝线 丹宁 复古 创意',
-    params: LEGACY_STD([], 10)
-  },
-  {
-    id: 'peak', engine: 'legacy', cat: 'creative',
-    name: '红日山印东方', desc: '东方极简朱红日印与留白山水气韵',
-    tags: '红日 山印 东方 国风 极简',
-    params: LEGACY_STD([], 10)
-  },
-  {
-    id: 'mirror', engine: 'legacy', cat: 'creative',
-    name: '镜像延展画框', desc: '边缘柔和镜像倒影延展构图',
-    tags: '镜像 延展 倒影 创意',
-    params: LEGACY_STD([], 10)
-  },
-  {
     id: 'art0', engine: 'legacy', cat: 'creative',
     name: '水彩晕染画纸', desc: '温润水彩晕染边缘与画纸肌理',
     tags: '水彩 晕染 画纸 艺术',
@@ -781,12 +1189,6 @@ const TEMPLATE_CATALOG = [
     id: 'art2', engine: 'legacy', cat: 'creative',
     name: '水墨飞白边缘', desc: '粗犷东方水墨笔触飞白框',
     tags: '水墨 墨迹 飞白 国风 艺术',
-    params: LEGACY_STD([], 10)
-  },
-  {
-    id: 'art4', engine: 'legacy', cat: 'creative',
-    name: '素宣纸艺术框', desc: '传统素宣纸纹与雅致落款空间',
-    tags: '宣纸 素宣 东方 艺术',
     params: LEGACY_STD([], 10)
   }
 ];
@@ -824,7 +1226,7 @@ const LEGACY_MIGRATION = {
   overlay:      { id: 'minimal_overlay', patch: {} },
   slide:        { id: 'slide_mount', patch: {} },
   strip:        { id: 'darkroom_contact', patch: {} },
-  analog4:      { id: 'darkroom_proof', patch: {} },
+  analog4:      { id: 'darkroom_contact', patch: {} },
   analog2:      { id: 'polaroid_classic', patch: { paper: 'cream' } },
   film_portra:  { id: 'film_135', patch: {}, film: 'Kodak Portra 400' },
   film_fuji:    { id: 'film_135', patch: {}, film: 'FUJIFILM Superia X-TRA 400' },
@@ -837,21 +1239,68 @@ const LEGACY_MIGRATION = {
   mount4:       { id: 'mount_frame', patch: { material: 'float' } },
   pro0:         { id: 'minimal_overlay', patch: {} },
   pro4:         { id: 'gallery_minimal', patch: { theme: 'warm' } },
-  korea2:       { id: 'tape', patch: {} },
+  korea2:       { id: 'journal', patch: {} },
   korea3:       { id: 'ins_45', patch: { radius: 24 } },
-  korea4:       { id: 'retro4', patch: {} },
+  korea4:       { id: 'finder', patch: {} },
   retro3:       { id: 'retro2', patch: {} },
   movie2:       { id: 'cinema_239', patch: {} },
   movie3:       { id: 'cinema_239', patch: {} },
   trip4:        { id: 'journal', patch: {} },
   art1:         { id: 'art0', patch: {} },
   art3:         { id: 'art2', patch: {} },
-  color0:       { id: 'halo', patch: {} },
+  color0:       { id: 'glass_blur', patch: {} },
   color1:       { id: 'color_palette', patch: {} },
-  color2:       { id: 'halo', patch: {} },
+  color2:       { id: 'glass_blur', patch: {} },
   color4:       { id: 'color_palette', patch: { showHex: true } },
-  sunset:       { id: 'halo', patch: {} },
-  spectrum:     { id: 'color_palette', patch: { swatchCount: '6', swatchShape: 'bar' } }
+  sunset:       { id: 'glass_blur', patch: {} },
+  spectrum:     { id: 'color_palette', patch: { swatchCount: '6', swatchShape: 'bar' } },
+  // v5.1.0 Deduplication Migrations (preserve saved favorites & presets seamlessly)
+  zeiss_sony:   { id: 'leica_classic', patch: {} },
+  pro1:         { id: 'gallery_minimal', patch: {} },
+  pro3:         { id: 'ricoh_gr', patch: {} },
+  minimal2:     { id: 'gallery_minimal', patch: { hairline: true } },
+  minimal4:     { id: 'gallery_minimal', patch: {} },
+  darkroom_proof: { id: 'darkroom_contact', patch: {} },
+  negative:     { id: 'film_135', patch: {} },
+  analog3:      { id: 'film_135', patch: {} },
+  retro4:       { id: 'finder', patch: {} },
+  instant:      { id: 'polaroid_classic', patch: { paper: 'dark' } },
+  movie1:       { id: 'movie0', patch: {} },
+  japan0:       { id: 'gallery_minimal', patch: { theme: 'white' } },
+  japan2:       { id: 'gallery_minimal', patch: { theme: 'white' } },
+  trip1:        { id: 'stamp', patch: {} },
+  trip2:        { id: 'trip3', patch: {} },
+  tape:         { id: 'journal', patch: {} },
+  halo:         { id: 'glass_blur', patch: {} },
+  art4:         { id: 'gallery_minimal', patch: { theme: 'warm' } },
+  vision3:      { id: 'vision4', patch: {} },
+  stitch:       { id: 'deco', patch: {} },
+  peak:         { id: 'fa_silk_scroll', patch: {} },
+  mirror:       { id: 'glass_blur', patch: {} },
+  art_scream:   { id: 'art_picasso', patch: {} },
+  art_pixel8bit:{ id: 'art_glitch', patch: {} },
+  art_astonish: { id: 'art_char_naiwa', patch: {} },
+  art_swiss:    { id: 'art_mondrian', patch: {} },
+  art_monoline: { id: 'art_matisse', patch: {} },
+  art_pop_trio: { id: 'art_warhol', patch: {} },
+  art_terracotta:{ id: 'art_vermeer', patch: {} },
+  art_bauhaus_wide:{ id: 'art_kandinsky', patch: {} },
+  art_sigma:    { id: 'art_cyber', patch: {} },
+  art_exhibition:{ id: 'art_memphis', patch: {} },
+  art_cinema_gold:{ id: 'art_dali', patch: {} },
+  xmas_snow:    { id: 'xmas_stamp', patch: {} },
+  xmas_film:    { id: 'xmas_tree', patch: {} },
+  xmas_wine:    { id: 'xmas_velvet', patch: {} },
+  xmas_polaroid:{ id: 'xmas_candycane', patch: {} },
+  xmas_cinema:  { id: 'xmas_stocking', patch: {} },
+  nx_placard:   { id: 'xmas_pine', patch: {} },
+  nx_swiss:     { id: 'xmas_velvet', patch: {} },
+  nx_construct: { id: 'xmas_tree', patch: {} },
+  nx_tree:      { id: 'xmas_tree', patch: {} },
+  nx_monoline:  { id: 'xmas_candycane', patch: {} },
+  nx_rothko:    { id: 'xmas_stocking', patch: {} },
+  nx_seal:      { id: 'xmas_stamp', patch: {} },
+  nx_bauhaus:   { id: 'xmas_pine', patch: {} }
 };
 
 function migrateTemplateId(oldId) {

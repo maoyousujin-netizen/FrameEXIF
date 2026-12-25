@@ -448,6 +448,23 @@ const ExportUI = (() => {
     const customC = mk(aRow, 'input', 'swatch-input'); customC.type = 'color'; customC.value = AppState.ui.accent;
     customC.oninput = () => { AppState.ui.accent = customC.value; persistAll(); onThemeApply(); };
 
+    // Seasonal Holiday Archive Switch (Scheme A)
+    const hCard = mk(body, 'div', 'p-card');
+    mk(mk(hCard, 'div', 'p-card-head'), 'span', 'p-card-title', '节日限定相框显示策略');
+    const hRow = mk(hCard, 'div', 'toggle-row');
+    mk(hRow, 'span', '', '显示全部往期 / 未来节日限定框（延迟修图归档）');
+    const hsw = mk(hRow, 'label', 'sw');
+    const hcb = mk(hsw, 'input'); hcb.type = 'checkbox'; hcb.checked = !!AppState.ui.showAllHolidays;
+    mk(hsw, 'span', 'sw-track');
+    hcb.onchange = () => {
+      AppState.ui.showAllHolidays = hcb.checked;
+      persistAll();
+      if (window.FrameEXIF?.renderPlaza) window.FrameEXIF.renderPlaza();
+      showToast(hcb.checked ? '已展开全部 8 大节日限定归档' : '已恢复为仅展示当季节日限定（收藏项永久保留）');
+    };
+    const hHint = mk(hCard, 'small', '', '默认仅在各节日前后 15 天自动解锁并置顶；活动期内点 ♥ 收藏的限定框将永久保留。');
+    hHint.style.color = 'var(--text-3)';
+
     // Auto Update Card
     const uCard = mk(body, 'div', 'p-card');
     mk(mk(uCard, 'div', 'p-card-head'), 'span', 'p-card-title', '软件版本与自动更新');

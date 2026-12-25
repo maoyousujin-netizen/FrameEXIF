@@ -69,7 +69,7 @@ const CollageUI = (() => {
     function paint() {
       grid.replaceChildren();
       const qq = q.trim().toLowerCase();
-      TEMPLATE_CATALOG.filter(t => !qq || (t.name + t.desc + t.tags).toLowerCase().includes(qq)).forEach(t => {
+      TEMPLATE_CATALOG.filter(t => SeasonEngine.isTemplateVisible(t) && (!qq || (t.name + t.desc + t.tags).toLowerCase().includes(qq))).forEach(t => {
         const b = document.createElement('button');
         b.className = `picker-item ${currentId === t.id ? 'active' : ''}`;
         const st = document.createElement('strong'); st.textContent = t.name;

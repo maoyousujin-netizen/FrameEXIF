@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; style-src 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>影框 EXIF Pro 5.0</title>
+<title>影框 EXIF Pro 5.1</title>
 <style>
 /* ============================================================================
    FrameEXIF Pro 5.0 — Unified Studio Design System
@@ -245,6 +245,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
   max-width: 100%; max-height: 100%; object-fit: contain;
   border-radius: 3px; box-shadow: 0 4px 16px rgba(0,0,0,0.35);
   display: block;
+}
+.tpl-card-badge {
+  position: absolute; top: 8px; left: 8px; z-index: 2;
+  padding: 2px 7px; border-radius: 99px;
+  background: var(--accent); color: var(--accent-contrast);
+  font-size: 10px; font-weight: 800; letter-spacing: 0.08em;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3); pointer-events: none;
 }
 .tpl-card-fav {
   position: absolute; top: 8px; right: 8px; z-index: 2;
@@ -676,7 +683,7 @@ dialog.modal::backdrop { background: rgba(6, 8, 13, 0.72); backdrop-filter: blur
     <div class="brand" id="plazaBrand">
       <div class="brand-mark">影</div>
       <span>影框 EXIF</span>
-      <span class="brand-sub">PRO 5.0</span>
+      <span class="brand-sub">PRO 5.1</span>
     </div>
     <div class="topbar-spacer"></div>
     <div class="topbar-group">

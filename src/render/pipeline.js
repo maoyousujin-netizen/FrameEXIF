@@ -158,6 +158,21 @@ const Pipeline = (() => {
           meta: effMeta,
           show: effShow
         });
+      } else if (tpl.engine === 'holiday') {
+        const hOpts = {
+          ...params,
+          meta: effMeta,
+          show: effShow
+        };
+        if (!FrameEXIFHolidays.render(canvas, srcImg, tpl.id, hOpts) && typeof FrameEXIFHolidaysExtra !== 'undefined') {
+          FrameEXIFHolidaysExtra.render(canvas, srcImg, tpl.id, hOpts);
+        }
+      } else if (tpl.engine === 'fineart') {
+        FrameEXIFFineArt.render(canvas, srcImg, tpl.id, {
+          ...params,
+          meta: effMeta,
+          show: effShow
+        });
       } else {
         LegacyEngine.renderLegacy(canvas, srcImg, tpl.id, {
           params,

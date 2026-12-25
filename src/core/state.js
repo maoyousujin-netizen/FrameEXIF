@@ -3,7 +3,7 @@
 // Single source of truth (no split quick/state engines!)
 // ============================================================================
 
-const APP_VERSION = '5.0.0';
+const APP_VERSION = '5.1.0';
 
 function safeReadLS(key, fallback) {
   try {
@@ -92,7 +92,8 @@ function createInitialState() {
       mode: savedTheme.mode || 'dark',     // 'dark' | 'light' | 'warm'
       accent: savedTheme.accent || '#ff6b4a',
       autoUpdate: savedTheme.autoUpdate !== false,
-      dismissedVersion: savedTheme.dismissedVersion || ''
+      dismissedVersion: savedTheme.dismissedVersion || '',
+      showAllHolidays: !!savedTheme.showAllHolidays
     },
 
     activeTemplateId: recentList[0] || 'leica_classic',
